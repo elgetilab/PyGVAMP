@@ -96,6 +96,8 @@ def write_training_marker(paths, args, scores):
         'early_stopped': epochs_run < epochs_requested,
         'best_score': history.get('best_score'),
         'best_epoch': history.get('best_epoch'),
+        # Skipped non-finite batches (below the abort threshold); see nan_guard.py
+        'nan_batches': history.get('nan_batches'),
         'lag_time': getattr(args, 'lag_time', None),
         'n_states': getattr(args, 'n_states', None),
         'completed_at': datetime.now().isoformat(),
