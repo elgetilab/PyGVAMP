@@ -5,12 +5,26 @@ import datetime
 from pygv.vampnet import VAMPNet
 
 
+UNMANAGED_CPU_CAP = 8
+
+
 def available_cpus() -> int:
-    """Return the number of CPUs available, respecting SLURM allocation."""
+    """Number of CPUs this process may use for DataLoader workers.
+
+    Under SLURM this is the allocation (``SLURM_CPUS_PER_TASK``), unchanged.
+    Outside it (workstation, login node, CI runner) it is the CPUs this
+    process is allowed to run on, capped at ``UNMANAGED_CPU_CAP``: using
+    ``os.cpu_count()`` spawned dozens of workers on shared login nodes, which
+    exhausted file descriptors ("received 0 items of ancdata").
+    """
     slurm = os.environ.get('SLURM_CPUS_PER_TASK')
     if slurm is not None:
         return int(slurm)
-    return os.cpu_count() or 1
+    try:
+        n = len(os.sched_getaffinity(0))
+    except (AttributeError, OSError):
+        n = os.cpu_count() or 1
+    return max(1, min(n, UNMANAGED_CPU_CAP))
 
 def save_run_info(model, train_config, dataset_info, save_dir, run_id=None):
     """

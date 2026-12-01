@@ -3,7 +3,8 @@
 Every other end-to-end test needs real trajectories ($PYGV_TEST_DATA) and so
 never runs in CI. This one writes a tiny two-state Calpha system (PDB + DCD,
 tests/synthetic_md.py) into tmp_path and runs preparation -> training ->
-analysis -> pipeline_summary.json on CPU in well under a minute. It is NOT
+analysis -> pipeline_summary.json on CPU in about a minute (most of it
+matplotlib rendering in analysis). It is NOT
 marked ``integration``: it is part of the fast suite on purpose.
 
 The frame spacing is 5 ns, coarser than the 1 ns start of the old integer-ns
@@ -32,9 +33,8 @@ LAG_NS = 10.0  # 2 frames
 def pipeline_run(tmp_path_factory, request):
     from pygv.pipe.master_pipeline import PipelineOrchestrator
 
-    # Training's DataLoader takes available_cpus() workers, i.e. os.cpu_count()
-    # outside SLURM - dozens of processes on a shared login node or CI runner,
-    # for a dataset of 300 frames. available_cpus() honours SLURM_CPUS_PER_TASK.
+    # One DataLoader worker is plenty for 300 frames (available_cpus() honours
+    # SLURM_CPUS_PER_TASK; without it the library now caps workers itself).
     mp = pytest.MonkeyPatch()
     mp.setenv("SLURM_CPUS_PER_TASK", "1")
     request.addfinalizer(mp.undo)
