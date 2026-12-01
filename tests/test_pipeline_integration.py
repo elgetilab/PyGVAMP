@@ -4,9 +4,12 @@ Integration tests for the PyGVAMP pipeline.
 Part 1: Unit tests for args, config, directory structure (fast, no data needed)
 Part 2: End-to-end tests with real MD trajectory data (marked @pytest.mark.integration)
 
-End-to-end tests require trajectory data at /home/iwe81/vi/PYGVAMP/datasets/.
+End-to-end tests require real trajectory data under $PYGV_TEST_DATA (layout in
+tests/data_paths.py); without it they skip with a reason saying what to set.
+A self-contained end-to-end run on synthetic data that needs nothing lives in
+tests/test_pipeline_e2e_synthetic.py and is part of the fast suite.
 To skip them:  pytest tests/ -m "not integration"
-To run them:   pytest tests/test_pipeline_integration.py -v --tb=short
+To run them:   PYGV_TEST_DATA=/path/to/datasets pytest tests/test_pipeline_integration.py -v --tb=short
 
 Run with: pytest tests/test_pipeline_integration.py -v
 """
@@ -24,13 +27,15 @@ import argparse
 # Test data paths for integration tests
 # ============================================================================
 
-AB42_TRAJ_DIR = "/home/iwe81/vi/PYGVAMP/datasets/ab42/trajectories/red/r1"
-AB42_TOPOLOGY = "/home/iwe81/vi/PYGVAMP/datasets/ab42/trajectories/red/topol.pdb"
+# Read from $PYGV_TEST_DATA (see tests/data_paths.py); unset -> skip with a reason.
+from tests.data_paths import (
+    dataset, AB42_TRAJ_REL, AB42_TOP_REL, NTL9_TRAJ_REL, NTL9_TOP_REL,
+)
 
-NTL9_TRAJ_DIR = "/home/iwe81/vi/PYGVAMP/datasets/NTL9/DESRES-Trajectory_NTL9-0-c-alpha/NTL9-0-c-alpha"
-NTL9_TOPOLOGY = "/home/iwe81/vi/PYGVAMP/datasets/NTL9/DESRES-Trajectory_NTL9-0-c-alpha/NTL9-0-c-alpha/NTL9.pdb"
-
-DATA_AVAILABLE = os.path.isfile(AB42_TOPOLOGY)
+AB42_TRAJ_DIR, AB42_TOPOLOGY, DATA_AVAILABLE, AB42_SKIP_REASON = dataset(
+    AB42_TRAJ_REL, AB42_TOP_REL, "AB42")
+NTL9_TRAJ_DIR, NTL9_TOPOLOGY, NTL9_AVAILABLE, NTL9_SKIP_REASON = dataset(
+    NTL9_TRAJ_REL, NTL9_TOP_REL, "NTL9")
 
 
 # ============================================================================
@@ -181,7 +186,7 @@ class TestDirectoryStructure:
 class TestDryRun:
     """Test dry run mode."""
 
-    @pytest.mark.skipif(not DATA_AVAILABLE, reason="AB42 test data not found")
+    @pytest.mark.skipif(not DATA_AVAILABLE, reason=AB42_SKIP_REASON)
     def test_dry_run_prints_summary(self, tmp_path, capsys):
         from pygv.pipe.master_pipeline import _print_dry_run_summary
         from pygv.config import BaseConfig
@@ -399,7 +404,7 @@ def _assert_pipeline_summary(experiment_dir):
 
 
 @pytest.mark.integration
-@pytest.mark.skipif(not DATA_AVAILABLE, reason="AB42 test data not found")
+@pytest.mark.skipif(not DATA_AVAILABLE, reason=AB42_SKIP_REASON)
 class TestFullPipeline:
     """End-to-end pipeline tests with real trajectory data."""
 
@@ -428,10 +433,7 @@ class TestFullPipeline:
         _assert_analysis_outputs(os.path.join(exp_dir, "analysis"))
         _assert_pipeline_summary(exp_dir)
 
-    @pytest.mark.skipif(
-        not os.path.isfile(NTL9_TOPOLOGY),
-        reason="NTL9 test data not found"
-    )
+    @pytest.mark.skipif(not NTL9_AVAILABLE, reason=NTL9_SKIP_REASON)
     def test_full_pipeline_gin_dcd(self, tmp_path):
         """
         Full pipeline: NTL9 .dcd data + GIN encoder.
@@ -480,7 +482,7 @@ class TestFullPipeline:
 
 
 @pytest.mark.integration
-@pytest.mark.skipif(not DATA_AVAILABLE, reason="AB42 test data not found")
+@pytest.mark.skipif(not DATA_AVAILABLE, reason=AB42_SKIP_REASON)
 class TestPreparationPhase:
     """Test preparation phase in isolation."""
 
@@ -503,7 +505,7 @@ class TestPreparationPhase:
 
 
 @pytest.mark.integration
-@pytest.mark.skipif(not DATA_AVAILABLE, reason="AB42 test data not found")
+@pytest.mark.skipif(not DATA_AVAILABLE, reason=AB42_SKIP_REASON)
 class TestLagTimeValidation:
     """Test lag time validation against real trajectory."""
 
@@ -532,7 +534,7 @@ class TestLagTimeValidation:
 
 
 @pytest.mark.integration
-@pytest.mark.skipif(not DATA_AVAILABLE, reason="AB42 test data not found")
+@pytest.mark.skipif(not DATA_AVAILABLE, reason=AB42_SKIP_REASON)
 class TestResume:
     """Test pipeline resume from existing experiment."""
 

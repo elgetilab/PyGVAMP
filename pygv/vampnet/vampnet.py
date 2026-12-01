@@ -10,6 +10,8 @@ import datetime
 from pygv.utils.plotting import plot_vamp_scores
 from pygv.utils.nn_utils import monitor_gradients
 from tqdm import tqdm
+from pygv.vampnet.nan_guard import (NaNBatchGuard, NonFiniteTrainingError,
+                                    DEFAULT_MAX_CONSECUTIVE_NAN_BATCHES)
 
 
 class VAMPNet(nn.Module):
@@ -246,11 +248,10 @@ class VAMPNet(nn.Module):
             try:
                 probs = self.classifier_module(features)
 
-                # Check for NaN values
-                if torch.isnan(probs).any():
-                    print("Warning: NaN values detected in classifier output")
-                    # Replace NaN with small values to avoid breaking the loss
-                    probs = torch.nan_to_num(probs, nan=1e-6)
+                # NaN outputs are returned as-is.  They used to be rewritten to
+                # 1e-6 here, which turned a diverged model into constant outputs
+                # and a silent VAMP-2 = 1.0.  fit() counts non-finite batches and
+                # aborts (pygv/vampnet/nan_guard.py); analysis refuses NaN probs.
 
                 if return_features:
                     return probs, features
@@ -859,7 +860,8 @@ class VAMPNet(nn.Module):
             early_stopping_tol=0.0,       # Relative improvement threshold for "no improvement"
             early_stopping_min_epochs=0,  # Warmup: don't trigger early stopping before this epoch
             resume_state_path=None,  # Path to a resume_state.pt written by a previous, interrupted run
-            callbacks=None
+            callbacks=None,
+            max_consecutive_nan_batches=DEFAULT_MAX_CONSECUTIVE_NAN_BATCHES,
     ):
         """
         Train the VAMPNet model using the provided data loader.
@@ -918,6 +920,11 @@ class VAMPNet(nn.Module):
             for warm-started retrains on 50-epoch budgets: 10.
         callbacks : list, optional
             List of callback functions to call after each epoch
+        max_consecutive_nan_batches : int, default=3
+            Abort with :class:`NonFiniteTrainingError` once this many training
+            batches in a row have non-finite outputs or loss.  Such batches are
+            skipped (no optimizer step) and counted in ``history['nan_batches']``.
+            A non-finite epoch validation score aborts immediately.
 
         Returns
         -------
@@ -997,6 +1004,9 @@ class VAMPNet(nn.Module):
                     f"(rel tol={early_stopping_tol}, min_epochs={early_stopping_min_epochs})"
                 )
 
+        nan_guard = NaNBatchGuard(max_consecutive=max_consecutive_nan_batches,
+                                  verbose=True)
+
         # Training loop over epochs
         for epoch in range(start_epoch, n_epochs):
             # Set model to train mode
@@ -1020,16 +1030,21 @@ class VAMPNet(nn.Module):
                 chi_t0, _ = self.forward(data_t0, apply_classifier=True)
                 chi_t1, _ = self.forward(data_t1, apply_classifier=True)
 
+                # Non-finite outputs: skip the batch before the loss (an SVD of
+                # NaN covariances may itself raise), count it, abort past the
+                # threshold.  A no-op on finite batches.
+                where = f"in epoch {epoch + 1}, batch {batch_idx}"
+                if not nan_guard.batch_is_finite(chi_t0, chi_t1, where=where):
+                    continue
+
                 # Calculate VAMP loss (negative VAMP score)
                 loss = self.vamp_score.loss(chi_t0, chi_t1)
 
                 # Get positive VAMP score for logging
                 vamp_score_val = -loss.item()
 
-                # Check for NaN loss
-                if torch.isnan(loss).any():
-                    if verbose:
-                        print(f"Warning: NaN loss detected in epoch {epoch + 1}, batch {batch_idx}")
+                # Non-finite loss: same treatment (was: print and skip, uncounted)
+                if not nan_guard.batch_is_finite(loss, where=where):
                     continue
 
                 # Backward pass
@@ -1080,6 +1095,8 @@ class VAMPNet(nn.Module):
                 global_batch += 1
 
             # End of epoch
+            history['nan_batches'] = nan_guard.total
+            nan_guard.check_epoch_has_steps(n_batches, where=f"in epoch {epoch + 1}")
 
             # Calculate average train score for this epoch
             avg_train_score = epoch_score_sum / max(1, n_batches)
@@ -1112,6 +1129,7 @@ class VAMPNet(nn.Module):
                 current_val_score = avg_train_score
                 if verbose:
                     print(f"Epoch {epoch + 1}/{n_epochs}, Train VAMP: {avg_train_score:.4f}")
+            nan_guard.check_epoch_score(current_val_score, where=f"after epoch {epoch + 1}")
 
             # This epoch's work is done — count it, so an early-stopped or resumed
             # run reports the true number of epochs behind the saved model.
@@ -1191,6 +1209,7 @@ class VAMPNet(nn.Module):
             print(f"Loaded best model with score: {best_score:.4f}")
 
         # Add best score to history
+        history['nan_batches'] = nan_guard.total
         history['epochs_run'] = max(epochs_run, start_epoch)
         history['best_score'] = best_score
         history['best_epoch'] = len(

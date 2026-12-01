@@ -6,8 +6,8 @@
 # Run all unit tests
 pytest tests/ -v
 
-# Run integration tests (requires real MD data)
-pytest tests/ -v -m integration
+# Run integration tests (requires real MD data, see "Integration Tests")
+PYGV_TEST_DATA=/path/to/datasets pytest tests/ -v -m integration
 
 # Run everything
 pytest tests/ -v --tb=short
@@ -52,9 +52,20 @@ pytest tests/ -v -s              # Show print output
 Integration tests use real MD trajectory data and are marked with `@pytest.mark.integration`:
 
 ```bash
-pytest tests/ -v -m integration     # Run only integration tests
+PYGV_TEST_DATA=/path/to/datasets pytest tests/ -v -m integration  # Run only integration tests
 pytest tests/ -v -m "not integration"  # Skip integration tests
 ```
+
+The data location comes from the `PYGV_TEST_DATA` environment variable (no
+machine-specific default). When it is unset, or the directory lacks a dataset,
+the tests skip with a reason naming what is missing (`pytest -rs` shows it). The
+expected layout under `$PYGV_TEST_DATA` is documented in `tests/data_paths.py`:
+`ab42/trajectories/red/{topol.pdb,r1/}` and
+`NTL9/DESRES-Trajectory_NTL9-0-c-alpha/NTL9-0-c-alpha/{NTL9.pdb,*.dcd}`.
+
+`test_pipeline_e2e_synthetic.py` needs no data: it writes a tiny synthetic
+two-state PDB + DCD into `tmp_path` and runs preparation, training and analysis
+on CPU, so one end-to-end pipeline run is always part of the fast suite.
 
 They test the full pipeline (preparation → training → analysis) with:
 - **SchNet + .xtc** (AB42 protein)

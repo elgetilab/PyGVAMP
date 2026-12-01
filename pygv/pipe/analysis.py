@@ -30,6 +30,8 @@ from torch_geometric.loader import DataLoader
 from pygv.dataset.vampnet_dataset import VAMPNetDataset
 from pygv.utils.pipe_utils import find_trajectory_files
 from pygv.utils.logging_utils import PipelineLogger
+from pygv.utils.run_warnings import (record_warning, format_warning_summary,
+                                     RequiredResultError)
 
 def get_model_and_traj_directory(args):
     """
@@ -98,7 +100,28 @@ def load_model(model_path, args, device):
         print(f"Model loaded to {device} (type: {type(model).__name__})")
         return model
     except Exception as e:
-        sys.exit(f"Error loading model: {str(e)}")
+        # Required result: nothing downstream is meaningful without the model.
+        # Raised (not sys.exit) so the orchestrator records it in
+        # pipeline_summary.json before the CLI exits non-zero.
+        raise RequiredResultError(f"Error loading model {model_path}: {e}") from e
+
+
+def require_finite_probs(probs):
+    """Refuse to analyse state assignments that contain NaN/inf.
+
+    Every kinetic estimate below (transition matrix, ITS, CK, populations) is a
+    function of ``probs``; one NaN row poisons all of them.  Until W1 the model's
+    forward pass rewrote NaN to 1e-6, which produced finite-looking garbage
+    (PaiNN: VAMP-2 = 1.0) instead of an error.
+    """
+    arr = np.asarray(probs)
+    bad = ~np.isfinite(arr)
+    if bad.any():
+        n_rows = int(bad.reshape(arr.shape[0], -1).any(axis=1).sum()) if arr.ndim else 1
+        raise RequiredResultError(
+            f"State assignments contain non-finite values in {n_rows} of "
+            f"{arr.shape[0] if arr.ndim else 1} frames; refusing to compute kinetics "
+            f"from them (the model produced NaN/inf on these inputs).")
 
 def create_dataset_and_loader(args):
     """Create dataset and data loader"""
@@ -130,14 +153,13 @@ def create_dataset_and_loader(args):
     # Get frames dataset instead of time-lagged pairs dataset
     frames_dataset = dataset.get_frames_dataset(return_pairs=False)
 
-    # Longest lag the kinetic estimators below need: ITS goes to 5x lag, the
-    # CK test (lags 0.5/1/2 x lag, 5 steps) to 2 x lag x 4 = 8x lag.
-    timestep_ns = dataset._infer_timestep(timestep_override_ns=getattr(args, 'timestep', None)) / 1000
-    lag_frames = max(1, int(round(args.lag_time / (timestep_ns * args.stride))))
+    # Attention / embedding / structure pass: capped, as contiguous blocks.
+    # Kinetics use their own (by default uncapped) pass: create_kinetics_loader.
+    _, max_lag_frames = kinetic_lag_frames(dataset, args)
     frames_dataset, segment_lengths = select_analysis_frames(
         dataset, frames_dataset,
         max_frames=getattr(args, 'analysis_max_frames', 50_000),
-        max_lag_frames=8 * lag_frames,
+        max_lag_frames=max_lag_frames,
     )
 
     print(f"Dataset created with {len(frames_dataset)} frames for analysis")
@@ -187,6 +209,48 @@ def select_analysis_frames(dataset, frames_dataset, max_frames, max_lag_frames, 
         print(f"WARNING: no contiguous segment is longer than {max_lag_frames} frames; "
               f"long-lag ITS/CK points will be NaN")
     return frames_dataset, segment_lengths
+
+
+def kinetic_lag_frames(dataset, args):
+    """Analysis lag in frames, and the longest lag the kinetic estimators use.
+
+    ITS goes to 5x lag, the CK test (lags 0.5/1/2 x lag, 5 steps) to
+    2 x lag x 4 = 8x lag.
+    """
+    timestep_ns = dataset._infer_timestep(timestep_override_ns=getattr(args, 'timestep', None)) / 1000
+    lag_frames = max(1, int(round(args.lag_time / (timestep_ns * args.stride))))
+    return lag_frames, 8 * lag_frames
+
+
+def create_kinetics_loader(dataset, args):
+    """Loader over the frames the kinetics are computed from.
+
+    Transition matrix, ITS, CK and the state diagnostics only need state
+    probabilities, which are cheap to compute for every frame. So unlike the
+    attention/embedding pass (capped at ``analysis_max_frames``), kinetics use
+    all frames by default; ``kinetics_max_frames`` caps them (as contiguous
+    blocks) for datasets too large to run inference over in reasonable time.
+
+    Returns (loader, segment_lengths); the loader yields frames in time order.
+    """
+    from pygv.utils.pipe_utils import available_cpus
+    frames_dataset = dataset.get_frames_dataset(return_pairs=False)
+    cap = getattr(args, 'kinetics_max_frames', None)
+    _, max_lag_frames = kinetic_lag_frames(dataset, args)
+    frames_dataset, segment_lengths = select_analysis_frames(
+        dataset, frames_dataset,
+        max_frames=int(cap) if cap else len(frames_dataset),
+        max_lag_frames=max_lag_frames,
+    )
+    n_workers = max(0, min(available_cpus(), 8) - 1)
+    loader = DataLoader(
+        frames_dataset,
+        shuffle=False,
+        batch_size=getattr(args, 'batch_size', None) or 32,
+        num_workers=n_workers,
+        pin_memory=torch.cuda.is_available() and not args.cpu,
+    )
+    return loader, segment_lengths
 
 
 def analyze_trajectories(model, paths, args):
@@ -254,6 +318,13 @@ def run_analysis(args=None):
     if args is None:
         args = parse_anly_args()
 
+    # Optional-output failures (plots, PyMOL, interactive report) are collected
+    # here and returned in results['warnings']; required results (transition
+    # matrix, diagnostics, state structures, ITS, CK) raise.
+    run_warnings = getattr(args, 'run_warnings', None)
+    if run_warnings is None:
+        run_warnings = []
+
     # Get paths to model and trajectory files
     paths = get_model_and_traj_directory(args)
 
@@ -291,8 +362,26 @@ def run_analysis(args=None):
         return_tensors=False
     )
 
-    from pygv.utils.segments import save_segment_lengths
+    require_finite_probs(probs)
+
+    from pygv.utils.segments import save_segment_lengths, save_kinetics_probs
     save_segment_lengths(paths['analysis_dir'], segment_lengths)
+
+    # ---- Step 2b: kinetics pass (probabilities only, all frames) ----
+    # The pass above is capped for attention/embeddings. Kinetics from a few
+    # dozen blocks are noisy for rare states (a state seen in one block gives
+    # a non-physical Koopman eigenvalue > 1), so they get their own pass.
+    kin_loader, kin_segments = create_kinetics_loader(dataset, args)
+    if sum(kin_segments) == len(probs) and list(kin_segments) == list(segment_lengths):
+        kin_probs = probs  # the capped pass already covered every frame
+    else:
+        from pygv.utils.analysis import infer_state_probs
+        print(f"\nKinetics inference on {sum(kin_segments)} frames "
+              f"({len(kin_segments)} contiguous segments)...")
+        kin_probs = infer_state_probs(model, kin_loader, device)
+        require_finite_probs(kin_probs)
+    del kin_loader
+    save_kinetics_probs(paths['analysis_dir'], kin_probs, kin_segments)
 
     timestep_override = getattr(args, 'timestep', None)
     inferred_timestep = dataset._infer_timestep(timestep_override_ns=timestep_override) / 1000  # Timestep in nanoseconds
@@ -308,8 +397,8 @@ def run_analysis(args=None):
 
         # Also compute count-based estimate for comparison
         count_based_K, _ = calculate_transition_matrices(
-            probs=probs, lag_time=args.lag_time, stride=args.stride, timestep=inferred_timestep,
-            segment_lengths=segment_lengths,
+            probs=kin_probs, lag_time=args.lag_time, stride=args.stride, timestep=inferred_timestep,
+            segment_lengths=kin_segments,
         )
 
         # Save both matrices
@@ -321,21 +410,21 @@ def run_analysis(args=None):
         print(f"Max |learned_K - count_K|: {np.max(np.abs(learned_K - count_based_K)):.6f}")
     else:
         original_transition_matrix, _ = calculate_transition_matrices(
-            probs=probs,
+            probs=kin_probs,
             lag_time=args.lag_time,
             stride=args.stride,
             timestep=inferred_timestep,
-            segment_lengths=segment_lengths,
+            segment_lengths=kin_segments,
         )
 
     plot_transition_probabilities(
-        probs=probs,
+        probs=kin_probs,
         save_dir=paths['analysis_dir'],
         protein_name=args.protein_name,
         lag_time=args.lag_time,
         stride=args.stride,
         timestep=inferred_timestep,
-        segment_lengths=segment_lengths,
+        segment_lengths=kin_segments,
     )
 
     # ---- Step 4-6: State diagnostics ----
@@ -353,7 +442,7 @@ def run_analysis(args=None):
 
     diagnostic_report = recommend_state_reduction(
         transition_matrix=original_transition_matrix,
-        probs=probs,
+        probs=kin_probs,
         population_threshold=population_threshold,
         jsd_threshold=jsd_threshold,
     )
@@ -400,7 +489,9 @@ def run_analysis(args=None):
         )
         print("Diagnostic plots saved.")
     except Exception as e:
-        print(f"Warning: Could not generate diagnostic plots: {e}")
+        # Optional output: the diagnostic itself (verdict, eigenvalues, JSD) is
+        # already in the saved report above; only the PNGs are missing.
+        record_warning(run_warnings, 'diagnostic_plots', e)
 
     # ---- Step 7-8: Attention maps (using final_probs) ----
     topology = md.load(args.top).topology
@@ -474,11 +565,12 @@ def run_analysis(args=None):
             state_structures=state_structures,
             save_dir=paths['analysis_dir'],
             protein_name=args.protein_name,
-            image_size=(800, 600)
+            image_size=(800, 600),
+            pymol_executable=getattr(args, 'pymol', None),
         )
         print("Representative state structures generated")
     except Exception as e:
-        print(f"Warning: PyMOL visualization skipped: {e}")
+        record_warning(run_warnings, 'pymol_state_ensemble', e)
 
     if has_attention:
         save_attention_colored_structures(
@@ -499,59 +591,66 @@ def run_analysis(args=None):
             )
             print("Attention-colored visualizations generated")
         except Exception as e:
-            print(f"Warning: PyMOL attention visualization skipped: {e}")
+            record_warning(run_warnings, 'pymol_attention_ensemble', e)
 
     # ---- Step 11: State network plot ----
     plot_state_network(
-        probs=final_probs,
+        probs=kin_probs,
         state_structures=state_structures,
         save_dir=paths['analysis_dir'],
         protein_name=args.protein_name,
         lag_time=args.lag_time,
         stride=args.stride,
         timestep=inferred_timestep,
-        segment_lengths=segment_lengths,
+        segment_lengths=kin_segments,
     )
     print("State network plotted")
 
-    # ---- Step 12: ITS analysis ----
+    # ---- Step 12: ITS analysis (required result) ----
     try:
         from pygv.utils.its import analyze_implied_timescales
         # Generate lag times: 10 points from timestep*stride to 5*lag_time
+        # Grid in whole frames: a non-integer frame lag would be rounded by
+        # get_its, and a lag below one frame would round to 0 (identity Koopman).
         effective_timestep = inferred_timestep * args.stride
-        max_lag = min(5 * args.lag_time, (max(segment_lengths) * effective_timestep) / 3)
-        its_lag_times = np.linspace(effective_timestep, max_lag, 10).tolist()
+        max_lag = min(5 * args.lag_time, (max(kin_segments) * effective_timestep) / 3)
+        max_lag_frames = max(1, int(max_lag / effective_timestep))
+        its_lag_frames = np.unique(np.round(np.linspace(1, max_lag_frames, 10)).astype(int))
+        its_lag_times = (its_lag_frames * effective_timestep).tolist()
 
         print("\nRunning implied timescales analysis...")
         analyze_implied_timescales(
-            probs=final_probs,
+            probs=kin_probs,
             save_dir=paths['analysis_dir'],
             protein_name=args.protein_name,
             lag_times_ns=its_lag_times,
             stride=args.stride,
             timestep=inferred_timestep,
-            segment_lengths=segment_lengths,
+            segment_lengths=kin_segments,
         )
     except Exception as e:
-        print(f"Warning: ITS analysis failed: {e}")
+        raise RequiredResultError(f"ITS analysis failed: {type(e).__name__}: {e}") from e
 
-    # ---- Step 13: Chapman-Kolmogorov test ----
+    # ---- Step 13: Chapman-Kolmogorov test (required result) ----
     try:
         from pygv.utils.ck import run_ck_analysis
-        ck_lag_times = [args.lag_time * m for m in [0.5, 1.0, 2.0] if args.lag_time * m > 0]
+        # Drop multiples that are shorter than one frame (lag 0 is meaningless).
+        ck_step = inferred_timestep * args.stride
+        ck_lag_times = [args.lag_time * m for m in [0.5, 1.0, 2.0]
+                        if round(args.lag_time * m / ck_step) >= 1]
 
         print("\nRunning Chapman-Kolmogorov test...")
         run_ck_analysis(
-            probs=final_probs,
+            probs=kin_probs,
             save_dir=paths['analysis_dir'],
             protein_name=args.protein_name,
             lag_times_ns=ck_lag_times,
             stride=args.stride,
             timestep=inferred_timestep,
-            segment_lengths=segment_lengths,
+            segment_lengths=kin_segments,
         )
     except Exception as e:
-        print(f"Warning: CK test failed: {e}")
+        raise RequiredResultError(f"CK test failed: {type(e).__name__}: {e}") from e
 
     # ---- Step 14: Interactive report ----
     experiment_dir = os.path.dirname(os.path.dirname(paths['analysis_dir']))
@@ -575,7 +674,7 @@ def run_analysis(args=None):
             if report_path:
                 print(f"Merged interactive report: {report_path}")
         except Exception as e:
-            print(f"Warning: Could not generate merged interactive report: {e}")
+            record_warning(run_warnings, 'interactive_report', e)
 
     # Build results dict
     results = {
@@ -584,11 +683,14 @@ def run_analysis(args=None):
         "args": args,
         "probs": final_probs,
         "original_probs": probs,
+        "kinetics_probs": kin_probs,
+        "kinetics_segment_lengths": kin_segments,
         "embeddings": embeddings,
         "diagnostic_report": diagnostic_report,
         "state_attention_maps": state_attention_maps,
         "state_populations": state_populations,
         "is_reversible": is_reversible,
+        "warnings": run_warnings,
     }
 
     print(f"\nResults saved to: {paths['analysis_dir']}")
@@ -603,5 +705,9 @@ if __name__ == "__main__":
     # Start logging to analysis directory
     log_dir = os.path.join(os.path.expanduser(args.analysis_dir), "logs")
     with PipelineLogger(log_dir=log_dir):
-        # Run the analysis pipeline
-        run_analysis(args=args)
+        # Run the analysis pipeline.  Required-result failures raise (non-zero
+        # exit); optional-output failures are listed here.
+        results = run_analysis(args=args)
+        summary = format_warning_summary(results.get('warnings'))
+        if summary:
+            print("\n" + summary)

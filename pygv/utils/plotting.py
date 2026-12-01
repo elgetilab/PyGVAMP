@@ -15,6 +15,7 @@ import mdtraj as md
 
 import matplotlib.gridspec as gridspec
 
+import shutil
 import subprocess
 from pygv.utils.analysis import calculate_transition_matrices
 
@@ -492,8 +493,12 @@ def plot_state_edge_attention_maps(
     # Order states by population (highest first)
     states_order = np.argsort(-state_populations)
 
-    # Convert residue indices to actual tick labels if provided
-    if residue_indices is not None:
+    # Residue numbers label the axes only when there is one graph node per
+    # residue (e.g. a Cα selection). With several atoms per residue (alanine
+    # dipeptide's 'not element H': 10 atoms, 3 residues) the residue list is
+    # shorter than the axis and matplotlib raised on set_ticklabels, which
+    # aborted the whole analysis; fall back to node numbers instead.
+    if residue_indices is not None and len(residue_indices) == n_atoms:
         tick_labels = [str(res) for res in residue_indices]
     else:
         tick_labels = [str(i + 1) for i in range(n_atoms)]
@@ -1243,13 +1248,34 @@ def plot_all_residue_attention_directions(
         plt.close(fig)
 
 
+def resolve_pymol_executable(override: Optional[str] = None) -> Optional[str]:
+    """Locate the PyMOL command-line executable.
+
+    ``override`` (the ``--pymol`` CLI option) may be a path or a command name; it
+    is used if it resolves to an executable. Otherwise ``shutil.which('pymol')``.
+    Returns None when nothing is found: PyMOL images are optional output, so
+    callers skip them rather than fail.
+    """
+    if override:
+        candidate = os.path.expanduser(override)
+        if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
+            return os.path.abspath(candidate)
+        found = shutil.which(candidate)
+        if found:
+            return found
+        print(f"WARNING: --pymol {override!r} is not an executable file or a command "
+              f"on PATH; falling back to 'pymol' on PATH.")
+    return shutil.which('pymol')
+
+
 def visualize_state_ensemble(
         state_structures: dict,
         save_dir: str,
         protein_name: str,
         ray_opaque_background: str = "off",
         use_transparency: bool = True,
-        image_size: tuple = (1200, 1200)
+        image_size: tuple = (1200, 1200),
+        pymol_executable: Optional[str] = None,
 ):
     """
     Create PyMOL visualizations of state ensembles from multiple angles.
@@ -1268,6 +1294,11 @@ def visualize_state_ensemble(
         Whether to apply transparency to lower-ranked structures
     image_size : tuple, optional
         Size of output images (width, height) in pixels
+    pymol_executable : str, optional
+        PyMOL command-line executable (path or name on PATH; the pipeline's
+        ``--pymol``). Used only when the ``pymol`` Python module cannot be
+        imported. Default: ``shutil.which('pymol')``. When none is found the
+        script is still written and the images are skipped with a message.
     """
     # Define viewing angles (front, side, top)
     views = {
@@ -1493,7 +1524,10 @@ def visualize_state_ensemble(
 
         print(f"Created PyMOL script at {temp_script_path}")
 
-        # Execute the script with PyMOL
+        # Execute the script with PyMOL. `pymol_executable` was never defined
+        # here before (NameError, swallowed by the caller as "PyMOL
+        # visualization skipped"), so this path had never produced an image.
+        pymol_executable = resolve_pymol_executable(pymol_executable)
         if pymol_executable:
             print(f"Running PyMOL with script...")
             try:
@@ -1504,8 +1538,9 @@ def visualize_state_ensemble(
             except subprocess.CalledProcessError as e:
                 print(f"ERROR: PyMOL execution failed with return code {e.returncode}")
         else:
-            print("ERROR: PyMOL executable not found, cannot generate visualizations.")
-            print(f"Please run this script manually with PyMOL: {temp_script_path}")
+            print("PyMOL not found (no 'pymol' module, no executable on PATH, no --pymol); "
+                  "skipping ensemble images.")
+            print(f"To render them later, run: pymol -qc {temp_script_path}")
 
     print("Visualization process completed")
 

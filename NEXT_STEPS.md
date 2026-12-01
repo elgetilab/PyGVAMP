@@ -46,6 +46,66 @@ Plan with seven independent workstreams (fail loudly, packaging, CI matrix, test
 hygiene, analysis output format, correctness debt, docs), acceptance criteria
 and merge order: [`claude/TOOL_READINESS_PLAN.md`](claude/TOOL_READINESS_PLAN.md).
 
+**State on `tool/integration` (2026-12-01):** all tracks merged: W5, W2+W3, then
+W4+W6 and W1. Their verifiers had failed them; both blockers were fixed before
+the merge.
+- W1: ITS failures were still swallowed inside `analyze_implied_timescales`.
+- W4+W6: the library started `os.cpu_count()` DataLoader workers outside Slurm.
+
+Also on `tool/integration`: full-frame kinetics plus the Koopman eigenvalue
+guard (see item 1). `tool/w7-docs` is merged up to date with these. Fast
+suite: 868 passed, 0 failed, at OMP 1 and 4, on the cluster login node.
+
+Open items:
+
+- [ ] **W3 acceptance needs `main`:** the green CI badge on `main` and the
+      check that a reintroduced `cm.get_cmap` fails a matrix cell can only be
+      done after the merge to `main`.
+- [ ] **Speed claim: measure it or leave it out.** The old README claimed "up to
+      50x" over the original GraphVAMPNet with no measurement behind it. W7
+      replaced the claim with a statement that it is unmeasured. To measure it,
+      run the original GraphVAMPNet (ghorbanimahdi73/GraphVampNet) and PyGVAMP
+      on the same system and hardware (one GPU, e.g. Trp-cage at the paper
+      configuration), with matching graph size, batch size and k. Report
+      median epoch wall time over ≥5 epochs after warm-up, plus preprocessing
+      time separately. Put the number and the exact commands in the README only
+      if it holds up.
+- [x] **DataLoader worker count.** Outside Slurm, workers are now limited to
+      the CPU affinity, capped at 8. A training failure exits non-zero (W1).
+      A `--num_workers` flag would still be nice to have.
+- [ ] **`--only_analysis` rebuilds graphs from the CLI, not from the run's
+      `config.yaml`.** In the alanine tutorial, a re-analysis without the
+      training's `--n_neighbors 5` built graphs with 4 neighbours. The trained
+      model then gave populations 0.24/0.72/0.00/0.04 and eigenvalues below
+      0.01, instead of 0.60/0.06/0.16/0.19 with diagnostic λ₂ ≈ 0.48. It exited 0 and wrote
+      `analysis_complete.json`. Fix: on `--resume`, load the data, graph and
+      model settings from `config.yaml` and refuse conflicting CLI values. The
+      README and tutorial currently say to repeat the full command.
+- [ ] **`--only_analysis` on a resumed run silently finds no model** unless
+      `--epochs` matches the trained budget. The completion marker requires
+      `epochs_requested ≥` the current request, and the request defaults to
+      the preset's epoch count. The run then prints "No trained models found"
+      and exits 1 (W1). Better: ignore the epoch budget when `--only_analysis`
+      is set.
+- [ ] **Retrain-loop analyses write no `analysis_complete.json`.**
+      `_run_retrain_loop` does not call `_write_analysis_marker`, so on resume
+      every `*_retrained*` analysis runs again. This was seen in the tutorial's
+      discovery run.
+- [ ] **State discovery is slow on a CPU.** Graph2Vec plus the t-SNE/KMeans/GMM
+      sweep on 37,500 alanine graphs took 25 min with 4 threads, compared with
+      about 3 min for the training itself. Graph2Vec always trains on every
+      frame. The sweep subsamples only above `clustering_max_samples`, which is
+      100k by default and not a CLI flag. Measure which part dominates, then
+      expose a smaller cap.
+- [ ] **Attention plots with several atoms per residue.**
+      `plot_state_edge_attention_maps` raised on these, which aborted the whole
+      analysis. It was fixed on `tool/w7-docs`
+      (`tests/test_attention_map_labels.py`). The interactive report's 3D
+      attention view still warns "PDB has 3 residues but attention values have
+      10 dimensions" for the alanine heavy-atom selection. Aggregate atom
+      attention to residues there, as `plot_state_attention_weights` already
+      does.
+
 ## 3. τ test — is the GraphVAMPNet gap a lag convention?
 
 **Question.** Our Trp-cage / Villin / NTL9 VAMP-2 undershoot the paper by

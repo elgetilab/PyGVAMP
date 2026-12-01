@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pygv"
+dynamic = ["version"]
+description = "Graph-based VAMPNet for MD trajectory analysis with PyTorch Geometric"
+readme = "README.md"
+requires-python = ">=3.10"
+# Ranges, not pins. The floors are what CI's "oldest" cells install
+# (.github/workflows/ci.yml); torch 2.5 is the university cluster's ceiling
+# (CentOS 7 / glibc 2.17), so it is the floor too.
+#
+# No torch_scatter / torch_sparse / torch_cluster / pyg_lib: every use in pygv
+# is behind `except ImportError` with the pure-torch fallback in
+# pygv/utils/alternative_torch_scatter.py (complete since 8f9ef7b). If they are
+# installed they are used; nothing requires them. tests/test_packaging.py
+# enforces both halves of that statement.
+dependencies = [
+    "torch>=2.5",
+    "torch_geometric>=2.5",
+    "numpy>=1.26",
+    "scipy",
+    "matplotlib>=3.7",
+    "pandas",
+    "scikit-learn",
+    "mdtraj",
+    "gensim",
+    "pyyaml",
+    "sympy",
+    "jinja2>=3.0",
+    "tqdm",
+    "joblib",
+]
+
+[project.optional-dependencies]
+# UMAP projections in state discovery / the interactive report (falls back to
+# PCA when missing).
+umap = ["umap-learn"]
+# PyMOL structure images. Optional and NOT pip-installable everywhere: the
+# unofficial wheel has no build for old glibc (e.g. CentOS 7). The usual route
+# is conda: `conda install -c conda-forge pymol-open-source`. Without PyMOL the
+# pipeline writes .pml scripts instead of images.
+pymol = ["pymol-open-source-whl"]
+test = [
+    "pytest>=7",
+    "tomli>=1.1; python_version < '3.11'",
+]
+docs = [
+    "sphinx>=5",
+    "sphinx-rtd-theme",
+    "myst-parser",
+]
+
+[project.scripts]
+pygvamp = "pygv.pipe.master_pipeline:main"
+
+[project.urls]
+Repository = "https://github.com/elgetilab/PyGVAMP"
+
+[tool.setuptools.dynamic]
+version = { attr = "pygv.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["pygv", "pygv.*"]
+# templates/ and templates/assets/ have no __init__.py; namespace discovery
+# lists them so setuptools does not warn that their data "would be ignored".
+# examples/ holds standalone scripts, not library code.
+exclude = ["pygv.visualization.examples", "*.__pycache__"]
+namespaces = true
+
+[tool.setuptools.package-data]
+"pygv.visualization" = [
+    "templates/*.html",
+    "templates/assets/*.css",
+    "templates/assets/*.js",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: needs real MD data on disk; excluded from the fast suite and CI",
+]

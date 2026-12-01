@@ -267,7 +267,21 @@ Examples:
                         help='Force CPU usage even if CUDA is available')
     parser.add_argument('--no_continuous', action='store_true',
                         help='Treat each trajectory file as independent '
-                             '(time-lagged pairs will not cross file boundaries)')
+                             '(time-lagged pairs will not cross file boundaries). '
+                             'Use this for datasets of independent runs; the default '
+                             'concatenates all files as one trajectory and warns when '
+                             'many files are loaded that way.')
+    parser.add_argument('--pymol', type=str, default=None,
+                        help='PyMOL executable (path or command name) for the '
+                             'optional state-ensemble images. Default: "pymol" on '
+                             'PATH; when none is found the images are skipped and '
+                             'the PyMOL script is left for running by hand.')
+
+    parser.add_argument('--kinetics_max_frames', type=int, default=None,
+                        help='Frames used for the transition matrix, ITS and CK '
+                             '(a cheap probabilities-only pass). Default: all frames. '
+                             'Set it (e.g. 2000000) to cap inference time on very large '
+                             'datasets; frames are then taken as contiguous blocks.')
 
     # State diagnostics
     parser.add_argument('--population_threshold', type=float, default=None,
