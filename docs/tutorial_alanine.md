@@ -1,0 +1,237 @@
+# Tutorial: alanine dipeptide on a CPU
+
+This tutorial trains a 4-state graph VAMPNet on the public alanine dipeptide
+dataset. It then reads the analysis and lets the pipeline choose the number of
+states itself. Everything runs on a CPU.
+
+**How this was tested:** the commands below were run as written on 2026-12-01,
+on a CPU login node with 4 threads: Python 3.12, torch 2.5.1 (CPU),
+torch_geometric 2.8.1, matplotlib 3.11, numpy 1.26, without PyMOL or UMAP.
+Timings and numbers in the text come from that run. Expect the scores to differ
+slightly on other hardware and library versions.
+
+## 1. Install
+
+Follow [Install in the README](../README.md#install). Then check that it works:
+
+```bash
+pygvamp --help | head -3
+```
+
+## 2. Get the data
+
+The data is the standard mdshare/PyEMMA alanine dipeptide set: 3 independent
+trajectories of 250 ns each, written every 1 ps (750,000 frames in total), with
+no water. It has 22 atoms, 10 of them heavy atoms. The download is about 130 MB.
+
+```bash
+mkdir -p data/alanine
+BASE=http://ftp.imp.fu-berlin.de/pub/cmb-data
+for f in alanine-dipeptide-nowater.pdb alanine-dipeptide-{0,1,2}-250ns-nowater.xtc; do
+    curl -sSf -o "data/alanine/$f" "$BASE/$f"
+done
+ls -l data/alanine
+```
+
+(`cluster_scripts/download_alanine.sh` fetches the same files into a fixed
+directory on our workstation.)
+
+## 3. Limit the CPU use
+
+Training starts one DataLoader worker per core it sees. On a laptop that is
+fine. On a large shared machine it can run out of file descriptors at the
+first batch (`received 0 items of ancdata`). **That failure still exits 0**
+(see [the README](../README.md#did-the-run-actually-work)). Cap the workers and
+threads:
+
+```bash
+export SLURM_CPUS_PER_TASK=4 OMP_NUM_THREADS=4
+```
+
+## 4. Preview the run
+
+`--dry_run` checks the inputs and prints the experiments the pipeline would
+run, without running them:
+
+```bash
+pygvamp --traj_dir data/alanine --top data/alanine/alanine-dipeptide-nowater.pdb \
+    --file_pattern 'alanine-dipeptide-*-250ns-nowater.xtc' \
+    --protein_name alanine --output_dir runs --exp_name ala_k4 \
+    --selection 'not element H' --timestep 0.001 --stride 20 --lag_times 0.1 \
+    --n_states 4 --no_discover_states --max_retrains 0 --no_continuous --cpu \
+    --dry_run
+```
+
+What the data flags mean:
+
+- `--selection 'not element H'` makes each of the 10 heavy atoms a graph node.
+  A Cα-only selection would give a single node for this molecule.
+- `--timestep 0.001` sets 1 ps between saved frames. It is given explicitly
+  rather than read from the XTC.
+- `--stride 20` keeps every 20th frame: 37,500 frames, 20 ps apart.
+- `--lag_times 0.1` is a lag of 100 ps, which is 5 strided frames. Each lag
+  must be a whole number of strided frames; otherwise the pipeline stops with
+  the nearest valid values.
+- `--no_continuous` is needed because the three files are independent runs.
+  Without it, time-lagged pairs would span the end of one file and the start
+  of the next.
+- `--n_states 4 --no_discover_states --max_retrains 0` trains exactly k = 4.
+
+## 5. Train and analyse
+
+The model settings are the small SchNet that our RevGraphVAMP alanine
+reproduction uses (`cluster_scripts/alanine_rev_v1_array.sh`). They are trained
+here with plain VAMP-2 for 10 epochs:
+
+```bash
+pygvamp --traj_dir data/alanine --top data/alanine/alanine-dipeptide-nowater.pdb \
+    --file_pattern 'alanine-dipeptide-*-250ns-nowater.xtc' \
+    --protein_name alanine --output_dir runs --exp_name ala_k4 --seed 0 \
+    --selection 'not element H' --timestep 0.001 --stride 20 --lag_times 0.1 \
+    --n_states 4 --no_discover_states --max_retrains 0 --no_continuous --cpu \
+    --model schnet --encoder_variant v2 --hidden_dim 16 --output_dim 8 \
+    --n_interactions 4 --n_neighbors 5 --no_use_embedding \
+    --clf_num_layers 1 --clf_dropout 0 --clf_norm none \
+    --lr 5e-4 --weight_decay 1e-5 --epochs 10 --batch_size 1000
+```
+
+This took **about 6.5 minutes** with 4 threads: preprocessing about 30 s,
+training about 3 min, and two analysis passes. Analysis runs once after
+training and again in the analysis phase. The log prints one line per epoch:
+
+```
+Epoch 1/10, Train VAMP: 1.0572, Val VAMP: concat=1.0460, perbatch=1.0566±0.0069
+...
+Epoch 9/10, Train VAMP: 1.8185, Val VAMP: concat=1.8474, perbatch=1.8566±0.0439
+```
+
+## 6. Check that it actually worked
+
+The exit code is not enough (see the README). Check the summary and the
+markers:
+
+```bash
+python - <<'EOF'
+import json, glob
+s = json.load(open("runs/ala_k4/pipeline_summary.json"))
+print("trained :", list(s["trained_models"]))
+print("analysed:", s["analysis_completed"])
+assert s["analysis_completed"] and set(s["trained_models"]) == set(s["analysis_completed"]), "incomplete run"
+for m in glob.glob("runs/ala_k4/training/*/*/models/training_complete.json"):
+    d = json.load(open(m))
+    print(f"{m}: best VAMP-2 {d['best_score']:.3f} at epoch {d['best_epoch']} (ceiling k={d['n_states']})")
+EOF
+grep -n "failed" runs/ala_k4/logs/*.txt || echo "no failures logged"
+```
+
+Our run reached **VAMP-2 = 1.847** (concatenated validation estimator, best
+epoch 8; a second seed gave 1.81). The scale runs from 1 to k = 4:
+
+- 1.0 means nothing was learned (all frames in one state).
+- 4.0 would mean four perfectly long-lived states.
+
+For alanine at a 100 ps lag, only one process (the slow φ flip, about 1 ns)
+is much slower than the lag, so a value a little below 2 is expected. **A
+value that stays near 1.0** after the first epochs means training collapsed.
+With a larger model and a learning rate of 1e-3 we saw this at stride 20, with
+the score stuck at about 1.06. Rerun with another `--seed` or a lower `--lr`.
+
+## 7. Read the results
+
+All paths below are relative to `runs/ala_k4/analysis/lag0.1ns_4states/`:
+
+| File | What it shows |
+|---|---|
+| `alanine_state_counts.txt` | frames and population per state |
+| `alanine_transition_matrix_all_lag0.1ns.csv` / `.png` | row-stochastic transition matrix at τ |
+| `implied_timescales/alanine_its_summary.txt` and the plot | ITS vs lag; flat curves mean Markovian at that lag |
+| `chapman_kolmogorov/*.png` | CK test at 0.5τ, τ and 2τ |
+| `alanine_state_diagnostics.json` and the eigenvalue/JSD plots | whether k is too large |
+| `state_<i>/*.pdb` | 10 representative frames and the average structure per state |
+| `transformed_traj.npz` (`arr_0`) | per-frame state probabilities, frames × k |
+| `../../alanine_interactive_report.html` | everything above in one browsable page |
+
+What our run gave:
+
+- **Populations:** 0.60 / 0.06 / 0.16 / 0.19.
+- **ITS:** the slowest implied timescale levels off around 0.9–1.2 ns, which is
+  the known φ-flip timescale. The other two are below 0.1 ns, at or under the
+  lag time, so they are not resolved.
+- **Diagnostic:** `"effective_n_states": 3, "recommendation": "retrain"`. Two
+  of the four states (populations 0.16 and 0.19) exchange within one lag time
+  and are kinetically one state. This is how the diagnostic flags that k is
+  too large. The next section lets the pipeline act on it.
+
+To work with the probabilities directly:
+
+```bash
+python - <<'EOF'
+import numpy as np
+p = np.load("runs/ala_k4/analysis/lag0.1ns_4states/transformed_traj.npz")["arr_0"]
+print(p.shape, "hard-assignment populations:", np.bincount(p.argmax(1), minlength=p.shape[1]) / len(p))
+EOF
+```
+
+The per-frame edge attentions are in `edge_attentions.npz` and
+`edge_indices.npz`. Read them with
+`pygv.utils.ragged_io.load_edge_artifacts(<analysis dir>)`, which returns one
+array per frame.
+
+PyMOL is not installed here, so the log shows `PyMOL visualization skipped` and
+the `state_*` folders contain `.pdb` and `.pml` files instead of rendered PNGs.
+That is expected.
+
+## 8. Let the pipeline choose k
+
+Remove the three flags that fixed k. Preparation then runs Graph2Vec state
+discovery and proposes a k. After the first analysis, the diagnostic retrain
+loop can lower it further:
+
+```bash
+pygvamp --traj_dir data/alanine --top data/alanine/alanine-dipeptide-nowater.pdb \
+    --file_pattern 'alanine-dipeptide-*-250ns-nowater.xtc' \
+    --protein_name alanine --output_dir runs --exp_name ala_discover --seed 0 \
+    --selection 'not element H' --timestep 0.001 --stride 20 --lag_times 0.1 \
+    --max_states 6 --max_retrains 2 --no_continuous --cpu \
+    --model schnet --encoder_variant v2 --hidden_dim 16 --output_dim 8 \
+    --n_interactions 4 --n_neighbors 5 --no_use_embedding \
+    --clf_num_layers 1 --clf_dropout 0 --clf_norm none \
+    --lr 5e-4 --weight_decay 1e-5 --epochs 10 --batch_size 1000
+```
+
+DISCOVERY_RESULT
+
+## 9. Re-run only the analysis
+
+To regenerate plots after changing analysis code, or to redo the analysis of a
+finished model:
+
+```bash
+rm runs/ala_k4/analysis/lag0.1ns_4states/analysis_complete.json
+pygvamp --traj_dir data/alanine --top data/alanine/alanine-dipeptide-nowater.pdb \
+    --file_pattern 'alanine-dipeptide-*-250ns-nowater.xtc' \
+    --protein_name alanine --output_dir runs --resume ala_k4 --only_analysis \
+    --selection 'not element H' --timestep 0.001 --stride 20 --lag_times 0.1 \
+    --n_states 4 --no_discover_states --max_retrains 0 --no_continuous --cpu \
+    --model schnet --epochs 10
+```
+
+`--resume` is resolved relative to `--output_dir`. Keep `--epochs` at the value
+used for training: a finished model only counts when its recorded epoch budget
+is at least the one requested. With a different value, the run prints
+`No trained models found` and still exits 0.
+
+## 10. Going further
+
+- **Closer to the literature.** RevGraphVAMP (Huang 2024) reports VAMP-2
+  4.41 at k = 6, using every frame (`--stride 1`) and a 1 ps lag. Our
+  reproduction got 4.402 ± 0.244 over 10 seeds, with the reversible three-phase
+  schedule (`--reversible --rev_three_phase`). The full command is in
+  `cluster_scripts/alanine_rev_v1_array.sh` and the results are in
+  `experiments/revgraphvamp_repro.md`. It needs a GPU (750k frames, 350
+  epochs).
+- **Several lags at once.** Use `--lag_times 0.02 0.05 0.1 0.2 --auto_stride`
+  and compare the ITS across models. See
+  [Run modes](../README.md#run-modes).
+- **Comparing scores.** Only compare numbers at the same k, lag, stride and
+  estimator. See [Known caveats](../README.md#known-caveats).

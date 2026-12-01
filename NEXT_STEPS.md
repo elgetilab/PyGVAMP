@@ -46,6 +46,52 @@ Plan with seven independent workstreams (fail loudly, packaging, CI matrix, test
 hygiene, analysis output format, correctness debt, docs), acceptance criteria
 and merge order: [`claude/TOOL_READINESS_PLAN.md`](claude/TOOL_READINESS_PLAN.md).
 
+**State on `tool/integration` (2026-12-01):** W5 (merge 98d29c1) and W2+W3
+(merge c837f80) are merged. W7 (docs) is on `tool/w7-docs`, which is based on
+that integration head. Open items:
+
+- [ ] **Not merged into `tool/integration`:** W1 (fail loudly, branch
+      `tool/w1-fail-loudly`) and W4+W6 (test hygiene and correctness debt,
+      branch `tool/w4w6-tests-and-debt`). The README's exit-code section
+      describes the current behaviour: a failed training or analysis still exits 0.
+      Rewrite that section once W1 lands. The PyMOL `pymol_executable` caveat
+      can be dropped once W6 lands.
+- [ ] **W3 acceptance needs `main`:** the green CI badge on `main` and the
+      check that a reintroduced `cm.get_cmap` fails a matrix cell can only be
+      done after the merge to `main`.
+- [ ] **Speed claim: measure it or leave it out.** The old README claimed "up to
+      50x" over the original GraphVAMPNet with no measurement behind it. W7
+      replaced the claim with a statement that it is unmeasured. To measure it,
+      run the original GraphVAMPNet (ghorbanimahdi73/GraphVampNet) and PyGVAMP
+      on the same system and hardware (one GPU, e.g. Trp-cage at the paper
+      configuration), with matching graph size, batch size and k. Report
+      median epoch wall time over ≥5 epochs after warm-up, plus preprocessing
+      time separately. Put the number and the exact commands in the README only
+      if it holds up.
+- [ ] **DataLoader worker count is not configurable.** Training uses
+      `SLURM_CPUS_PER_TASK`, or all cores when it is unset, with
+      `persistent_workers` and `prefetch_factor=4`. On the 56-core cluster
+      login node (`ulimit -n` 1024), the alanine tutorial failed at the first
+      batch with `received 0 items of ancdata`, and the run exited 0 with
+      `trained_models: {}`. The README and tutorial document
+      `export SLURM_CPUS_PER_TASK=4` as a workaround. Fix: add a
+      `--num_workers` flag (default `min(available_cpus(), 8)`) and include
+      the failure in W1's must-fail set.
+- [ ] **`--only_analysis` on a resumed run silently finds no model** unless
+      `--epochs` matches the trained budget. The completion marker requires
+      `epochs_requested ≥` the current request, and the request defaults to
+      the preset's epoch count. The run then prints "No trained models found"
+      and exits 0. Either ignore the epoch budget when `--only_analysis` is set,
+      or fail loudly.
+- [ ] **Attention plots with several atoms per residue.**
+      `plot_state_edge_attention_maps` raised on these, which aborted the whole
+      analysis. It was fixed on `tool/w7-docs`
+      (`tests/test_attention_map_labels.py`). The interactive report's 3D
+      attention view still warns "PDB has 3 residues but attention values have
+      10 dimensions" for the alanine heavy-atom selection. Aggregate atom
+      attention to residues there, as `plot_state_attention_weights` already
+      does.
+
 ## 3. τ test — is the GraphVAMPNet gap a lag convention?
 
 **Question.** Our Trp-cage / Villin / NTL9 VAMP-2 undershoot the paper by

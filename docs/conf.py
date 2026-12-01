@@ -13,10 +13,19 @@ sys.path.insert(0, os.path.abspath('..'))
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = 'PyGVAMP'
-copyright = f'{datetime.now().year}, Your Name'
-author = 'Your Name'
-release = '0.1.0'
-version = '0.1.0'
+author = 'PyGVAMP developers'
+copyright = f'{datetime.now().year}, {author}'
+
+
+def _read_version():
+    # pygv/__init__.py holds __version__; read it without importing pygv (and torch)
+    import re
+    with open(os.path.join(os.path.dirname(__file__), '..', 'pygv', '__init__.py')) as fh:
+        return re.search(r"__version__\s*=\s*['\"]([^'\"]+)['\"]", fh.read()).group(1)
+
+
+release = _read_version()
+version = release
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -32,11 +41,13 @@ extensions = [
 ]
 
 # Add any paths that contain templates here, relative to this directory.
-templates_path = ['_templates']
+templates_path = []
 
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
-exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+# The other .md files in docs/ are internal design notes, not part of the site.
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store',
+                    'encoder_expressiveness_question.md', 'split_leakage_test_plan.md']
 
 # The suffix(es) of source filenames.
 source_suffix = {
@@ -51,7 +62,7 @@ master_doc = 'index'
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
 html_theme = 'sphinx_rtd_theme'
-html_static_path = ['_static']
+html_static_path = []
 
 # Theme options
 html_theme_options = {
@@ -129,7 +140,7 @@ latex_elements = {
 # (source start file, target name, title, author, documentclass [howto, manual, or own class]).
 latex_documents = [
     (master_doc, 'PyGVAMP.tex', 'PyGVAMP Documentation',
-     'Your Name', 'manual'),
+     author, 'manual'),
 ]
 
 # -- Options for manual page output ------------------------------------------
