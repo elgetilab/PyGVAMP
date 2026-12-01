@@ -4,6 +4,29 @@ import numpy as np
 from pygv.utils.ck import estimate_koopman_op
 
 
+def implied_timescales_from_koopman(koopman_op: np.ndarray, lag_ns: float):
+    """Implied timescales (slowest first) from one Koopman matrix.
+
+    The stationary process is the eigenvalue closest to 1 (for soft state
+    assignments the constant function is an exact eigenvector), not simply
+    the largest: an estimate with too few transitions out of a rare state can
+    produce a spurious eigenvalue above 1. Taking the largest as stationary
+    then shifted the real stationary eigenvalue (~1) into process 2 and gave
+    ITS of 1e7-1e9 ns. Remaining eigenvalues with |lambda| >= 1 have no
+    physical timescale; they are dropped, so process 2 is always the slowest
+    physical process, and the vector is NaN-padded at the fast end.
+
+    Returns (its, n_dropped) with ``len(its) == n_states - 1``.
+    """
+    lam = np.abs(np.linalg.eigvals(np.real(koopman_op)))
+    rest = np.delete(lam, int(np.argmin(np.abs(lam - 1.0))))
+    physical = np.sort(rest[(rest < 1.0) & (rest > 0.0)])[::-1]
+    n_dropped = int(np.sum(rest >= 1.0))
+    its = np.full(len(rest), np.nan)
+    its[:len(physical)] = -lag_ns / np.log(physical)
+    return its, n_dropped
+
+
 def get_its(
         probs: np.ndarray,
         lag_times_ns: list,
@@ -64,18 +87,12 @@ def get_its(
             its_array[:, t] = np.nan
             continue
 
-        # Get eigenvalues and calculate implied timescales
-        k_eigvals, _ = np.linalg.eig(np.real(koopman_op))
-        k_eigvals = np.sort(np.abs(k_eigvals))[::-1]  # Sort in descending order
-
-        # Exclude the stationary eigenvector (eigenvalue 1)
-        k_eigvals = k_eigvals[1:]
-
-        # Calculate implied timescales: -τ/ln|λ|
-        its = -lag_ns / np.log(k_eigvals)
-
-        # Store in results array
-        its_array[:, t] = its
+        # Implied timescales -tau/ln|lambda|, stationary process excluded
+        its_array[:, t], n_dropped = implied_timescales_from_koopman(koopman_op, lag_ns)
+        if n_dropped:
+            print(f"Warning: {n_dropped} non-physical Koopman eigenvalue(s) >= 1 at lag "
+                  f"{lag_ns} ns dropped (a state with too few transitions at this lag); "
+                  f"the slowest process(es) are reported from the remaining spectrum")
 
     return its_array, lag_times_ns
 

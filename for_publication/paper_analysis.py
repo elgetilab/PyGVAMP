@@ -104,18 +104,16 @@ def load_run_data(analysis_dir, protein_name):
     analysis_dir = Path(analysis_dir)
     data = {}
 
-    # State probabilities
-    probs_path = analysis_dir / "transformed_traj.npz"
-    if probs_path.exists():
-        npz = np.load(str(probs_path))
-        # The key might be 'arr_0' or 'probs'
-        key = list(npz.keys())[0]
-        data['probs'] = npz[key]
-        from pygv.utils.segments import load_segment_lengths
-        data['segment_lengths'] = load_segment_lengths(analysis_dir, len(data['probs']))
+    # State probabilities: kinetics_probs.npz (all frames) when present, else
+    # the capped transformed_traj.npz (+ segment_lengths.npy) of older runs.
+    from pygv.utils.segments import load_probs_for_kinetics
+    loaded = load_probs_for_kinetics(analysis_dir)
+    if loaded is not None:
+        data['probs'], data['segment_lengths'] = loaded
     else:
-        print(f"  Warning: {probs_path} not found")
+        print(f"  Warning: no state probabilities in {analysis_dir}")
         data['probs'] = None
+        data['segment_lengths'] = None
 
     # ITS data
     its_path = analysis_dir / "implied_timescales" / f"{protein_name}_its_data.npz"

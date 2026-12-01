@@ -510,6 +510,7 @@ class PipelineOrchestrator:
 
         # PyMOL executable for the optional ensemble images (None -> PATH)
         args.pymol = getattr(self.config, 'pymol', None)
+        args.kinetics_max_frames = getattr(self.config, 'kinetics_max_frames', None)
 
         # State diagnostics parameters
         args.population_threshold = self.config.population_threshold
@@ -1526,6 +1527,8 @@ def main():
         config.timestep = args.timestep
     if getattr(args, 'pymol', None) is not None:
         config.pymol = args.pymol
+    if getattr(args, 'kinetics_max_frames', None) is not None:
+        config.kinetics_max_frames = args.kinetics_max_frames
 
     # Reversible training
     if args.reversible:

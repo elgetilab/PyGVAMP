@@ -196,6 +196,7 @@ def stubbed_analysis(monkeypatch, tmp_path):
             "analysis_dir": str(analysis_dir)}),
         (an, "load_model", lambda path, args, device: torch.nn.Linear(2, 2)),
         (an, "create_dataset_and_loader", lambda args: (dataset, None, [len(probs)])),
+        (an, "create_kinetics_loader", lambda dataset, args: (None, [len(state["probs"])])),
         (an, "analyze_vampnet_outputs", lambda **k: (state["probs"], None, None, None)),
         (an, "plot_transition_probabilities", noop),
         (an.md, "load", lambda *a, **k: SimpleNamespace(topology=None)),

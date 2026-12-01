@@ -160,3 +160,59 @@ def load_segment_lengths(analysis_dir, n_frames: int) -> Optional[List[int]]:
         print(f"Warning: {path} covers {sum(lengths)} frames but probs has {n_frames}; ignoring it")
         return None
     return lengths
+
+
+KINETICS_FILENAME = 'kinetics_probs.npz'
+
+
+def save_kinetics_probs(analysis_dir: str, probs: np.ndarray,
+                        segment_lengths: Sequence[int]) -> str:
+    """Persist the state probabilities the kinetics were computed from.
+
+    Analysis runs a cheap probs-only inference pass over every frame for the
+    transition matrix, ITS and CK, separate from the (capped) frames used for
+    attention, embeddings and structures (``transformed_traj.npz``). Anything
+    that recomputes kinetics later should load this file, not
+    ``transformed_traj.npz``.
+    """
+    import os
+    path = os.path.join(analysis_dir, KINETICS_FILENAME)
+    np.savez_compressed(path, probs=np.asarray(probs, dtype=np.float32),
+                        segment_lengths=np.asarray(list(segment_lengths), dtype=np.int64))
+    return path
+
+
+def load_kinetics_probs(analysis_dir) -> Optional[Tuple[np.ndarray, List[int]]]:
+    """(probs, segment_lengths) from ``kinetics_probs.npz``; None if absent or inconsistent."""
+    import os
+    path = os.path.join(str(analysis_dir), KINETICS_FILENAME)
+    if not os.path.isfile(path):
+        return None
+    with np.load(path) as f:
+        probs = f['probs']
+        lengths = [int(n) for n in f['segment_lengths']]
+    if sum(lengths) != len(probs):
+        print(f"Warning: {path} is inconsistent ({sum(lengths)} vs {len(probs)} frames); ignoring it")
+        return None
+    return probs, lengths
+
+
+def load_probs_for_kinetics(analysis_dir) -> Optional[Tuple[np.ndarray, Optional[List[int]]]]:
+    """Best available probabilities for recomputing kinetics from a saved run.
+
+    Prefers ``kinetics_probs.npz`` (all frames). Falls back to
+    ``transformed_traj.npz`` plus ``segment_lengths.npy`` (the capped
+    contiguous blocks, runs from before full-frame kinetics), then to
+    ``transformed_traj.npz`` alone (segment_lengths None: only correct if the
+    analysis was never subsampled). None if no probabilities are saved.
+    """
+    import os
+    kin = load_kinetics_probs(analysis_dir)
+    if kin is not None:
+        return kin
+    path = os.path.join(str(analysis_dir), 'transformed_traj.npz')
+    if not os.path.isfile(path):
+        return None
+    with np.load(path) as f:
+        probs = f[f.files[0]]
+    return probs, load_segment_lengths(analysis_dir, len(probs))
