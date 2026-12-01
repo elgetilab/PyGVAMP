@@ -12,6 +12,7 @@ import datetime
 from pygv.utils.plotting import plot_vamp_scores
 from pygv.utils.nn_utils import monitor_gradients
 from tqdm import tqdm
+from pygv.vampnet.nan_guard import NaNBatchGuard, DEFAULT_MAX_CONSECUTIVE_NAN_BATCHES
 
 
 class RevVAMPNet(nn.Module):
@@ -210,10 +211,8 @@ class RevVAMPNet(nn.Module):
             try:
                 probs = self.classifier_module(features)
 
-                # Check for NaN values
-                if torch.isnan(probs).any():
-                    print("Warning: NaN values detected in classifier output")
-                    probs = torch.nan_to_num(probs, nan=1e-6)
+                # NaN outputs are returned as-is (no longer rewritten to 1e-6);
+                # the training loops count and abort, see vampnet/nan_guard.py.
 
                 if return_features:
                     return probs, features
@@ -583,12 +582,14 @@ class RevVAMPNet(nn.Module):
             early_stopping=None,
             early_stopping_tol=0.0,
             early_stopping_min_epochs=0,
-            callbacks=None
+            callbacks=None,
+            max_consecutive_nan_batches=DEFAULT_MAX_CONSECUTIVE_NAN_BATCHES,
     ):
         """
         Train the RevVAMPNet model using negative log-likelihood loss.
 
-        Parameters are identical to VAMPNet.fit(). The key differences are:
+        Parameters are identical to VAMPNet.fit() (including the non-finite
+        batch guard ``max_consecutive_nan_batches``). The key differences are:
         - Loss is NLL (lower is better), not negative VAMP score
         - Best model tracks lowest NLL instead of highest VAMP score
         - Score logging records NLL values
@@ -657,6 +658,8 @@ class RevVAMPNet(nn.Module):
                     f"(rel tol={early_stopping_tol}, min_epochs={early_stopping_min_epochs})"
                 )
 
+        nan_guard = NaNBatchGuard(max_consecutive=max_consecutive_nan_batches, verbose=True)
+
         for epoch in range(n_epochs):
             self.train()
 
@@ -673,13 +676,15 @@ class RevVAMPNet(nn.Module):
                 chi_t0, _ = self.forward(data_t0, apply_classifier=True)
                 chi_t1, _ = self.forward(data_t1, apply_classifier=True)
 
+                where = f"in epoch {epoch + 1}, batch {batch_idx}"
+                if not nan_guard.batch_is_finite(chi_t0, chi_t1, where=where):
+                    continue
+
                 # NLL loss (lower is better)
                 loss = self.rev_score.loss(chi_t0, chi_t1)
                 nll_val = loss.item()
 
-                if torch.isnan(loss).any():
-                    if verbose:
-                        print(f"Warning: NaN loss detected in epoch {epoch + 1}, batch {batch_idx}")
+                if not nan_guard.batch_is_finite(loss, where=where):
                     continue
 
                 loss.backward()
@@ -722,6 +727,8 @@ class RevVAMPNet(nn.Module):
                 global_batch += 1
 
             # End of epoch
+            history['nan_batches'] = nan_guard.total
+            nan_guard.check_epoch_has_steps(n_batches, where=f"in epoch {epoch + 1}")
             avg_train_nll = epoch_loss_sum / max(1, n_batches)
             history['train_scores'].append(avg_train_nll)
             history['epochs'].append(epoch)
@@ -739,6 +746,7 @@ class RevVAMPNet(nn.Module):
                 current_val_nll = avg_train_nll
                 if verbose:
                     print(f"Epoch {epoch + 1}/{n_epochs}, Train NLL: {avg_train_nll:.4f}")
+            nan_guard.check_epoch_score(current_val_nll, where=f"after epoch {epoch + 1}")
 
             # Model selection — strict-minimum NLL drives best-model save.
             if current_val_nll < best_score:
@@ -797,6 +805,7 @@ class RevVAMPNet(nn.Module):
             self.load_state_dict(best_model_state)
             print(f"Loaded best model with NLL: {best_score:.4f}")
 
+        history['nan_batches'] = nan_guard.total
         history['best_score'] = best_score
         history['best_epoch'] = len(
             history['train_scores']) - no_improvement_count - 1 if no_improvement_count > 0 else len(
@@ -1043,7 +1052,8 @@ class RevVAMPNet(nn.Module):
                         epoch_chi=100, epoch_us=100, epoch_all=100,
                         lr_chi=5e-4, lr_us=5e-4, lr_all=1e-4,
                         weight_decay=1e-5, save_dir='models', verbose=True,
-                        algebraic_us_init=True):
+                        algebraic_us_init=True,
+                        max_consecutive_nan_batches=DEFAULT_MAX_CONSECUTIVE_NAN_BATCHES):
         """RevGraphVAMP training schedule (faithful to their train_ala.py).
 
         Verified 2026-07-24 against a local clone of DS00HY/RevGraphVamp. Their
@@ -1070,6 +1080,11 @@ class RevVAMPNet(nn.Module):
 
         Requires ``attach_vampe_layer()`` to have been called. Returns a history
         dict; loads the best (phase-3) model state before returning.
+
+        Non-finite batches are skipped and counted (``history['nan_batches']``);
+        ``max_consecutive_nan_batches`` in a row, a phase epoch with no finite
+        batch, or a non-finite validation VAMP-2 abort with
+        ``NonFiniteTrainingError`` (see vampnet/nan_guard.py).
         """
         if not hasattr(self, 'vampu'):
             raise RuntimeError("call attach_vampe_layer() before fit_three_phase()")
@@ -1085,9 +1100,12 @@ class RevVAMPNet(nn.Module):
             d0, d1 = batch
             return d0.to(device, non_blocking=True), d1.to(device, non_blocking=True)
 
-        history = {'phase_epoch_loss': [], 'val_vamp2': [], 'val_vampe': []}
+        history = {'phase_epoch_loss': [], 'val_vamp2': [], 'val_vampe': [],
+                   'nan_batches': 0}
         best_vamp2 = -float('inf')
         best_state = None
+        nan_guard = NaNBatchGuard(max_consecutive=max_consecutive_nan_batches,
+                                  verbose=True)
 
         def _consider_best(scores):
             """Track/persist the best model by val VAMP-2 (headline metric).
@@ -1098,6 +1116,7 @@ class RevVAMPNet(nn.Module):
             nonlocal best_vamp2, best_state
             if not scores:
                 return
+            nan_guard.check_epoch_score(scores['vamp2'], where="(validation VAMP-2)")
             history['val_vamp2'].append(scores['vamp2'])
             history['val_vampe'].append(scores['vampe'])
             if scores['vamp2'] > best_vamp2:
@@ -1131,17 +1150,24 @@ class RevVAMPNet(nn.Module):
                 epoch_loss, n_batches = 0.0, 0
                 iterator = tqdm(train_loader, desc=f"[{name}] {epoch+1}/{n_epochs}",
                                 leave=False) if verbose else train_loader
-                for batch in iterator:
+                for batch_idx, batch in enumerate(iterator):
                     d0, d1 = to_device(batch)
                     optimizer.zero_grad()
                     chi_t0, chi_t1 = self._chi_pair(d0, d1)
+                    where = f"in phase '{name}' epoch {epoch + 1}, batch {batch_idx}"
+                    if not nan_guard.batch_is_finite(chi_t0, chi_t1, where=where):
+                        continue
                     loss = self._phase_loss(chi_t0, chi_t1, loss_kind)
-                    if not torch.isfinite(loss):
+                    # Was a silent `continue`; now counted, aborting past the threshold.
+                    if not nan_guard.batch_is_finite(loss, where=where):
                         continue
                     loss.backward()
                     optimizer.step()
                     epoch_loss += loss.item()
                     n_batches += 1
+                history['nan_batches'] = nan_guard.total
+                nan_guard.check_epoch_has_steps(
+                    n_batches, where=f"in phase '{name}' epoch {epoch + 1}")
                 mean_loss = epoch_loss / max(n_batches, 1)
                 history['phase_epoch_loss'].append((name, epoch, mean_loss))
 
