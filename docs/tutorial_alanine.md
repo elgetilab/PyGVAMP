@@ -42,11 +42,8 @@ directory on our workstation.)
 
 ## 3. Limit the CPU use
 
-Training starts one DataLoader worker per core it sees. On a laptop that is
-fine. On a large shared machine it can run out of file descriptors at the
-first batch (`received 0 items of ancdata`). **That failure still exits 0**
-(see [the README](https://github.com/elgetilab/PyGVAMP/blob/main/README.md#did-the-run-actually-work)). Cap the workers and
-threads:
+Outside Slurm, training uses up to 8 DataLoader workers. On a shared machine
+you may want fewer, and to cap the BLAS threads as well:
 
 ```bash
 export SLURM_CPUS_PER_TASK=4 OMP_NUM_THREADS=4
@@ -111,8 +108,10 @@ Epoch 9/10, Train VAMP: 1.8185, Val VAMP: concat=1.8474, perbatch=1.8566±0.0439
 
 ## 6. Check that it actually worked
 
-The exit code is not enough (see the README). Check the summary and the
-markers:
+A non-zero exit code means a required result is missing (see
+[the README](https://github.com/elgetilab/PyGVAMP/blob/main/README.md#did-the-run-actually-work)).
+Exit 0 can still come with warnings about optional figures. Check the summary
+and the markers:
 
 ```bash
 python - <<'EOF'
@@ -152,7 +151,8 @@ All paths below are relative to `runs/ala_k4/analysis/lag0.1ns_4states/`:
 | `chapman_kolmogorov/*.png` | CK test at 0.5τ, τ and 2τ |
 | `alanine_state_diagnostics.json` and the eigenvalue/JSD plots | whether k is too large |
 | `state_<i>/*.pdb` | 10 representative frames and the average structure per state |
-| `transformed_traj.npz` (`arr_0`) | per-frame state probabilities, frames × k |
+| `kinetics_probs.npz` (`probs`, `segment_lengths`) | state probabilities of every frame, frames × k; the kinetics are computed from these |
+| `transformed_traj.npz` (`arr_0`) | state probabilities of the frames used for attention and structures (at most 50k) |
 | `../../alanine_interactive_report.html` | everything above in one browsable page |
 
 What our run gave:
@@ -175,7 +175,7 @@ To work with the probabilities directly:
 ```bash
 python - <<'EOF'
 import numpy as np
-p = np.load("runs/ala_k4/analysis/lag0.1ns_4states/transformed_traj.npz")["arr_0"]
+p = np.load("runs/ala_k4/analysis/lag0.1ns_4states/kinetics_probs.npz")["probs"]
 print(p.shape, "hard-assignment populations:", np.bincount(p.argmax(1), minlength=p.shape[1]) / len(p))
 EOF
 ```
@@ -185,9 +185,10 @@ The per-frame edge attentions are in `edge_attentions.npz` and
 `pygv.utils.ragged_io.load_edge_artifacts(<analysis dir>)`, which returns one
 array per frame.
 
-PyMOL is not installed here, so the log shows `PyMOL visualization skipped` and
-the `state_*` folders contain `.pdb` and `.pml` files instead of rendered PNGs.
-That is expected.
+PyMOL is not installed here, so the run prints a `WARNING [pymol…]` line and
+lists it under `warnings` in `pipeline_summary.json`. The `state_*` folders
+contain `.pdb` and `.pml` files instead of rendered PNGs. That is expected,
+and the run still exits 0.
 
 ## 8. Let the pipeline choose k
 
@@ -266,7 +267,7 @@ Why the full command:
   `analysis_complete.json`.
 - `--epochs` must match: a finished model only counts when its recorded epoch
   budget is at least the requested one. With a mismatch the run prints
-  `No trained models found` and still exits 0.
+  `No trained models found` and exits 1.
 - `--resume` is resolved relative to `--output_dir`.
 
 ## 10. Going further

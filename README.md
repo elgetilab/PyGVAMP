@@ -190,8 +190,8 @@ reproduction command.
   - The analysis rebuilds the graphs from the command-line flags, not from the
     experiment's `config.yaml`. A different `--n_neighbors`, `--selection` or
     `--stride` feeds the trained model graphs it was not trained on. The output
-    is then wrong but looks complete, and the run exits 0 (see the tutorial,
-    step 9).
+    is then wrong but looks complete, and the run exits 0: nothing can tell
+    a wrong graph from a right one (see the tutorial, step 9).
   - `--epochs` must match: a finished model only counts if its recorded epoch
     budget is at least the requested one.
 
@@ -224,7 +224,8 @@ reproduction command.
     ├── state_<i>/                    10 representative PDBs + average structure per state
     ├── state_<i>_attention/          the same, B-factor coloured by attention, .pml views
     ├── <protein>_state_<i>_attention.png, *_residue_attention_*.png
-    ├── transformed_traj.npz          per-frame state probabilities
+    ├── kinetics_probs.npz            state probabilities of every frame (probs, segment_lengths)
+    ├── transformed_traj.npz          state probabilities of the analysed (capped) frames
     ├── embeddings.npz, segment_lengths.npy, metadata.txt
     └── edge_attentions.npz, edge_indices.npz
 ```
@@ -233,11 +234,23 @@ reproduction command.
   container each** (`values` + `offsets` + `present`), not one `.npy` per
   frame. Read them with `pygv.utils.ragged_io.load_edge_artifacts`, which also
   reads the older per-file `edge_attentions/` directories.
-- Analysis runs on at most `analysis_max_frames` (50k) frames. These are taken
-  as contiguous blocks that do not cross a trajectory boundary (with
-  `--no_continuous`).
-  `segment_lengths.npy` records the blocks, so anything that recomputes
-  kinetics from saved probabilities can respect them.
+- **Two inference passes.** Kinetics (transition matrix, ITS, CK, state
+  diagnostics, state network) use a cheap probabilities-only pass over
+  **every frame**, saved as `kinetics_probs.npz`. Cap it with
+  `--kinetics_max_frames N` on very large datasets.
+  Attention maps, embeddings and structures run on at most
+  `analysis_max_frames` (50k) frames (`transformed_traj.npz`,
+  `embeddings.npz`, edge containers).
+  Both passes take frames as contiguous blocks that never cross a trajectory
+  boundary (with `--no_continuous`), and estimators never pair frames across
+  a block. `segment_lengths.npy` records the capped pass's blocks.
+  To recompute kinetics from a saved run, use
+  `pygv.utils.segments.load_probs_for_kinetics(analysis_dir)`, which prefers
+  `kinetics_probs.npz` and falls back to older layouts.
+- **ITS and spurious eigenvalues.** A state with very few transitions can give
+  a Koopman eigenvalue ≥ 1. Such eigenvalues have no timescale. They are
+  dropped with a printed warning, so process 2 is always the slowest physical
+  process; the missing rows are NaN.
 - The validation VAMP score used for model selection is in
   `training_complete.json` as `best_score`. That is the *concatenated*
   estimator. The training log prints the per-batch estimator next to it on
@@ -245,45 +258,44 @@ reproduction command.
 
 ## Did the run actually work?
 
-**`pipeline_summary.json`** has four keys:
+**`pipeline_summary.json`** is written at the end of every run, failed or not:
 
 ```json
 {
   "timestamp": "...",
+  "status": "completed",
+  "error": null,
   "config": { "...": "the full resolved configuration" },
   "trained_models": { "lag0.1ns_4states": "runs/.../models/best_model.pt" },
-  "analysis_completed": ["lag0.1ns_4states"]
+  "analysis_completed": ["lag0.1ns_4states"],
+  "warnings": []
 }
 ```
 
-A run is complete when every key in `trained_models` also appears in
-`analysis_completed`, and each `training/*/*/models/training_complete.json` and
-`analysis/*/analysis_complete.json` exists.
+**Exit codes.** `pygvamp`, `python -m pygv` and `run_pipeline.py` exit non-zero
+when a *required* result is missing:
 
-**Exit codes do not prove success on the current code.** The pipeline exits
-non-zero for:
+- bad arguments (exit 2) or input validation failures (unsupported topology,
+  no trajectory files, a lag that is not a whole number of frames, …);
+- a model failed to train, including training aborted by the NaN guard
+  (3 consecutive non-finite batches, or a non-finite validation score);
+- a required analysis step failed: model loading, state assignments
+  containing NaN/inf, transition matrix, ITS, CK;
+- nothing was analysed (`analysis_completed` empty).
 
-- bad arguments (exit 2),
-- input validation failures: unsupported topology format, no trajectory files,
-  a lag time that is not a whole number of frames, `--resume_training` without
-  `--save_every`, inconsistent `--distance_min/max`,
-- `--auto_stride` without a known frame time,
-- an exception in the preparation phase.
+The run then stops at the first failure. `status` is `"failed"`, `error`
+names the failure, and `trained_models` / `analysis_completed` still list what
+finished before it. In a multi-lag sweep, a failure in one experiment stops the
+remaining ones.
 
-The pipeline exits **0** in these cases even though results are missing:
+*Optional* outputs (PyMOL images, attention PNGs, diagnostic plots, the
+interactive report, cluster structures) may fail without failing the run. Each
+such failure is printed as `WARNING [source]: …`, listed in `warnings`, and
+repeated in the summary printed at the end of the run. A run that exits 0 with
+a non-empty `warnings` list has every required result, but not every figure.
 
-- a model failed to train (`Training failed: …` in the log),
-- an analysis failed (`Analysis failed: …`),
-- a retrain round failed,
-- no trained models were found (`No trained models found. Run training first.`).
-
-So after every run, check `analysis_completed` (an empty list means nothing was
-analysed) and grep the log for `failed`. `cluster_scripts/unicluster/audit.sh`
-automates these checks for seed arrays. Making required failures exit non-zero
-is workstream W1 of
-[`claude/TOOL_READINESS_PLAN.md`](claude/TOOL_READINESS_PLAN.md) and is not
-merged yet. Optional outputs (PyMOL images, the interactive report) are
-expected to warn and continue.
+`cluster_scripts/unicluster/audit.sh` predates this and still works. The
+exit code and `status` are now the primary check.
 
 ## Known caveats
 
@@ -304,18 +316,18 @@ expected to warn and continue.
   trajectory by default, which is correct for chunked runs such as DESRES.
   For independent runs, pass `--no_continuous`. Without it, training pairs and
   the analysis kinetics (transition matrix, ITS, CK) treat the end of one file
-  and the start of the next as consecutive frames.
-- **DataLoader workers.** Training starts one DataLoader worker per CPU, using
-  `SLURM_CPUS_PER_TASK` if it is set and otherwise *all* cores. On a many-core
-  shared node with a low open-file limit (`ulimit -n` of 1024), this fails at
-  the first batch with `received 0 items of ancdata`, and the run exits 0 (see
-  above). Set `export SLURM_CPUS_PER_TASK=4` outside Slurm, or raise
-  `ulimit -n`.
+  and the start of the next as consecutive frames. The dataset prints a
+  warning when many files are joined this way. The default is unchanged so
+  that existing campaigns stay reproducible.
+- **DataLoader workers.** Training uses `SLURM_CPUS_PER_TASK` workers under
+  Slurm. Outside Slurm it uses the CPUs the process may run on, capped at 8.
+  If you still hit `received 0 items of ancdata` (a very low `ulimit -n`),
+  set `export SLURM_CPUS_PER_TASK=2` or raise `ulimit -n`.
 - **Attention-free encoders** (PaiNN) skip the attention artefacts. Everything
   else is still produced.
-- **PyMOL**: the PyMOL image path in `plotting.py` is currently broken
-  (`name 'pymol_executable' is not defined`, logged as "PyMOL visualization
-  skipped"). The `.pml` scripts are written and can be rendered by hand.
+- **PyMOL** is found with `--pymol PATH` or as `pymol` on `PATH`. When none
+  is found the images are skipped with a warning, and the `.pml` scripts are
+  still written so you can render them by hand.
 
 ## Tests and CI
 

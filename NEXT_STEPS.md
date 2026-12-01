@@ -46,16 +46,18 @@ Plan with seven independent workstreams (fail loudly, packaging, CI matrix, test
 hygiene, analysis output format, correctness debt, docs), acceptance criteria
 and merge order: [`claude/TOOL_READINESS_PLAN.md`](claude/TOOL_READINESS_PLAN.md).
 
-**State on `tool/integration` (2026-12-01):** W5 (merge 98d29c1) and W2+W3
-(merge c837f80) are merged. W7 (docs) is on `tool/w7-docs`, which is based on
-that integration head. Open items:
+**State on `tool/integration` (2026-12-01):** all tracks merged: W5, W2+W3, then
+W4+W6 and W1. Their verifiers had failed them; both blockers were fixed before
+the merge.
+- W1: ITS failures were still swallowed inside `analyze_implied_timescales`.
+- W4+W6: the library started `os.cpu_count()` DataLoader workers outside Slurm.
 
-- [ ] **Not merged into `tool/integration`:** W1 (fail loudly, branch
-      `tool/w1-fail-loudly`) and W4+W6 (test hygiene and correctness debt,
-      branch `tool/w4w6-tests-and-debt`). The README's exit-code section
-      describes the current behaviour: a failed training or analysis still exits 0.
-      Rewrite that section once W1 lands. The PyMOL `pymol_executable` caveat
-      can be dropped once W6 lands.
+Also on `tool/integration`: full-frame kinetics plus the Koopman eigenvalue
+guard (see item 1). `tool/w7-docs` is merged up to date with these. Fast
+suite: 868 passed, 0 failed, at OMP 1 and 4, on the cluster login node.
+
+Open items:
+
 - [ ] **W3 acceptance needs `main`:** the green CI badge on `main` and the
       check that a reintroduced `cm.get_cmap` fails a matrix cell can only be
       done after the merge to `main`.
@@ -68,15 +70,9 @@ that integration head. Open items:
       median epoch wall time over ≥5 epochs after warm-up, plus preprocessing
       time separately. Put the number and the exact commands in the README only
       if it holds up.
-- [ ] **DataLoader worker count is not configurable.** Training uses
-      `SLURM_CPUS_PER_TASK`, or all cores when it is unset, with
-      `persistent_workers` and `prefetch_factor=4`. On the 56-core cluster
-      login node (`ulimit -n` 1024), the alanine tutorial failed at the first
-      batch with `received 0 items of ancdata`, and the run exited 0 with
-      `trained_models: {}`. The README and tutorial document
-      `export SLURM_CPUS_PER_TASK=4` as a workaround. Fix: add a
-      `--num_workers` flag (default `min(available_cpus(), 8)`) and include
-      the failure in W1's must-fail set.
+- [x] **DataLoader worker count.** Outside Slurm, workers are now limited to
+      the CPU affinity, capped at 8. A training failure exits non-zero (W1).
+      A `--num_workers` flag would still be nice to have.
 - [ ] **`--only_analysis` rebuilds graphs from the CLI, not from the run's
       `config.yaml`.** In the alanine tutorial, a re-analysis without the
       training's `--n_neighbors 5` built graphs with 4 neighbours. The trained
@@ -89,8 +85,8 @@ that integration head. Open items:
       `--epochs` matches the trained budget. The completion marker requires
       `epochs_requested ≥` the current request, and the request defaults to
       the preset's epoch count. The run then prints "No trained models found"
-      and exits 0. Either ignore the epoch budget when `--only_analysis` is set,
-      or fail loudly.
+      and exits 1 (W1). Better: ignore the epoch budget when `--only_analysis`
+      is set.
 - [ ] **Retrain-loop analyses write no `analysis_complete.json`.**
       `_run_retrain_loop` does not call `_write_analysis_marker`, so on resume
       every `*_retrained*` analysis runs again. This was seen in the tutorial's
