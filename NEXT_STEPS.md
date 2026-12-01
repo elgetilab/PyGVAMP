@@ -91,6 +91,16 @@ that integration head. Open items:
       the preset's epoch count. The run then prints "No trained models found"
       and exits 0. Either ignore the epoch budget when `--only_analysis` is set,
       or fail loudly.
+- [ ] **Retrain-loop analyses write no `analysis_complete.json`.**
+      `_run_retrain_loop` does not call `_write_analysis_marker`, so on resume
+      every `*_retrained*` analysis runs again. This was seen in the tutorial's
+      discovery run.
+- [ ] **State discovery is slow on a CPU.** Graph2Vec plus the t-SNE/KMeans/GMM
+      sweep on 37,500 alanine graphs took 25 min with 4 threads, compared with
+      about 3 min for the training itself. Graph2Vec always trains on every
+      frame. The sweep subsamples only above `clustering_max_samples`, which is
+      100k by default and not a CLI flag. Measure which part dominates, then
+      expose a smaller cap.
 - [ ] **Attention plots with several atoms per residue.**
       `plot_state_edge_attention_maps` raised on these, which aborted the whole
       analysis. It was fixed on `tool/w7-docs`

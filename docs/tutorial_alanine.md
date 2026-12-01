@@ -4,11 +4,15 @@ This tutorial trains a 4-state graph VAMPNet on the public alanine dipeptide
 dataset. It then reads the analysis and lets the pipeline choose the number of
 states itself. Everything runs on a CPU.
 
-**How this was tested:** the commands below were run as written on 2026-12-01,
-on a CPU login node with 4 threads: Python 3.12, torch 2.5.1 (CPU),
+**How this was tested:** the commands in steps 1–7 and 9 were extracted from
+this file and run as written, in order, in an empty directory on 2026-12-01.
+Step 8 was run separately with the same flags. The machine was a CPU login
+node with 4 threads: Python 3.12, torch 2.5.1 (CUDA build, run with `--cpu`),
 torch_geometric 2.8.1, matplotlib 3.11, numpy 1.26, without PyMOL or UMAP.
 Timings and numbers in the text come from that run. Expect the scores to differ
-slightly on other hardware and library versions.
+slightly on other hardware and library versions. PyGVAMP itself was installed
+with `pip install --no-deps .` into a fresh venv. The dependencies came from an
+existing environment with the versions listed.
 
 ## 1. Install
 
@@ -95,8 +99,8 @@ pygvamp --traj_dir data/alanine --top data/alanine/alanine-dipeptide-nowater.pdb
     --lr 5e-4 --weight_decay 1e-5 --epochs 10 --batch_size 1000
 ```
 
-This took **under 6 minutes** with 4 threads: preprocessing about 30 s, (338 s in the tested run)
-training about 3 min, and two analysis passes. Analysis runs once after
+This took **under 6 minutes** with 4 threads (338 s in the tested run):
+preprocessing about 30 s, training about 3 min, and two analysis passes. Analysis runs once after
 training and again in the analysis phase. The log prints one line per epoch:
 
 ```
@@ -203,7 +207,34 @@ pygvamp --traj_dir data/alanine --top data/alanine/alanine-dipeptide-nowater.pdb
     --lr 5e-4 --weight_decay 1e-5 --epochs 10 --batch_size 1000
 ```
 
-DISCOVERY_RESULT
+**This step is slow on a CPU.** In the tested run, preparation took 25
+minutes. Most of that was Graph2Vec state discovery and its t-SNE/KMeans/GMM
+sweep, which runs on all 37,500 graphs. Each (re)train-and-analyse round then
+took about 6 minutes, so a full run takes 45–50 minutes. Our run hit its
+40-minute time limit during the last analysis. What it did up to that point:
+
+1. **Discovery:** for every embedding (raw Graph2Vec, 2-D and 3-D t-SNE),
+   silhouette, BIC and AIC all picked k = 6 and the elbow method picked 3–4.
+   The pipeline takes the maximum, so it printed `Using discovered
+   n_states = 6`. The sweep is in
+   `preparation/prep_*/state_discovery/` and in the `state_discovery` entry
+   of `dataset_stats.json`.
+2. **k = 6 model** (`training/lag0.1ns_6states`): best validation VAMP-2
+   1.898, about the same as the 4-state model. The extra states add no slow
+   processes.
+3. **Diagnostic:** `Recommendation: RETRAIN with ~3 states (reduction from 6)`.
+4. **Retrain round 1** (`training/lag0.1ns_3states_retrained`, warm start:
+   the k = 6 encoder is kept and only the classifier head is replaced):
+   VAMP-2 1.868 at k = 3. Its diagnostic recommended 2 states, which matches
+   the single slow process seen in the ITS.
+5. **Retrain round 2** (`training/lag0.1ns_2states_retrained2`): VAMP-2 1.853
+   at k = 2. This is the last round `--max_retrains 2` allows. The time limit
+   stopped the run during this model's analysis, so `pipeline_summary.json`
+   was never written. Without the limit, the run would have finished here.
+
+So without being told k, the pipeline moved from 6 to 3 to 2 states. That
+matches the k = 4 analysis in step 7. If you only want discovery's suggestion
+without the retrain loop, add `--max_retrains 0`.
 
 ## 9. Re-run only the analysis
 

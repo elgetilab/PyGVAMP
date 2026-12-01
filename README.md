@@ -97,8 +97,10 @@ This writes `runs/first_try/`, described under [Output layout](#output-layout).
 and stops. `--validate_only` checks the topology, trajectories and lag times
 and stops.
 
-The **[alanine dipeptide tutorial](docs/tutorial_alanine.md)** runs end to end on
-a CPU in about 10 minutes, using public data. It was tested on a CPU login node.
+The **[alanine dipeptide tutorial](docs/tutorial_alanine.md)** uses public data
+and runs on a CPU. Download, training and analysis take about 10 minutes. The
+optional state-discovery step takes about 50 minutes. It was tested on a CPU
+login node.
 
 Important flags:
 
@@ -173,7 +175,8 @@ reproduction command.
 ### Resuming and re-analysing
 
 - `--exp_name NAME` makes the experiment directory deterministic. A second run
-  with the same name skips any phase that has a completion marker.
+  with the same name skips training and analysis that have completion markers.
+  Preparation runs again; with `--cache` it reuses the preprocessed graphs.
 - `--resume NAME` (resolved relative to `--output_dir`) or `--resume auto`
   (the newest `exp_*`) continues an existing experiment. With `--save_every N`,
   adding `--resume_training` resumes an interrupted model from its optimizer
