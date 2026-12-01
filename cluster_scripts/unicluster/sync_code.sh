@@ -14,9 +14,9 @@ HOST="${1:-unicluster}"
 REPO="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 cd "${REPO}"
 
-if ! git diff --quiet HEAD -- pygv cluster_scripts setup.py; then
-    echo "ERROR: uncommitted changes in pygv/, cluster_scripts/ or setup.py. Commit first:"
-    git status --short -- pygv cluster_scripts setup.py
+if ! git diff --quiet HEAD -- pygv cluster_scripts pyproject.toml; then
+    echo "ERROR: uncommitted changes in pygv/, cluster_scripts/ or pyproject.toml. Commit first:"
+    git status --short -- pygv cluster_scripts pyproject.toml
     exit 1
 fi
 
@@ -24,7 +24,7 @@ REV="$(git rev-parse --short HEAD) $(git log -1 --format=%cs) $(git log -1 --for
 echo "Syncing ${REV} -> ${HOST}:PyGVAMP"
 
 # Extract into a fresh dir and swap, so deleted files do not linger.
-git archive --format=tar HEAD -- pygv cluster_scripts tests setup.py README.md \
+git archive --format=tar HEAD -- pygv cluster_scripts tests pyproject.toml README.md \
   | ssh "${HOST}" "set -e
       rm -rf \$HOME/PyGVAMP.new && mkdir -p \$HOME/PyGVAMP.new
       tar -xf - -C \$HOME/PyGVAMP.new
