@@ -4,7 +4,7 @@ Agreed order, 2026-12-01. Status of the campaign itself: [`RESULTS.md`](RESULTS.
 
 ---
 
-## 1. ITS/CK time calibration — FIXED, validating
+## 1. ITS/CK time calibration — FIXED and validated on Trp-cage
 
 **The bug.** Analysis capped inference at `analysis_max_frames` (50k) by drawing
 frames uniformly at random, then treated neighbouring rows as one frame apart.
@@ -29,11 +29,38 @@ reloads probabilities can recompute kinetics correctly. Tests:
 `tests/test_kinetics_calibration.py` (two-state Markov chain with an exactly
 known timescale; demonstrates the old error and pins the fix).
 
+**Second step: full-frame kinetics plus an eigenvalue guard** (merged to `main`
+in 7398a6a). The block fix got the time axis right, but kinetics from 32 blocks
+of 1600 frames were noisy for rare states. On Trp-cage seed 0 (cluster job
+2181609), a state with 1.2% of frames appeared in a single block. That gave
+Koopman eigenvalues of 1.002–1.048. `get_its` took the largest eigenvalue as
+the stationary one, so the real stationary eigenvalue (1) was reported as
+process 2, with t₂ of ±1e7–1e9 ns at most lags.
+- Kinetics now use a probabilities-only pass over **every** frame, saved as
+  `kinetics_probs.npz`; `--kinetics_max_frames` caps it.
+- The stationary eigenvalue is the one closest to 1, and eigenvalues ≥ 1 are
+  dropped with a warning.
+- ITS/CK lag grids are built in whole frames.
+- Tests: `tests/test_full_frame_kinetics.py`.
+
+**Real-data check — done** (Trp-cage seed 0, cluster job 2181620, scratch copy in
+`~/pygv_scratch/calib_check/`; full-frame pass over 1,044,000 frames took 77 s):
+
+| lag (ns)                     | 0.2 | 11   | 22   | 33   | 45   | 56   | 67   | 78   | 89   | 100  |
+|------------------------------|-----|------|------|------|------|------|------|------|------|------|
+| t₂, original random subsample (ns) | 103 | 150 | 137 | 129 | 119 | 114 | 107 | 100 | 93 | 88 |
+| t₂, 32 contiguous blocks (ns) | 1e2 | 1e7 | 1e9 | −3e9 | 1e8 | 5e8 | −1e9 | 9e8 | 6e8 | −3e9 |
+| **t₂, full frame (ns)**      | 201 | 2515 | 2816 | 2895 | 2973 | 3027 | 3061 | 3083 | 3084 | 3086 |
+| t₃, full frame (ns)          | 49  | 526  | 583  | 575  | 563  | 554  | 547  | 540  | 530  | 524  |
+
+The slowest process levels off at about 3.0–3.1 µs from 45 ns lag onwards.
+This compares with the ~2.5 µs folding relaxation from Lindorff-Larsen 2011
+(folding ~14 µs, unfolding ~3 µs). Before the fix it was ~0.1 µs, about 30× too
+short.
+
 **Remaining:**
-- [ ] Real-data check: Trp-cage seed 0 re-analysed with the fix (cluster job
-      2181609, scratch copy in `~/pygv_scratch/calib_check/`). Before the fix the
-      slowest ITS was ~90-150 ns; Trp-cage's folding relaxation is microseconds.
-- [ ] Commit, then re-run analysis only (`--only_analysis`, minutes per seed) for
+- [x] Real-data check (above).
+- [ ] Re-run analysis only (`--only_analysis`, minutes per seed) for
       any run whose ITS/CK/transition matrix will be reported: Trp-cage, Villin,
       NTL9, α3D, Aβ42 red, alanine, AT1R.
 - [ ] Correct the docs that quote analysis timescales: `experiments/atr_d.md`
