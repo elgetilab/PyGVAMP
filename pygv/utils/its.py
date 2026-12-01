@@ -289,7 +289,7 @@ def analyze_implied_timescales(
         }
 
     except Exception as e:
+        # ITS is a required result: never swallow it (the pipeline turns this
+        # into a RequiredResultError and a non-zero exit).
         print(f"Error analyzing implied timescales: {str(e)}")
-        import traceback
-        traceback.print_exc()
-        return None
+        raise

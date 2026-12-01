@@ -374,3 +374,22 @@ def test_cluster_structure_failure_is_recorded(monkeypatch, tmp_path):
     result = prep.run_state_discovery(dataset, args, paths)
     assert result["recommended_n_states"] == 2
     assert [w["source"] for w in sink] == ["state_discovery_cluster_structures"]
+
+
+@pytest.mark.parametrize("module,wrapper,inner,label", [
+    ("its", "analyze_implied_timescales", "get_its", "ITS"),
+    ("ck", "run_ck_analysis", "get_ck_test", "CK"),
+])
+def test_failure_inside_kinetics_wrapper_propagates(stubbed_analysis, monkeypatch,
+                                                    module, wrapper, inner, label):
+    """Inject below the wrapper: a wrapper that catches and returns None
+    (as analyze_implied_timescales used to) must not hide the failure."""
+    import importlib
+    run, patch = stubbed_analysis
+    # The fixture stubbed the wrapper; reloading restores the real one in the
+    # same module object, so patching ``inner`` there is what the wrapper calls.
+    real = importlib.reload(importlib.import_module(f"pygv.utils.{module}"))
+    patch(module, wrapper, getattr(real, wrapper))
+    monkeypatch.setattr(real, inner, _raise("singular matrix"))
+    with pytest.raises(RuntimeError, match=f"{label}.*singular matrix"):
+        run()
