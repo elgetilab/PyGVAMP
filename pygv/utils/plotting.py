@@ -492,8 +492,12 @@ def plot_state_edge_attention_maps(
     # Order states by population (highest first)
     states_order = np.argsort(-state_populations)
 
-    # Convert residue indices to actual tick labels if provided
-    if residue_indices is not None:
+    # Residue numbers label the axes only when there is one graph node per
+    # residue (e.g. a Cα selection). With several atoms per residue (alanine
+    # dipeptide's 'not element H': 10 atoms, 3 residues) the residue list is
+    # shorter than the axis and matplotlib raised on set_ticklabels, which
+    # aborted the whole analysis; fall back to node numbers instead.
+    if residue_indices is not None and len(residue_indices) == n_atoms:
         tick_labels = [str(res) for res in residue_indices]
     else:
         tick_labels = [str(i + 1) for i in range(n_atoms)]
