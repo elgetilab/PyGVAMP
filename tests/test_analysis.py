@@ -661,9 +661,12 @@ class TestAnalyzeVAMPNetOutputs:
             assert os.path.exists(os.path.join(tmpdir, 'embeddings.npz'))
             assert os.path.exists(os.path.join(tmpdir, 'metadata.txt'))
 
-            # Check attention directories
-            assert os.path.isdir(os.path.join(tmpdir, 'edge_attentions'))
-            assert os.path.isdir(os.path.join(tmpdir, 'edge_indices'))
+            # Edge attentions / indices: one ragged container each (W5),
+            # not one .npy per frame in edge_attentions/ and edge_indices/
+            assert os.path.isfile(os.path.join(tmpdir, 'edge_attentions.npz'))
+            assert os.path.isfile(os.path.join(tmpdir, 'edge_indices.npz'))
+            assert not os.path.isdir(os.path.join(tmpdir, 'edge_attentions'))
+            assert not os.path.isdir(os.path.join(tmpdir, 'edge_indices'))
 
     def test_edge_attentions_is_list(self, mock_model, synthetic_frames_dataset, device):
         """Edge attentions is a list."""

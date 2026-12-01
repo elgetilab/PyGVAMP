@@ -14,6 +14,8 @@ import base64
 import numpy as np
 from typing import Optional, List, Tuple, Dict
 
+from pygv.utils.ragged_io import load_edge_artifacts
+
 
 def reduce_embeddings_to_2d(embeddings: np.ndarray,
                             method: str = 'umap',
@@ -404,27 +406,10 @@ def _load_analysis_artifacts(analysis_dir: str) -> Tuple[
     emb_data = np.load(emb_path)
     embeddings = emb_data[emb_data.files[0]]
 
-    # Load edge attentions
-    att_dir = os.path.join(analysis_dir, 'edge_attentions')
-    idx_dir = os.path.join(analysis_dir, 'edge_indices')
-
-    n_frames = len(probs)
-    edge_attentions = [None] * n_frames
-    edge_indices = [None] * n_frames
-
-    if os.path.isdir(att_dir):
-        for fname in sorted(os.listdir(att_dir)):
-            if fname.startswith('attention_') and fname.endswith('.npy'):
-                frame_num = int(fname.replace('attention_', '').replace('.npy', ''))
-                if frame_num < n_frames:
-                    edge_attentions[frame_num] = np.load(os.path.join(att_dir, fname))
-
-    if os.path.isdir(idx_dir):
-        for fname in sorted(os.listdir(idx_dir)):
-            if fname.startswith('edge_indices_') and fname.endswith('.npy'):
-                frame_num = int(fname.replace('edge_indices_', '').replace('.npy', ''))
-                if frame_num < n_frames:
-                    edge_indices[frame_num] = np.load(os.path.join(idx_dir, fname))
+    # Load edge attentions / indices: ragged containers (edge_attentions.npz,
+    # edge_indices.npz) or, for runs analysed before that format, the legacy
+    # one-.npy-per-frame directories.
+    edge_attentions, edge_indices = load_edge_artifacts(analysis_dir, n_frames=len(probs))
 
     return probs, embeddings, edge_attentions, edge_indices
 

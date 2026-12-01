@@ -342,8 +342,16 @@ class TestSubsampleFrames:
 class TestGenerateMergedInteractiveReport:
 
     def _create_mock_experiment(self, tmp_path, lag_times, n_states, n_frames=50,
-                                 n_nodes=10, embedding_dim=8):
-        """Create a mock experiment directory with saved artifacts."""
+                                 n_nodes=10, embedding_dim=8, layout='ragged',
+                                 rng_seed=None):
+        """Create a mock experiment directory with saved artifacts.
+
+        ``layout='ragged'`` writes edge_attentions.npz / edge_indices.npz as
+        analyze_vampnet_outputs does now; ``layout='legacy'`` writes the old
+        one-.npy-per-frame directories, which the report must still read.
+        """
+        if rng_seed is not None:
+            np.random.seed(rng_seed)
         analysis_dir = tmp_path / 'analysis'
         for lag in lag_times:
             subdir = analysis_dir / f'lag{lag}ns_{n_states}states'
@@ -357,17 +365,23 @@ class TestGenerateMergedInteractiveReport:
             np.savez(str(subdir / 'embeddings.npz'), embeddings)
 
             # Create edge attentions and indices
-            att_dir = subdir / 'edge_attentions'
-            idx_dir = subdir / 'edge_indices'
-            att_dir.mkdir()
-            idx_dir.mkdir()
+            atts, idxs = [], []
             for i in range(n_frames):
                 sources = np.random.randint(0, n_nodes, size=20)
                 targets = np.random.randint(0, n_nodes, size=20)
-                edge_idx = np.stack([sources, targets], axis=0)
-                edge_att = np.random.rand(20).astype(np.float32)
-                np.save(str(att_dir / f'attention_{i:05d}.npy'), edge_att)
-                np.save(str(idx_dir / f'edge_indices_{i:05d}.npy'), edge_idx)
+                idxs.append(np.stack([sources, targets], axis=0))
+                atts.append(np.random.rand(20).astype(np.float32))
+            if layout == 'legacy':
+                att_dir = subdir / 'edge_attentions'
+                idx_dir = subdir / 'edge_indices'
+                att_dir.mkdir()
+                idx_dir.mkdir()
+                for i in range(n_frames):
+                    np.save(str(att_dir / f'attention_{i:05d}.npy'), atts[i])
+                    np.save(str(idx_dir / f'edge_indices_{i:05d}.npy'), idxs[i])
+            else:
+                from pygv.utils.ragged_io import save_edge_artifacts
+                save_edge_artifacts(str(subdir), atts, idxs)
 
         return str(tmp_path)
 
@@ -415,6 +429,48 @@ class TestGenerateMergedInteractiveReport:
         assert mock_viz_instance.add_timescale.call_count == 2
         mock_viz_instance.set_protein_structure.assert_called_once()
         mock_viz_instance.generate.assert_called_once()
+
+    def _render_attention(self, exp_dir):
+        """Run the merged report with a mocked visualizer; return the
+        residue attention passed for each timescale."""
+        from pygv.utils.interactive_report import generate_merged_interactive_report
+
+        mock_viz_instance = MagicMock()
+        mock_viz_class = MagicMock(return_value=mock_viz_instance)
+        with patch('pygv.utils.interactive_report.reduce_embeddings_to_2d',
+                   side_effect=lambda e, **kw: e[:, :2] if e.shape[1] >= 2 else e):
+            with patch('pygv.visualization.MDTrajectoryVisualizer', mock_viz_class):
+                result = generate_merged_interactive_report(
+                    experiment_dir=exp_dir,
+                    topology_file="dummy.pdb",
+                    protein_name="test_protein",
+                    max_frames=5000,
+                )
+        assert result is not None
+        mock_viz_instance.generate.assert_called_once()
+        return [np.asarray(c.kwargs['attention_values'])
+                for c in mock_viz_instance.add_timescale.call_args_list]
+
+    def test_renders_identically_from_ragged_and_legacy_layouts(self, tmp_path):
+        """W5: the report reads the new ragged containers and, unchanged,
+        runs analysed with the old one-file-per-frame layout."""
+        new_dir = self._create_mock_experiment(tmp_path / 'new', [1, 5], 3,
+                                               layout='ragged', rng_seed=7)
+        old_dir = self._create_mock_experiment(tmp_path / 'old', [1, 5], 3,
+                                               layout='legacy', rng_seed=7)
+        sub = os.path.join(new_dir, 'analysis', 'lag1ns_3states')
+        assert os.path.isfile(os.path.join(sub, 'edge_attentions.npz'))
+        assert not os.path.isdir(os.path.join(sub, 'edge_attentions'))
+
+        att_new = self._render_attention(new_dir)
+        att_old = self._render_attention(old_dir)
+        assert len(att_new) == len(att_old) == 2
+        for a, b in zip(att_new, att_old):
+            assert a.shape == b.shape
+            # Attention actually reached the report (all-zero would mean the
+            # edge artifacts were not found).
+            assert np.abs(a).sum() > 0
+            np.testing.assert_allclose(a, b)
 
     def test_subsamples_when_frames_exceed_max(self, tmp_path):
         from pygv.utils.interactive_report import generate_merged_interactive_report
