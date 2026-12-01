@@ -16,7 +16,7 @@ existing environment with the versions listed.
 
 ## 1. Install
 
-Follow [Install in the README](../README.md#install). Then check that it works:
+Follow [Install in the README](https://github.com/elgetilab/PyGVAMP/blob/main/README.md#install). Then check that it works:
 
 ```bash
 pygvamp --help | head -3
@@ -45,7 +45,7 @@ directory on our workstation.)
 Training starts one DataLoader worker per core it sees. On a laptop that is
 fine. On a large shared machine it can run out of file descriptors at the
 first batch (`received 0 items of ancdata`). **That failure still exits 0**
-(see [the README](../README.md#did-the-run-actually-work)). Cap the workers and
+(see [the README](https://github.com/elgetilab/PyGVAMP/blob/main/README.md#did-the-run-actually-work)). Cap the workers and
 threads:
 
 ```bash
@@ -280,6 +280,6 @@ Why the full command:
   epochs).
 - **Several lags at once.** Use `--lag_times 0.02 0.05 0.1 0.2 --auto_stride`
   and compare the ITS across models. See
-  [Run modes](../README.md#run-modes).
+  [Run modes](https://github.com/elgetilab/PyGVAMP/blob/main/README.md#run-modes).
 - **Comparing scores.** Only compare numbers at the same k, lag, stride and
-  estimator. See [Known caveats](../README.md#known-caveats).
+  estimator. See [Known caveats](https://github.com/elgetilab/PyGVAMP/blob/main/README.md#known-caveats).

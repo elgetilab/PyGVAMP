@@ -42,7 +42,8 @@ python -m venv pygv-env && source pygv-env/bin/activate
 
 # 1. Install torch first, with the CUDA (or CPU) build that fits your machine.
 #    pip would otherwise pick a default build. torch >= 2.5 is required.
-pip install torch --index-url https://download.pytorch.org/whl/cu121   # or .../whl/cpu
+#    The right index URL for your CUDA version is on https://pytorch.org/get-started/locally/
+pip install torch --index-url https://download.pytorch.org/whl/cpu   # CPU-only example
 
 # 2. Install PyGVAMP from a checkout (not editable, so you run what was packaged)
 git clone https://github.com/elgetilab/PyGVAMP.git
