@@ -476,6 +476,9 @@ class PipelineOrchestrator:
         # Timestep override
         args.timestep = self.config.timestep
 
+        # PyMOL executable for the optional ensemble images (None -> PATH)
+        args.pymol = getattr(self.config, 'pymol', None)
+
         # State diagnostics parameters
         args.population_threshold = self.config.population_threshold
         args.jsd_threshold = self.config.jsd_threshold
@@ -1426,6 +1429,8 @@ def main():
         config.continuous = False
     if args.timestep is not None:
         config.timestep = args.timestep
+    if getattr(args, 'pymol', None) is not None:
+        config.pymol = args.pymol
 
     # Reversible training
     if args.reversible:

@@ -2,12 +2,12 @@
 Phase 5 — Integration tests for auto-stride × warm-start × new retrain policy.
 
 These tests exercise the full pipeline on real (small) trajectory data.
-They are marked ``@pytest.mark.integration`` and skipped by default unless
-trajectory data is found at the expected location (or one provided via the
-``PYGVAMP_TEST_AB42_TRAJ_DIR`` / ``PYGVAMP_TEST_AB42_TOPOLOGY`` env vars).
+They are marked ``@pytest.mark.integration`` and skip, with a reason, unless
+``PYGV_TEST_DATA`` points at a dataset root containing the ab42 trajectories
+(layout in tests/data_paths.py).
 
 Run manually with:
-    pytest tests/test_phase5_integration.py -v -m integration
+    PYGV_TEST_DATA=/path/to/datasets pytest tests/test_phase5_integration.py -v -m integration
 
 The four tests below map to IMPLEMENTATION_PLAN.md Phase 5's list:
   1. Full multi-lag pipeline with all features on.
@@ -31,22 +31,13 @@ from tests.test_pipeline_integration import _make_config
 
 
 # ---------------------------------------------------------------------------
-# Test-data paths — configurable, with sensible defaults for the dev machine.
+# Test-data paths — from $PYGV_TEST_DATA (tests/data_paths.py); no machine defaults.
 # ---------------------------------------------------------------------------
 
-AB42_TRAJ_DIR = os.environ.get(
-    "PYGVAMP_TEST_AB42_TRAJ_DIR",
-    "/mnt/hdd/data/ab42/trajectories/red/r1",
-)
-AB42_TOPOLOGY = os.environ.get(
-    "PYGVAMP_TEST_AB42_TOPOLOGY",
-    "/mnt/hdd/data/ab42/trajectories/red/topol.pdb",
-)
+from tests.data_paths import dataset, AB42_TRAJ_REL, AB42_TOP_REL
 
-DATA_AVAILABLE = (
-    os.path.isdir(AB42_TRAJ_DIR)
-    and os.path.isfile(AB42_TOPOLOGY)
-)
+AB42_TRAJ_DIR, AB42_TOPOLOGY, DATA_AVAILABLE, AB42_SKIP_REASON = dataset(
+    AB42_TRAJ_REL, AB42_TOP_REL, "ab42")
 
 
 # ---------------------------------------------------------------------------
@@ -132,7 +123,7 @@ def _prep_frame_dt(experiment_dir) -> float:
 # ===========================================================================
 
 @pytest.mark.integration
-@pytest.mark.skipif(not DATA_AVAILABLE, reason="ab42 trajectory data not found")
+@pytest.mark.skipif(not DATA_AVAILABLE, reason=AB42_SKIP_REASON)
 def test_full_multi_lag_pipeline_with_all_features(tmp_path, capsys):
     """All three features on over three lag times.  Verify: pipeline completes,
     prep persisted frame_dt_ps, distinct auto-stride values logged for the
@@ -181,7 +172,7 @@ def test_full_multi_lag_pipeline_with_all_features(tmp_path, capsys):
 # ===========================================================================
 
 @pytest.mark.integration
-@pytest.mark.skipif(not DATA_AVAILABLE, reason="ab42 trajectory data not found")
+@pytest.mark.skipif(not DATA_AVAILABLE, reason=AB42_SKIP_REASON)
 @pytest.mark.parametrize("auto_stride,warm_start,label", [
     (True,  False, "auto_stride_only"),
     (False, True,  "warm_start_only"),
@@ -210,7 +201,7 @@ def test_features_can_be_individually_disabled(
 # ===========================================================================
 
 @pytest.mark.integration
-@pytest.mark.skipif(not DATA_AVAILABLE, reason="ab42 trajectory data not found")
+@pytest.mark.skipif(not DATA_AVAILABLE, reason=AB42_SKIP_REASON)
 def test_reversible_model_with_all_features(tmp_path):
     """Warm-starting must correctly rebuild the reversible score module
     when retrains fire.  Smoke test: pipeline completes with --reversible."""
@@ -234,7 +225,7 @@ def test_reversible_model_with_all_features(tmp_path):
 # ===========================================================================
 
 @pytest.mark.integration
-@pytest.mark.skipif(not DATA_AVAILABLE, reason="ab42 trajectory data not found")
+@pytest.mark.skipif(not DATA_AVAILABLE, reason=AB42_SKIP_REASON)
 def test_backward_compatibility(tmp_path):
     """A single-lag pipeline with all new features off must still complete,
     matching the pre-Phase-2 invocation shape (no --auto_stride, no warm-start,

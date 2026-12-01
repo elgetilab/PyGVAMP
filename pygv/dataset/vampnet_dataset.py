@@ -13,10 +13,43 @@ from torch_geometric.data import Data
 import mdtraj as md
 from typing import List, Optional, Literal
 import pickle
+import warnings
 from tqdm import tqdm
 
 from pygv.utils.features import get_amino_acid_features, get_amino_acid_labels
 from pygv.dataset.angular import build_angular_features, angular_feature_dim
+
+
+# File count from which continuous=True concatenation is flagged. A single run
+# split into segments (DESRES .dcd chunks, GROMACS -cpi continuations) is the
+# legitimate continuous case and is usually a handful to a few dozen files; a
+# dataset of independent runs (Abeta42: 5119 files) is the case this catches.
+CONTINUOUS_MANY_FILES = 10
+
+
+def continuous_seam_warning(n_files: int, continuous: bool,
+                            threshold: int = CONTINUOUS_MANY_FILES) -> Optional[str]:
+    """Message warning that many files are being joined as one trajectory.
+
+    With ``continuous=True`` every file boundary is treated as a real time step:
+    the last frame of one file is paired with the first frames of the next. That
+    is right for segments of one run and wrong for independent runs, where each
+    of the ``n_files - 1`` seams contributes ``lag_frames`` spurious pairs to
+    training. Returns None when there is nothing to warn about.
+
+    Only a warning: the default is left alone because changing it would change
+    the training data, and so the results, of every existing campaign.
+    """
+    if not continuous or n_files < threshold:
+        return None
+    return (
+        f"{n_files} trajectory files are concatenated as ONE continuous trajectory "
+        f"(continuous=True, the default): each of the {n_files - 1} file seams is "
+        f"treated as a single time step and time-lagged training pairs cross it. "
+        f"That is only correct if the files are consecutive segments of one run "
+        f"(e.g. DESRES .dcd chunks). If they are independent simulations, pass "
+        f"--no_continuous (config.continuous = False) so pairs stay inside each file."
+    )
 
 
 class VAMPNetDataset(Dataset):
@@ -187,6 +220,12 @@ class VAMPNetDataset(Dataset):
             # Save processed data to cache
             if self.cache_dir:
                 self._save_to_cache()
+
+        # Many files joined as one trajectory: say so (both load paths).
+        seam_msg = continuous_seam_warning(len(self.trajectory_files or []), self.continuous)
+        if seam_msg:
+            print(f"WARNING: {seam_msg}")
+            warnings.warn(seam_msg, UserWarning, stacklevel=2)
 
         # Apply runtime subsampling to the time-lagged pair index lists.  Runs on
         # both the fresh-process and cache-load paths so the cache stays at

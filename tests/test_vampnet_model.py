@@ -329,6 +329,30 @@ class TestProbabilityOutputs:
 # Gradient Flow Tests
 # =============================================================================
 
+# A real gradient through this model is O(1) (measured max |grad| ~1.2 on both
+# encoder and classifier); the float32 rounding noise a constant loss leaves
+# behind is ~1e-7 (measured 9e-8). The floor sits orders of magnitude from both,
+# so the assertion depends on the maths, not on which CPU kernels did the
+# arithmetic.
+GRAD_FLOOR = 1e-4
+
+
+def _non_constant_loss(probs):
+    """A loss whose gradient w.r.t. the logits is analytically non-zero.
+
+    ``probs.sum()`` is NOT one: softmax rows sum to 1, so it is constant. Weighting
+    the state columns differently breaks that symmetry: d/dz_j of sum_i w_i p_i is
+    p_j (w_j - sum_i w_i p_i), which vanishes only for a one-hot p.
+    """
+    weights = torch.arange(1, probs.shape[1] + 1, dtype=probs.dtype, device=probs.device)
+    return (probs * weights).sum()
+
+
+def _max_abs_grad(module):
+    grads = [p.grad.abs().max().item() for p in module.parameters() if p.grad is not None]
+    return max(grads) if grads else 0.0
+
+
 class TestGradientFlow:
     """Test gradient flow through the entire model."""
 
@@ -338,17 +362,13 @@ class TestGradientFlow:
 
         vampnet_model.train()
         probs, _ = vampnet_model(batch, apply_classifier=True)
-        loss = probs.sum()
-        loss.backward()
+        _non_constant_loss(probs).backward()
 
-        # Check encoder has gradients
-        encoder_has_grad = False
-        for name, param in vampnet_model.encoder.named_parameters():
-            if param.grad is not None and not torch.all(param.grad == 0):
-                encoder_has_grad = True
-                break
-
-        assert encoder_has_grad, "Encoder parameters should receive gradients"
+        grad = _max_abs_grad(vampnet_model.encoder)
+        assert grad > GRAD_FLOOR, (
+            f"Encoder parameters should receive gradients (max |grad| = {grad:.3e}, "
+            f"floor {GRAD_FLOOR:.0e})"
+        )
 
     def test_gradient_flow_to_classifier(self, vampnet_model, batched_graphs, device):
         """Test that gradients flow to classifier parameters."""
@@ -356,17 +376,30 @@ class TestGradientFlow:
 
         vampnet_model.train()
         probs, _ = vampnet_model(batch, apply_classifier=True)
-        loss = probs.sum()
-        loss.backward()
+        _non_constant_loss(probs).backward()
 
-        # Check classifier has gradients
-        classifier_has_grad = False
-        for name, param in vampnet_model.classifier_module.named_parameters():
-            if param.grad is not None and not torch.all(param.grad == 0):
-                classifier_has_grad = True
-                break
+        grad = _max_abs_grad(vampnet_model.classifier_module)
+        assert grad > GRAD_FLOOR, (
+            f"Classifier parameters should receive gradients (max |grad| = {grad:.3e}, "
+            f"floor {GRAD_FLOOR:.0e})"
+        )
 
-        assert classifier_has_grad, "Classifier parameters should receive gradients"
+    def test_constant_loss_gives_no_usable_gradient(self, vampnet_model, batched_graphs, device):
+        """Pins WHY the two tests above do not use ``probs.sum()``.
+
+        Softmax rows sum to 1, so ``probs.sum()`` equals the batch size whatever
+        the parameters are: its true gradient is exactly zero. Autograd returns
+        ``p * (1 - sum(p))``, i.e. float32 rounding of order 1e-8, which is
+        exactly zero on some CPUs/BLAS builds and not on others. That is how the
+        old tests passed on the login node and failed on the GPU node. Asserting
+        it stays under GRAD_FLOOR guarantees the floor separates "real gradient"
+        from "rounding noise".
+        """
+        batch, num_graphs = batched_graphs
+        vampnet_model.train()
+        probs, _ = vampnet_model(batch, apply_classifier=True)
+        probs.sum().backward()
+        assert _max_abs_grad(vampnet_model) < GRAD_FLOOR
 
     def test_gradient_flow_with_vamp_loss(self, vampnet_model, time_lagged_batch, device):
         """Test gradient flow using actual VAMP loss."""

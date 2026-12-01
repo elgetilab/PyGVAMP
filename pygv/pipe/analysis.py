@@ -474,7 +474,8 @@ def run_analysis(args=None):
             state_structures=state_structures,
             save_dir=paths['analysis_dir'],
             protein_name=args.protein_name,
-            image_size=(800, 600)
+            image_size=(800, 600),
+            pymol_executable=getattr(args, 'pymol', None),
         )
         print("Representative state structures generated")
     except Exception as e:
