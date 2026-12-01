@@ -205,7 +205,7 @@ def plot_transition_probabilities(probs: np.ndarray,
     state_labels = [f'State {i + 1}' for i in range(n_states)]
 
     # Get the standard colormap for regular transitions
-    cmap = plt.cm.get_cmap(cmap_name)
+    cmap = plt.get_cmap(cmap_name)
 
     # Create custom colormap for non-self transitions with black diagonal
     colors = [cmap(i) for i in range(cmap.N)]
@@ -520,7 +520,7 @@ def plot_state_edge_attention_maps(
         # Create the heatmap
         im = ax.imshow(
             display_matrix,
-            cmap=plt.cm.get_cmap(cmap_name),
+            cmap=plt.get_cmap(cmap_name),
             vmin=vmin,
             vmax=vmax,
             aspect='equal'
@@ -597,7 +597,7 @@ def plot_state_edge_attention_maps(
         # Create heatmap
         im = ax.imshow(
             display_matrix,
-            cmap=plt.cm.get_cmap(cmap_name),
+            cmap=plt.get_cmap(cmap_name),
             vmin=vmin,
             vmax=vmax,
             aspect='equal'
@@ -867,7 +867,7 @@ def plot_state_attention_weights(
     fig, ax = plt.subplots(figsize=(fig_width, fig_height), dpi=200)
 
     # Plot heatmap with square cells
-    im = ax.imshow(scaled_scores, cmap=plt.cm.get_cmap(cmap_name), aspect='equal')
+    im = ax.imshow(scaled_scores, cmap=plt.get_cmap(cmap_name), aspect='equal')
 
     # Set ticks and labels
     ax.set_yticks(np.arange(n_states))
@@ -1135,7 +1135,7 @@ def plot_state_attention_weights_old(
     fig, ax = plt.subplots(figsize=(fig_width, fig_height), dpi=200)
 
     # Plot heatmap with square cells
-    im = ax.imshow(scaled_scores, cmap=plt.cm.get_cmap(cmap_name), aspect='equal')
+    im = ax.imshow(scaled_scores, cmap=plt.get_cmap(cmap_name), aspect='equal')
 
     # Set ticks and labels
     ax.set_yticks(np.arange(n_states))
