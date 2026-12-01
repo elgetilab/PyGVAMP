@@ -121,7 +121,10 @@ jobs:
         env:
           PYGV_REQUIRE_INSTALLED: "1"
           CUDA_VISIBLE_DEVICES: ""
-          OMP_NUM_THREADS: "2"
+          # 1 thread: tests/test_vamp_score_ceiling.py (VAMP1, abs 1e-4) and the
+          # constant-loss TestGradientFlow tests fail with threaded BLAS
+          # (reproduced at OMP_NUM_THREADS=4 on the cluster); W4 fixes the tests.
+          OMP_NUM_THREADS: "1"
           MPLBACKEND: Agg
         run: >-
           pytest -q -p no:cacheprovider --import-mode=append
