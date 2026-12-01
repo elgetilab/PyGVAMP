@@ -8,6 +8,7 @@ from torch_geometric.loader import DataLoader
 import pickle
 from glob import glob
 import mdtraj as md
+from pygv.utils.ragged_io import save_edge_artifacts, EDGE_ATTENTIONS_FILE, EDGE_INDICES_FILE
 
 # Helper function to move batch to device
 def to_device(batch, device):
@@ -95,6 +96,11 @@ def analyze_vampnet_outputs(
         - embeddings: Node embeddings [n_frames, embedding_dim]
         - edge_attentions: List of edge attention values, one per frame
         - edge_indices: List of edge indices, one per frame
+
+    Files written to ``save_folder``: ``transformed_traj.npz``,
+    ``embeddings.npz``, ``metadata.txt``, and the per-frame edge data as two
+    compressed ragged containers ``edge_attentions.npz`` / ``edge_indices.npz``
+    (read them back with ``pygv.utils.ragged_io.load_edge_artifacts``).
     """
     # Set model to evaluation mode
     model.eval()
@@ -226,21 +232,11 @@ def analyze_vampnet_outputs(
     np.savez(os.path.join(save_folder, 'transformed_traj.npz'), probs)
     np.savez(os.path.join(save_folder, 'embeddings.npz'), embeddings)
 
-    # Save edge attention values as NPY files
-    attention_dir = os.path.join(save_folder, 'edge_attentions')
-    os.makedirs(attention_dir, exist_ok=True)
-
-    for i, att in enumerate(edge_attentions):
-        if att is not None:
-            np.save(os.path.join(attention_dir, f'attention_{i:05d}.npy'), att)
-
-    # Save edge indices as NPY files
-    indices_dir = os.path.join(save_folder, 'edge_indices')
-    os.makedirs(indices_dir, exist_ok=True)
-
-    for i, idx in enumerate(edge_indices):
-        if idx is not None:
-            np.save(os.path.join(indices_dir, f'edge_indices_{i:05d}.npy'), idx)
+    # Save edge attentions / edge indices as one compressed ragged container
+    # each (values + offsets).  The old layout wrote one .npy per frame per
+    # artifact (~100k files per seed); readers use
+    # pygv.utils.ragged_io.load_edge_artifacts, which also reads that layout.
+    save_edge_artifacts(save_folder, edge_attentions, edge_indices)
 
     print(f"Analysis complete. Results saved to {save_folder}")
     print(f"State probabilities shape: {probs.shape}")
@@ -256,6 +252,8 @@ def analyze_vampnet_outputs(
         f.write(f"Embedding dimension: {embedding_dim}\n")
         f.write(f"Number of attention arrays: {len(edge_attentions)}\n")
         f.write(f"Number of edge index arrays: {len(edge_indices)}\n")
+        f.write(f"Edge attentions: {EDGE_ATTENTIONS_FILE} (ragged: values/offsets/present)\n")
+        f.write(f"Edge indices: {EDGE_INDICES_FILE} (ragged: values/offsets/present)\n")
 
     return probs, embeddings, edge_attentions, edge_indices
 
