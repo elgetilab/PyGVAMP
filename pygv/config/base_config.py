@@ -113,6 +113,7 @@ class BaseConfig:
 
     # Analysis
     analysis_max_frames: int = 50_000  # Max frames for analysis inference (report uses 5K)
+    pymol: Optional[str] = None  # PyMOL executable for ensemble images; None -> 'pymol' on PATH
 
     # State diagnostics
     population_threshold: float = 0.02         # Min state population (fraction) to keep

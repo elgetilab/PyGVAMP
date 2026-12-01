@@ -15,8 +15,10 @@ Supports configuration presets and selective re-running of pipeline stages.
 import math
 import os
 import re
+import sys
 import argparse
 import json
+import traceback
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
@@ -28,6 +30,8 @@ from pygv.pipe.analysis import run_analysis
 from pygv.config import get_config, list_presets
 from pygv.pipe.args import parse_pipeline_args
 from pygv.utils.logging_utils import PipelineLogger
+from pygv.utils.run_warnings import (record_warning, format_warning_summary,
+                                     tag_warnings, RequiredResultError)
 
 # Marker written into each analysis directory once analysis finishes.  Presence of
 # output files is not sufficient evidence — see PipelineOrchestrator._analysis_is_complete.
@@ -55,6 +59,10 @@ class PipelineOrchestrator:
         # trajectory.
         self._frame_dt_ps = None
         self._prep_stride = None
+        # Optional-output failures and recoverable fallbacks (W1).  Written to
+        # pipeline_summary.json under "warnings" and repeated in the final summary.
+        # Required-result failures are NOT collected here: they raise.
+        self.warnings = []
 
     def setup_experiment_directory(self):
         """Create experiment directory structure.
@@ -118,6 +126,7 @@ class PipelineOrchestrator:
 
         # Run preparation
         prep_args = self._create_prep_args(dirs)
+        prep_args.run_warnings = self.warnings
         dataset_path = run_preparation(prep_args)
 
         # Read back recommended n_states from state discovery if it ran, and
@@ -126,11 +135,13 @@ class PipelineOrchestrator:
         stats = None
         stats_path = os.path.join(dataset_path, 'dataset_stats.json')
         if os.path.isfile(stats_path):
+            # Required: it carries the discovered n_states and the frame timestep.
+            # Ignoring a corrupt file would silently train at the default k.
             try:
                 with open(stats_path) as f:
                     stats = json.load(f)
             except Exception as e:
-                print(f"Warning: could not read {stats_path}: {e}")
+                raise RequiredResultError(f"could not read {stats_path}: {e}") from e
 
         if stats is not None:
             if self.config.discover_states and 'state_discovery' in stats:
@@ -149,7 +160,7 @@ class PipelineOrchestrator:
 
         return dataset_path, recommended_n_states
 
-    def run_training_phase(self, dirs, dataset_path):
+    def run_training_phase(self, dirs, dataset_path, trained_models=None):
         """
         Run training phase for all lag times and n_states combinations
 
@@ -159,7 +170,9 @@ class PipelineOrchestrator:
         print("PHASE 2: TRAINING")
         print("=" * 60)
 
-        trained_models = {}
+        # Filled in place when given, so a caller still sees the models finished
+        # before a failure (pipeline_summary.json of a failed run lists them).
+        trained_models = {} if trained_models is None else trained_models
 
         # Get lag times and n_states lists
         lag_times = self.config.lag_times if isinstance(self.config.lag_times, list) else [self.config.lag_times]
@@ -222,17 +235,18 @@ class PipelineOrchestrator:
                 )
 
                 # Run training
+                # Required result: a failure propagates (non-zero exit).
                 try:
                     model_path = run_training(train_args)
-                    trained_models[exp_name] = str(model_path)
-                    print(f"Training completed: {model_path}")
                 except Exception as e:
-                    print(f"Training failed: {str(e)}")
-                    continue
+                    print(f"Training FAILED for {exp_name}: {type(e).__name__}: {e}")
+                    raise
+                trained_models[exp_name] = str(model_path)
+                print(f"Training completed: {model_path}")
 
         return trained_models
 
-    def run_analysis_phase(self, dirs, trained_models):
+    def run_analysis_phase(self, dirs, trained_models, analysis_results=None):
         """
         Run analysis phase for all trained models
         """
@@ -240,7 +254,8 @@ class PipelineOrchestrator:
         print("PHASE 3: ANALYSIS")
         print("=" * 60)
 
-        analysis_results = {}
+        # Filled in place when given (see run_training_phase).
+        analysis_results = {} if analysis_results is None else analysis_results
 
         for exp_name, model_path in trained_models.items():
             print(f"\nAnalyzing: {exp_name}")
@@ -263,17 +278,31 @@ class PipelineOrchestrator:
                 analysis_dir
             )
 
-            # Run analysis
-            try:
-                results = run_analysis(analysis_args)
-                analysis_results[exp_name] = results
-                self._write_analysis_marker(analysis_dir, exp_name, model_path, results)
-                print(f"Analysis completed: {analysis_dir}")
-            except Exception as e:
-                print(f"Analysis failed: {str(e)}")
-                continue
+            # Run analysis.  Required results (transition matrix, diagnostics,
+            # state structures, ITS, CK) raise out of run_analysis and abort the
+            # pipeline; optional outputs are collected as warnings.
+            results = self._run_one_analysis(exp_name, analysis_args)
+            analysis_results[exp_name] = results
+            self._write_analysis_marker(analysis_dir, exp_name, model_path, results)
+            print(f"Analysis completed: {analysis_dir}")
 
         return analysis_results
+
+    def _run_one_analysis(self, exp_name, analysis_args):
+        """Run one analysis, collecting its optional-output warnings.
+
+        Warnings recorded before a required-result failure are kept too, so the
+        failed run's summary still lists them.
+        """
+        exp_warnings = []
+        analysis_args.run_warnings = exp_warnings
+        try:
+            return run_analysis(analysis_args)
+        except Exception as e:
+            print(f"Analysis FAILED for {exp_name}: {type(e).__name__}: {e}")
+            raise
+        finally:
+            self.warnings.extend(tag_warnings(exp_warnings, exp_name))
 
     def _calculate_optimal_stride(self):
         """
@@ -303,8 +332,10 @@ class PipelineOrchestrator:
                 print(f"Inferred trajectory timestep: {timestep_ps:.3f} ps ({timestep_ns:.6f} ns)")
 
             except Exception as e:
-                print(f"Warning: Could not infer timestep from trajectory: {str(e)}")
-                print("Falling back to assumed timestep of 0.1 ns")
+                # Recoverable fallback (hurry mode only picks a stride), recorded.
+                record_warning(self.warnings, 'hurry_stride_timestep',
+                               f"could not infer timestep from trajectory "
+                               f"({type(e).__name__}: {e}); assumed 0.1 ns")
                 timestep_ns = 0.1
 
         # Convert min_lag_time to same units (nanoseconds)
@@ -383,8 +414,9 @@ class PipelineOrchestrator:
             with open(stats_path) as f:
                 stats = json.load(f)
         except Exception as e:
-            print(f"Warning: could not read {stats_path}: {e}")
-            return None, None
+            # Required: a silently ignored corrupt file falls back to the config
+            # stride, which need not be the stride the cache was built with.
+            raise RequiredResultError(f"could not read {stats_path}: {e}") from e
         params = stats.get('parameters') or {}
         return params.get('frame_dt_ps'), params.get('stride')
 
@@ -476,6 +508,9 @@ class PipelineOrchestrator:
         # Timestep override
         args.timestep = self.config.timestep
 
+        # PyMOL executable for the optional ensemble images (None -> PATH)
+        args.pymol = getattr(self.config, 'pymol', None)
+
         # State diagnostics parameters
         args.population_threshold = self.config.population_threshold
         args.jsd_threshold = self.config.jsd_threshold
@@ -525,7 +560,10 @@ class PipelineOrchestrator:
             with open(marker_path) as f:
                 return json.load(f)
         except Exception as e:
-            print(f"Warning: could not read {marker_path}: {e} — treating as incomplete.")
+            # Recoverable: treating the run as incomplete retrains it (safe, only
+            # slower).  Recorded so a retrain from scratch is never a mystery.
+            record_warning(self.warnings, 'training_marker_unreadable',
+                           f"{marker_path}: {type(e).__name__}: {e}; treating as incomplete")
             return None
 
     def _marker_satisfies_request(self, marker: dict) -> bool:
@@ -580,12 +618,21 @@ class PipelineOrchestrator:
         whose report is None, silently turning resume into "no retraining".
         """
         result = {'analysis_dir': str(analysis_dir), 'skipped': 'already_complete'}
+        marker_path = Path(analysis_dir) / ANALYSIS_MARKER
         try:
-            with open(Path(analysis_dir) / ANALYSIS_MARKER) as f:
+            with open(marker_path) as f:
                 marker = json.load(f)
         except Exception as e:
-            print(f"Warning: could not read analysis marker in {analysis_dir}: {e}")
-            return result
+            # Required: without the marker's verdict the retrain loop is silently
+            # disabled for this experiment (see above).  The marker is written
+            # atomically, so an unreadable one means real damage.
+            raise RequiredResultError(
+                f"could not read analysis marker {marker_path}: {e}. Delete it to "
+                f"re-run this analysis.") from e
+
+        # Optional-output warnings of the original run stay visible on resume.
+        exp_name = marker.get('exp_name') or Path(analysis_dir).name
+        self.warnings.extend(tag_warnings(marker.get('warnings') or [], exp_name))
 
         diag = marker.get('diagnostic')
         if diag is None:
@@ -625,6 +672,10 @@ class PipelineOrchestrator:
             'exp_name': exp_name,
             'model_path': str(model_path),
             'completed_at': datetime.now().isoformat(),
+            'warnings': [
+                {'source': w.get('source'), 'message': w.get('message')}
+                for w in ((results or {}).get('warnings') or [])
+            ],
             'diagnostic': None if report is None else {
                 'recommendation': getattr(report, 'recommendation', None),
                 'effective_n_states': getattr(report, 'effective_n_states', None),
@@ -731,7 +782,7 @@ class PipelineOrchestrator:
                 import shutil
                 shutil.rmtree(dataset_path)
         except Exception as e:
-            print(f"Warning: Could not clean up dataset: {str(e)}")
+            record_warning(self.warnings, 'dataset_cleanup', e)
 
     def _run_retrain_loop(self, dirs, dataset_path, trained_models,
                           analysis_results, max_retrain=2):
@@ -855,27 +906,27 @@ class PipelineOrchestrator:
                         print(f"Warm-restart: loaded '{parent_model_path}', "
                               f"swapped classifier to n_states={new_n_states}.")
                     except Exception as e:
-                        print(f"Warm-start failed ({e}); falling back to full rebuild.")
+                        # Recoverable fallback: the retrain still runs, from scratch.
+                        record_warning(self.warnings, 'warm_start_fallback',
+                                       f"{retrained_exp}: {type(e).__name__}: {e}; "
+                                       f"fell back to full rebuild")
                         pre_built_model = None
+            # Required results: retrain training and analysis failures propagate.
             try:
                 model_path = run_training(train_args, pre_built_model=pre_built_model)
-                trained_models[retrained_exp] = str(model_path)
-                print(f"Retrain training completed: {model_path}")
             except Exception as e:
-                print(f"Retrain training failed for {retrained_exp}: {e}")
-                continue
+                print(f"Retrain training FAILED for {retrained_exp}: {type(e).__name__}: {e}")
+                raise
+            trained_models[retrained_exp] = str(model_path)
+            print(f"Retrain training completed: {model_path}")
 
             # Analyze
             analysis_dir = dirs['analysis'] / retrained_exp
             analysis_dir.mkdir(exist_ok=True)
             analysis_args = self._create_analysis_args(dirs, model_path, analysis_dir)
-            try:
-                results = run_analysis(analysis_args)
-                analysis_results[retrained_exp] = results
-                print(f"Retrain analysis completed: {analysis_dir}")
-            except Exception as e:
-                print(f"Retrain analysis failed for {retrained_exp}: {e}")
-                continue
+            results = self._run_one_analysis(retrained_exp, analysis_args)
+            analysis_results[retrained_exp] = results
+            print(f"Retrain analysis completed: {analysis_dir}")
 
             # Decide whether to queue another retrain.
             report = results.get("diagnostic_report")
@@ -918,6 +969,9 @@ class PipelineOrchestrator:
         self._logger = PipelineLogger(log_dir=str(dirs['logs']))
         self._logger.start()
 
+        trained_models = {}
+        analysis_results = {}
+        error = None
         try:
             print("=" * 60)
             print("STARTING PYGVAMP PIPELINE")
@@ -929,7 +983,6 @@ class PipelineOrchestrator:
             print(f"Hurry mode: {self.config.hurry}")
 
             dataset_path = None
-            trained_models = {}
 
             # Phase 1: Preparation
             if not skip_preparation and not only_analysis:
@@ -965,9 +1018,9 @@ class PipelineOrchestrator:
             # Phase 2: Training
             if not skip_training and not only_analysis:
                 if dataset_path is None:
-                    print("Error: No dataset found. Run preparation first or provide --cache.")
-                    return None
-                trained_models = self.run_training_phase(dirs, dataset_path)
+                    raise RequiredResultError(
+                        "No dataset found. Run preparation first or provide --cache.")
+                self.run_training_phase(dirs, dataset_path, trained_models)
             else:
                 print("Skipping training phase.")
 
@@ -977,10 +1030,9 @@ class PipelineOrchestrator:
 
             # Phase 3: Analysis
             if trained_models:
-                analysis_results = self.run_analysis_phase(dirs, trained_models)
+                self.run_analysis_phase(dirs, trained_models, analysis_results)
             else:
                 print("No trained models found. Run training first.")
-                analysis_results = {}
 
             # Phase 3b: Automatic retraining (skip when only running analysis)
             if analysis_results and dataset_path and not only_analysis:
@@ -989,35 +1041,74 @@ class PipelineOrchestrator:
                     max_retrain=int(getattr(self.config, 'max_retrains', 2)),
                 )
 
+            # A run that analysed nothing has produced no result, whatever the
+            # reason (job 877 task 3 exited 0 with analysis_completed: []).
+            if not analysis_results:
+                raise RequiredResultError(
+                    "No analysis completed (analysis_completed is empty).")
+
             # Save summary
             self._save_pipeline_summary(dirs, trained_models, analysis_results)
-
-            print("\n" + "=" * 60)
-            print("PIPELINE COMPLETED")
-            print("=" * 60)
-            print(f"Results saved to: {self.experiment_dir}")
-            print(f"Log file: {self._logger.log_path}")
 
             return {
                 'experiment_dir': self.experiment_dir,
                 'trained_models': trained_models,
-                'analysis_results': analysis_results
+                'analysis_results': analysis_results,
+                'warnings': list(self.warnings),
             }
+        except BaseException as e:
+            error = e
+            traceback.print_exc()
+            try:
+                self._save_pipeline_summary(dirs, trained_models, analysis_results, error=e)
+            except Exception as save_err:  # never mask the original failure
+                print(f"Could not write pipeline_summary.json: {save_err}")
+            raise
         finally:
+            self._print_final_summary(trained_models, analysis_results, error)
             self._logger.stop()
 
-    def _save_pipeline_summary(self, dirs, trained_models, analysis_results):
-        """Save pipeline execution summary"""
+    def _print_final_summary(self, trained_models, analysis_results, error):
+        """Last thing in the log: status, results, every recorded warning."""
+        print("\n" + "=" * 60)
+        print("PIPELINE FAILED" if error is not None else "PIPELINE COMPLETED")
+        print("=" * 60)
+        print(f"Results: {self.experiment_dir}")
+        print(f"Trained models: {len(trained_models)}; "
+              f"analysis completed: {list(analysis_results.keys())}")
+        warning_block = format_warning_summary(self.warnings)
+        if warning_block:
+            print(warning_block)
+        else:
+            print("No warnings.")
+        if error is not None:
+            print(f"ERROR: {type(error).__name__}: {error}")
+        log_path = getattr(getattr(self, '_logger', None), 'log_path', None)
+        if log_path:
+            print(f"Log file: {log_path}")
+
+    def _save_pipeline_summary(self, dirs, trained_models, analysis_results, error=None):
+        """Save pipeline execution summary.
+
+        ``status`` is ``"completed"`` or ``"failed"``; ``error`` names the
+        required-result failure that stopped the run; ``warnings`` lists every
+        optional-output failure (and recoverable fallback) that did not.
+        """
         summary = {
             'timestamp': datetime.now().isoformat(),
+            'status': 'failed' if error is not None else 'completed',
+            'error': None if error is None else f"{type(error).__name__}: {error}",
             'config': self.config.to_dict(),
             'trained_models': trained_models,
-            'analysis_completed': list(analysis_results.keys())
+            'analysis_completed': list(analysis_results.keys()),
+            'warnings': list(self.warnings),
         }
 
         summary_path = self.experiment_dir / 'pipeline_summary.json'
-        with open(summary_path, 'w') as f:
-            json.dump(summary, f, indent=2)
+        tmp = str(summary_path) + '.tmp'
+        with open(tmp, 'w') as f:
+            json.dump(summary, f, indent=2, default=str)
+        os.replace(tmp, summary_path)
 
 
 SUPPORTED_TOPOLOGY_EXTENSIONS = {
@@ -1082,12 +1173,15 @@ def _warn_if_timestep_unreasonable(timestep_ns: float, n_traj_files: int):
         )
 
 
-def validate_lag_times(config):
+def validate_lag_times(config, warnings=None):
     """
     Validate that all requested lag times are compatible with the trajectory timestep.
 
     Loads 2 frames from the first trajectory file to infer the timestep, then
     checks that each lag time is an exact multiple of (timestep * stride).
+
+    If the timestep cannot be inferred the check is skipped; that is recorded
+    in ``warnings`` (a run-warnings sink, see pygv.utils.run_warnings).
 
     Raises
     ------
@@ -1115,13 +1209,17 @@ def validate_lag_times(config):
             traj_iter = md.iterload(traj_files[0], top=config.top, chunk=2)
             first_chunk = next(traj_iter)
             if len(first_chunk.time) < 2:
-                print("Warning: Could not infer timestep (need at least 2 frames). "
-                      "Skipping lag time validation.")
+                record_warning(warnings, 'lag_time_validation_skipped',
+                               "could not infer timestep (need at least 2 frames)")
                 return
             timestep_ps = float(first_chunk.time[1] - first_chunk.time[0])
         except Exception as e:
-            print(f"Warning: Could not infer timestep from trajectory: {e}. "
-                  f"Skipping lag time validation.")
+            # Validation is a pre-flight check; the dataset build re-derives the
+            # timestep and fails on an incompatible lag, so skipping is recorded,
+            # not fatal.
+            record_warning(warnings, 'lag_time_validation_skipped',
+                           f"could not infer timestep from trajectory: "
+                           f"{type(e).__name__}: {e}")
             return
 
         # Sanity check: warn if inferred timestep seems unreasonable
@@ -1426,6 +1524,8 @@ def main():
         config.continuous = False
     if args.timestep is not None:
         config.timestep = args.timestep
+    if getattr(args, 'pymol', None) is not None:
+        config.pymol = args.pymol
 
     # Reversible training
     if args.reversible:
@@ -1448,30 +1548,40 @@ def main():
         config.jsd_threshold = args.jsd_threshold
 
     # Validate lag times against trajectory timestep before any work begins
+    preflight_warnings = []
     if not args.only_analysis:
-        validate_lag_times(config)
+        validate_lag_times(config, warnings=preflight_warnings)
 
     # --validate_only: run all validations above, then exit
     if args.validate_only:
         print("\nAll validations passed.")
-        return None
+        return 0
 
     # --dry_run: preview planned experiments without running anything
     if args.dry_run:
         _print_dry_run_summary(config, args)
-        return None
+        return 0
 
     # Create orchestrator and run pipeline.
-    # Intentionally no return: setuptools wraps this as sys.exit(main()), so
-    # returning a dict would exit 1 and dump the dict repr to stderr.
+    # Returns the process exit code: setuptools wraps this as sys.exit(main()),
+    # and so does the __main__ block below.  Any required-result failure (see
+    # pygv.utils.run_warnings) exits 1; the traceback, pipeline_summary.json
+    # (status "failed") and the final summary were already written by
+    # run_complete_pipeline.
     orchestrator = PipelineOrchestrator(config)
-    orchestrator.run_complete_pipeline(
-        skip_preparation=args.skip_preparation,
-        skip_training=args.skip_training,
-        only_analysis=args.only_analysis,
-        resume=args.resume,
-    )
+    orchestrator.warnings.extend(preflight_warnings)
+    try:
+        orchestrator.run_complete_pipeline(
+            skip_preparation=args.skip_preparation,
+            skip_training=args.skip_training,
+            only_analysis=args.only_analysis,
+            resume=args.resume,
+        )
+    except Exception as e:
+        print(f"pygvamp: FAILED: {type(e).__name__}: {e}", file=sys.stderr)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

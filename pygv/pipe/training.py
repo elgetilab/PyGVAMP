@@ -96,6 +96,8 @@ def write_training_marker(paths, args, scores):
         'early_stopped': epochs_run < epochs_requested,
         'best_score': history.get('best_score'),
         'best_epoch': history.get('best_epoch'),
+        # Skipped non-finite batches (below the abort threshold); see nan_guard.py
+        'nan_batches': history.get('nan_batches'),
         'lag_time': getattr(args, 'lag_time', None),
         'n_states': getattr(args, 'n_states', None),
         'completed_at': datetime.now().isoformat(),
@@ -121,6 +123,46 @@ def save_config(args, paths):
         # Write each key-value pair
         for key, value in sorted(args_dict.items()):
             f.write(f"{key} = {value}\n")
+
+
+def build_its_lag_grid(max_tau_ns, frame_ns, max_points=200):
+    """Lag times (ns) for the post-training implied-timescale scan.
+
+    The grid is built in frames of the analysed trajectory (``frame_ns`` = raw
+    timestep x stride) and converted to ns, so every lag is a whole number of
+    frames >= 1 and no two lags map to the same frame count. Lags run up to
+    ``max_tau_ns`` with an even frame step chosen to give at most ``max_points``
+    values. When a single frame already exceeds ``max_tau_ns`` the grid is one
+    frame, the shortest lag the data can express.
+
+    Parameters
+    ----------
+    max_tau_ns : float
+        Longest lag to scan, in ns.
+    frame_ns : float
+        Time between consecutive analysed frames, in ns.
+    max_points : int
+        Upper bound on the number of lags.
+
+    Returns
+    -------
+    list of float
+        Lag times in ns, each an exact multiple of ``frame_ns``.
+    """
+    if not frame_ns or frame_ns <= 0:
+        raise ValueError(f"frame_ns must be positive, got {frame_ns}")
+    # Small tolerance so max_tau that is an exact multiple of frame_ns survives
+    # float division (250 / 2.5 must be 100, not 99).
+    max_frames = int(np.floor(max_tau_ns / frame_ns + 1e-9))
+    if max_frames < 1:
+        print(f"Warning: max_tau={max_tau_ns} ns is shorter than one analysed frame "
+              f"({frame_ns} ns); ITS is computed at a single lag of 1 frame.")
+        max_frames = 1
+    step = max(1, int(np.ceil(max_frames / max_points)))
+    lag_frames = range(1, max_frames + 1, step)
+    # Rounded to 1e-9 ns only to keep labels clean (0.6, not 0.6000000000000001);
+    # far below any frame spacing, so lag_ns / frame_ns still rounds to k.
+    return [round(k * frame_ns, 9) for k in lag_frames]
 
 
 def create_dataset_and_loader(args,
@@ -728,35 +770,12 @@ def run_training(args, pre_built_model=None):
     timestep_override = getattr(args, 'timestep', None)
     inferred_timestep = dataset._infer_timestep(timestep_override_ns=timestep_override) / 1000  # Timestep in nanoseconds
 
-    # Get lag times up to maximum lag time
-    if args.max_tau is not None:
-        # Calculate step size to get between 50 and 200 lag times
-        step = max(1, args.max_tau // 200)  # Ensure at least 200 values
-        lag_times_ns = list(range(1, args.max_tau, step))
-
-        # If we have fewer than 50 values, reduce step size
-        if len(lag_times_ns) < 50:
-            step = max(1, args.max_tau // 50)
-            lag_times_ns = list(range(1, args.max_tau, step))
-
-        # Ensure we don't exceed 200 values
-        if len(lag_times_ns) > 200:
-            lag_times_ns = lag_times_ns[:200]
-
-    else:
-        max_tau = 250
-        # Calculate step size to get between 50 and 200 lag times
-        step = max(1, max_tau // 200)  # Ensure at least 200 values
-        lag_times_ns = list(range(1, max_tau, step))
-
-        # If we have fewer than 50 values, reduce step size
-        if len(lag_times_ns) < 50:
-            step = max(1, max_tau // 50)
-            lag_times_ns = list(range(1, max_tau, step))
-
-        # Ensure we don't exceed 200 values
-        if len(lag_times_ns) > 200:
-            lag_times_ns = lag_times_ns[:200]
+    # ITS lag grid, built in frames of the analysed (strided) trajectory so that
+    # every lag is a whole number of frames >= 1. It used to be integer ns from
+    # 1, which on a coarse grid (e.g. 2.5 ns frames) rounded the first lags to
+    # 0 frames - an identity Koopman matrix and an infinite ITS.
+    max_tau_ns = args.max_tau if args.max_tau is not None else 250
+    lag_times_ns = build_its_lag_grid(max_tau_ns, inferred_timestep * args.stride)
 
     # Run Chapman Kolmogorow Test
     run_ck_analysis(

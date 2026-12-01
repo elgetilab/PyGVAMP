@@ -100,10 +100,18 @@ def test_projection_is_lossless_on_well_conditioned_data(method, k, sharpness):
     that the completed Trp-cage / Villin / NTL9 / alanine numbers — all of which
     the ceiling audit found clean — are unaffected by the fix.
     """
+    # Computed in float64. The claim is mathematical (the projection is an exact
+    # no-op on well-conditioned data); in float32 both paths eigendecompose C00
+    # with a structural null eigenvalue sitting in rounding noise, and VAMP1 (a
+    # nuclear norm near 4.0) inherits that noise as ~1e-4..5e-4 depending on the
+    # CPU kernels - it passed on the login node and failed on the GPU node at
+    # abs 1e-4. In float64 the null eigenvalue is ~1e-17, far below the 1e-6
+    # cutoff on every machine, so the two paths agree to ~1e-12.
     c0, c1 = _chi_pair(20_000, k, sharpness=sharpness)
+    c0, c1 = c0.double(), c1.double()
     fixed = VAMPScore(method=method, project_constant_direction=True)(c0, c1).item()
     legacy = VAMPScore(method=method, project_constant_direction=False)(c0, c1).item()
-    assert abs(fixed - legacy) < 1e-4, (
+    assert abs(fixed - legacy) < 1e-8, (
         f"{method} k={k}: projection shifted a well-conditioned score by "
         f"{abs(fixed - legacy):.2e} (fixed={fixed:.6f}, legacy={legacy:.6f})"
     )
