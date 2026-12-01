@@ -81,8 +81,8 @@ if [[ -z "$REPO_DIR" ]]; then
     REPO_DIR="$(dirname "$SCRIPT_DIR")"
 fi
 
-if [[ ! -f "$REPO_DIR/setup.py" ]]; then
-    echo "ERROR: Cannot find PyGVAMP repo at $REPO_DIR (no setup.py found)"
+if [[ ! -f "$REPO_DIR/pyproject.toml" ]]; then
+    echo "ERROR: Cannot find PyGVAMP repo at $REPO_DIR (no pyproject.toml found)"
     echo "       Use --repo to specify the path."
     exit 1
 fi

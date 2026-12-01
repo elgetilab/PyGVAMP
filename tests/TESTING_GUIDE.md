@@ -254,31 +254,10 @@ For gradient tests, use batched data instead of single graphs.
 
 ## Continuous Integration
 
-To set up CI/CD:
-
-1. Create `.github/workflows/tests.yml`:
-
-```yaml
-name: Tests
-
-on: [push, pull_request]
-
-jobs:
-  test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.10'
-      - name: Install dependencies
-        run: |
-          pip install -e .
-          pip install pytest pytest-cov
-      - name: Run tests
-        run: pytest tests/ -v --tb=short
-```
+The real workflow is `.github/workflows/ci.yml`: a CPU-only matrix (Python 3.10/3.12,
+torch 2.5.1/latest, matplotlib 3.7/latest, numpy 1.26/2.x) that builds the wheel,
+installs it non-editable and runs the fast suite against the installed copy
+(`--import-mode=append`, `PYGV_REQUIRE_INSTALLED=1`).
 
 ---
 

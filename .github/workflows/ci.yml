@@ -1,0 +1,133 @@
+# CPU-only test matrix (W3 in claude/TOOL_READINESS_PLAN.md).
+#
+# Each cell builds the wheel, installs it NON-editable with the cell's torch /
+# matplotlib / numpy, and runs the fast suite against the installed copy:
+# `pytest --import-mode=append` keeps the checkout behind site-packages on
+# sys.path, and PYGV_REQUIRE_INSTALLED=1 makes tests/test_packaging.py fail if
+# pygv was nevertheless imported from the source tree. A packaging mistake
+# (missing module, missing template, undeclared dependency) therefore fails CI.
+#
+# Axes the plan asks to span, in 6 cells:
+#   python      3.10, 3.12
+#   torch       2.5.1 (university cluster ceiling, glibc 2.17) and latest
+#   matplotlib  3.7 (oldest supported, pyproject floor) and latest
+#   numpy       1.26 (floor) and 2.x
+# matplotlib 3.7 predates numpy 2 support, so the oldest-matplotlib cells pin
+# numpy 1.26. Cell "cluster" mirrors the university cluster's environment.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: ${{ matrix.name }} (py${{ matrix.python }}, torch ${{ matrix.torch }}, mpl ${{ matrix.matplotlib }}, numpy ${{ matrix.numpy }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: oldest
+            python: "3.10"
+            torch: "2.5.1"
+            matplotlib: "3.7.*"
+            numpy: "1.26.*"
+          - name: py310-latest
+            python: "3.10"
+            torch: latest
+            matplotlib: latest
+            numpy: "2.*"
+          - name: cluster
+            python: "3.12"
+            torch: "2.5.1"
+            matplotlib: latest
+            numpy: "1.26.*"
+          - name: torch-floor-numpy2
+            python: "3.12"
+            torch: "2.5.1"
+            matplotlib: latest
+            numpy: "2.*"
+          - name: old-mpl-new-torch
+            python: "3.12"
+            torch: latest
+            matplotlib: "3.7.*"
+            numpy: "1.26.*"
+          - name: latest
+            python: "3.12"
+            torch: latest
+            matplotlib: latest
+            numpy: "2.*"
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            .github/workflows/ci.yml
+
+      - name: Build wheel
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir dist
+          ls -l dist
+
+      - name: Install CPU torch
+        env:
+          TORCH: ${{ matrix.torch }}
+        run: |
+          if [ "$TORCH" = "latest" ]; then spec="torch"; else spec="torch==$TORCH"; fi
+          python -m pip install "$spec" --index-url https://download.pytorch.org/whl/cpu
+          # Pin what was installed so resolving pygv's deps from PyPI cannot
+          # swap it for the (CUDA) PyPI build.
+          python -c "import torch; print('torch==' + torch.__version__.split('+')[0])" > constraints.txt
+
+      - name: Install wheel (non-editable) with matrix pins
+        env:
+          MPL: ${{ matrix.matplotlib }}
+          NUMPY: ${{ matrix.numpy }}
+        run: |
+          [ "$MPL" = "latest" ] || echo "matplotlib==$MPL" >> constraints.txt
+          echo "numpy==$NUMPY" >> constraints.txt
+          cat constraints.txt
+          wheel=$(ls dist/pygv-*.whl)
+          python -m pip install -c constraints.txt "${wheel}[test]"
+          python -m pip check
+          python -m pip list
+
+      - name: Smoke test the installed entry points
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -c "import pygv, sys; print('pygv', pygv.__version__, 'from', pygv.__file__)"
+          python -c "import torch, numpy, matplotlib; print('torch', torch.__version__, 'numpy', numpy.__version__, 'matplotlib', matplotlib.__version__)"
+          pygvamp --help > /dev/null
+          python -m pygv --help > /dev/null
+
+      - name: Fast test suite (against the installed wheel)
+        env:
+          PYGV_REQUIRE_INSTALLED: "1"
+          CUDA_VISIBLE_DEVICES: ""
+          # 1 thread: tests/test_vamp_score_ceiling.py (VAMP1, abs 1e-4) and the
+          # constant-loss TestGradientFlow tests fail with threaded BLAS
+          # (reproduced at OMP_NUM_THREADS=4 on the cluster); W4 fixes the tests.
+          OMP_NUM_THREADS: "1"
+          MPLBACKEND: Agg
+        run: >-
+          pytest -q -p no:cacheprovider --import-mode=append
+          tests/ -m "not integration"
+          --ignore=tests/test_phase5_integration.py
+          --ignore=tests/test_pipeline_integration.py
