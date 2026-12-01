@@ -803,16 +803,20 @@ def generate_merged_interactive_report(
             print(f"    Skipping — missing artifacts.")
             continue
 
-        # Transition matrix on ALL saved frames, pairing only within contiguous
-        # segments. It must be computed before the stratified subsample below,
-        # which picks frames at random and destroys the time axis.
-        from pygv.utils.segments import load_segment_lengths
+        # Transition matrix from the full-frame kinetics probabilities when the
+        # run saved them, else from all saved (capped) frames, pairing only
+        # within contiguous segments. Either way before the stratified
+        # subsample below, which picks frames at random and destroys the time axis.
+        from pygv.utils.segments import load_probs_for_kinetics, load_segment_lengths
+        kin = load_probs_for_kinetics(subdir)
+        kin_probs, kin_segments = kin if kin is not None else (
+            probs, load_segment_lengths(subdir, len(probs)))
         transition_matrix, _ = calculate_transition_matrices(
-            probs=probs,
+            probs=kin_probs,
             lag_time=lag_time,
             stride=stride,
             timestep=timestep,
-            segment_lengths=load_segment_lengths(subdir, len(probs)),
+            segment_lengths=kin_segments,
         )
 
         # Subsample frames (for display only)

@@ -277,6 +277,12 @@ Examples:
                              'PATH; when none is found the images are skipped and '
                              'the PyMOL script is left for running by hand.')
 
+    parser.add_argument('--kinetics_max_frames', type=int, default=None,
+                        help='Frames used for the transition matrix, ITS and CK '
+                             '(a cheap probabilities-only pass). Default: all frames. '
+                             'Set it (e.g. 2000000) to cap inference time on very large '
+                             'datasets; frames are then taken as contiguous blocks.')
+
     # State diagnostics
     parser.add_argument('--population_threshold', type=float, default=None,
                         help='Min state population fraction (default: 0.02)')

@@ -62,6 +62,26 @@ def extract_residue_indices_from_selection(selection_string, topology):
     return residue_indices, residue_names
 
 
+def infer_state_probs(model, data_loader, device, desc="Kinetics inference"):
+    """State probabilities for every frame of ``data_loader``, in loader order.
+
+    Probabilities only: no embeddings, attentions or per-frame files, so memory
+    is n_frames x n_states and it can run over a whole dataset. Uses the same
+    forward call as :func:`analyze_vampnet_outputs`, so the numbers agree on
+    frames both passes see.
+    """
+    model.eval()
+    chunks = []
+    with torch.no_grad():
+        for batch in tqdm(data_loader, desc=desc):
+            batch = batch.to(device)
+            batch_probs, _ = model(batch, return_features=True, apply_classifier=True)
+            chunks.append(batch_probs.detach().float().cpu().numpy())
+    if not chunks:
+        raise RuntimeError("infer_state_probs: the data loader produced no frames")
+    return np.concatenate(chunks, axis=0)
+
+
 def analyze_vampnet_outputs(
         model,
         data_loader: DataLoader,
