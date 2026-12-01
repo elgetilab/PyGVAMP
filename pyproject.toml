@@ -64,7 +64,11 @@ version = { attr = "pygv.__version__" }
 
 [tool.setuptools.packages.find]
 include = ["pygv", "pygv.*"]
-namespaces = false
+# templates/ and templates/assets/ have no __init__.py; namespace discovery
+# lists them so setuptools does not warn that their data "would be ignored".
+# examples/ holds standalone scripts, not library code.
+exclude = ["pygv.visualization.examples", "*.__pycache__"]
+namespaces = true
 
 [tool.setuptools.package-data]
 "pygv.visualization" = [
