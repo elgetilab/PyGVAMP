@@ -30,6 +30,8 @@ from torch_geometric.loader import DataLoader
 from pygv.dataset.vampnet_dataset import VAMPNetDataset
 from pygv.utils.pipe_utils import find_trajectory_files
 from pygv.utils.logging_utils import PipelineLogger
+from pygv.utils.run_warnings import (record_warning, format_warning_summary,
+                                     RequiredResultError)
 
 def get_model_and_traj_directory(args):
     """
@@ -98,7 +100,28 @@ def load_model(model_path, args, device):
         print(f"Model loaded to {device} (type: {type(model).__name__})")
         return model
     except Exception as e:
-        sys.exit(f"Error loading model: {str(e)}")
+        # Required result: nothing downstream is meaningful without the model.
+        # Raised (not sys.exit) so the orchestrator records it in
+        # pipeline_summary.json before the CLI exits non-zero.
+        raise RequiredResultError(f"Error loading model {model_path}: {e}") from e
+
+
+def require_finite_probs(probs):
+    """Refuse to analyse state assignments that contain NaN/inf.
+
+    Every kinetic estimate below (transition matrix, ITS, CK, populations) is a
+    function of ``probs``; one NaN row poisons all of them.  Until W1 the model's
+    forward pass rewrote NaN to 1e-6, which produced finite-looking garbage
+    (PaiNN: VAMP-2 = 1.0) instead of an error.
+    """
+    arr = np.asarray(probs)
+    bad = ~np.isfinite(arr)
+    if bad.any():
+        n_rows = int(bad.reshape(arr.shape[0], -1).any(axis=1).sum()) if arr.ndim else 1
+        raise RequiredResultError(
+            f"State assignments contain non-finite values in {n_rows} of "
+            f"{arr.shape[0] if arr.ndim else 1} frames; refusing to compute kinetics "
+            f"from them (the model produced NaN/inf on these inputs).")
 
 def create_dataset_and_loader(args):
     """Create dataset and data loader"""
@@ -254,6 +277,13 @@ def run_analysis(args=None):
     if args is None:
         args = parse_anly_args()
 
+    # Optional-output failures (plots, PyMOL, interactive report) are collected
+    # here and returned in results['warnings']; required results (transition
+    # matrix, diagnostics, state structures, ITS, CK) raise.
+    run_warnings = getattr(args, 'run_warnings', None)
+    if run_warnings is None:
+        run_warnings = []
+
     # Get paths to model and trajectory files
     paths = get_model_and_traj_directory(args)
 
@@ -290,6 +320,8 @@ def run_analysis(args=None):
         device=device,
         return_tensors=False
     )
+
+    require_finite_probs(probs)
 
     from pygv.utils.segments import save_segment_lengths
     save_segment_lengths(paths['analysis_dir'], segment_lengths)
@@ -400,7 +432,9 @@ def run_analysis(args=None):
         )
         print("Diagnostic plots saved.")
     except Exception as e:
-        print(f"Warning: Could not generate diagnostic plots: {e}")
+        # Optional output: the diagnostic itself (verdict, eigenvalues, JSD) is
+        # already in the saved report above; only the PNGs are missing.
+        record_warning(run_warnings, 'diagnostic_plots', e)
 
     # ---- Step 7-8: Attention maps (using final_probs) ----
     topology = md.load(args.top).topology
@@ -478,7 +512,7 @@ def run_analysis(args=None):
         )
         print("Representative state structures generated")
     except Exception as e:
-        print(f"Warning: PyMOL visualization skipped: {e}")
+        record_warning(run_warnings, 'pymol_state_ensemble', e)
 
     if has_attention:
         save_attention_colored_structures(
@@ -499,7 +533,7 @@ def run_analysis(args=None):
             )
             print("Attention-colored visualizations generated")
         except Exception as e:
-            print(f"Warning: PyMOL attention visualization skipped: {e}")
+            record_warning(run_warnings, 'pymol_attention_ensemble', e)
 
     # ---- Step 11: State network plot ----
     plot_state_network(
@@ -514,7 +548,7 @@ def run_analysis(args=None):
     )
     print("State network plotted")
 
-    # ---- Step 12: ITS analysis ----
+    # ---- Step 12: ITS analysis (required result) ----
     try:
         from pygv.utils.its import analyze_implied_timescales
         # Generate lag times: 10 points from timestep*stride to 5*lag_time
@@ -533,9 +567,9 @@ def run_analysis(args=None):
             segment_lengths=segment_lengths,
         )
     except Exception as e:
-        print(f"Warning: ITS analysis failed: {e}")
+        raise RequiredResultError(f"ITS analysis failed: {type(e).__name__}: {e}") from e
 
-    # ---- Step 13: Chapman-Kolmogorov test ----
+    # ---- Step 13: Chapman-Kolmogorov test (required result) ----
     try:
         from pygv.utils.ck import run_ck_analysis
         ck_lag_times = [args.lag_time * m for m in [0.5, 1.0, 2.0] if args.lag_time * m > 0]
@@ -551,7 +585,7 @@ def run_analysis(args=None):
             segment_lengths=segment_lengths,
         )
     except Exception as e:
-        print(f"Warning: CK test failed: {e}")
+        raise RequiredResultError(f"CK test failed: {type(e).__name__}: {e}") from e
 
     # ---- Step 14: Interactive report ----
     experiment_dir = os.path.dirname(os.path.dirname(paths['analysis_dir']))
@@ -575,7 +609,7 @@ def run_analysis(args=None):
             if report_path:
                 print(f"Merged interactive report: {report_path}")
         except Exception as e:
-            print(f"Warning: Could not generate merged interactive report: {e}")
+            record_warning(run_warnings, 'interactive_report', e)
 
     # Build results dict
     results = {
@@ -589,6 +623,7 @@ def run_analysis(args=None):
         "state_attention_maps": state_attention_maps,
         "state_populations": state_populations,
         "is_reversible": is_reversible,
+        "warnings": run_warnings,
     }
 
     print(f"\nResults saved to: {paths['analysis_dir']}")
@@ -603,5 +638,9 @@ if __name__ == "__main__":
     # Start logging to analysis directory
     log_dir = os.path.join(os.path.expanduser(args.analysis_dir), "logs")
     with PipelineLogger(log_dir=log_dir):
-        # Run the analysis pipeline
-        run_analysis(args=args)
+        # Run the analysis pipeline.  Required-result failures raise (non-zero
+        # exit); optional-output failures are listed here.
+        results = run_analysis(args=args)
+        summary = format_warning_summary(results.get('warnings'))
+        if summary:
+            print("\n" + summary)

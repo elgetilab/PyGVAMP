@@ -20,6 +20,7 @@ from pygv.dataset.vampnet_dataset import VAMPNetDataset
 from pygv.utils.pipe_utils import find_trajectory_files
 from pygv.utils.logging_utils import PipelineLogger
 from pygv.args import parse_prep_args
+from pygv.utils.run_warnings import record_warning
 
 
 def setup_output_directory(args):
@@ -49,8 +50,9 @@ def setup_output_directory(args):
 
 def save_config(args, paths):
     """Save configuration to a JSON file"""
-    # Convert args Namespace to a dictionary for saving
-    config = vars(args)
+    # Convert args Namespace to a dictionary for saving.  run_warnings is the
+    # orchestrator's optional-output warning sink, not a parameter.
+    config = {k: v for k, v in vars(args).items() if k != 'run_warnings'}
 
     with open(paths['config'], 'w') as f:
         json.dump(config, f, indent=2)
@@ -175,10 +177,13 @@ def run_state_discovery(dataset, args, paths):
 
     # Write one full-atom representative structure per cluster (for the report's
     # 3D viewer — see generate_cluster_structures).
+    # Optional output (report 3D viewer only): the n_states recommendation below
+    # does not depend on it, so a failure is recorded as a warning, not raised.
     try:
         generate_cluster_structures(discovery, dataset, args, paths)
     except Exception as e:
-        print(f"  Warning: could not generate cluster structures: {e}")
+        record_warning(getattr(args, 'run_warnings', None),
+                       'state_discovery_cluster_structures', e)
 
     # Get recommendation
     recommended_n_states = discovery.get_recommended_n_states()
@@ -252,7 +257,9 @@ def generate_cluster_structures(discovery, dataset, args, paths):
             frame.save_pdb(out_path)
             index[str(cluster)] = os.path.basename(out_path)
         except Exception as e:
-            print(f"  Warning: could not extract structure for cluster {cluster}: {e}")
+            record_warning(getattr(args, 'run_warnings', None),
+                           'state_discovery_cluster_structures',
+                           f"cluster {cluster}: {type(e).__name__}: {e}")
 
     with open(os.path.join(out_dir, 'cluster_structures.json'), 'w') as f:
         json.dump({'selection': full_sel, 'structures': index}, f, indent=2)
