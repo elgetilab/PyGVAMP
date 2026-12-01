@@ -217,19 +217,22 @@ def create_dataset_and_loader(args,
         # Get frames dataset instead of time-lagged pairs dataset
         frames_dataset = dataset.get_frames_dataset(return_pairs=False)
 
-        # Subsample for analysis if the dataset is very large. Mirrors
-        # analysis.py:create_dataset_and_loader — without this, the
-        # post-training analysis block builds a loader over the entire
+        # Subsample for analysis if the dataset is very large — without this,
+        # the post-training analysis block builds a loader over the entire
         # dataset and OOM-killed NTL9 v2 (14.7M frames) after training.
-        # Same deterministic RNG/seed/sort so the sampled frames match the
-        # pipeline's analysis phase.
-        analysis_max = getattr(args, 'analysis_max_frames', 50_000)
-        n_frames = len(frames_dataset)
-        if n_frames > analysis_max:
-            print(f"Subsampling {n_frames} → {analysis_max} frames for analysis")
-            rng = np.random.default_rng(42)
-            indices = np.sort(rng.choice(n_frames, analysis_max, replace=False))
-            frames_dataset = torch.utils.data.Subset(frames_dataset, indices)
+        # Subsampled as time-contiguous blocks (pygv.utils.segments) so the
+        # CK/ITS lags below are calibrated; the run lengths travel on the
+        # loader as `segment_lengths`. Longest lag needed: CK runs 10 steps
+        # at lag (9x lag), ITS goes to max_tau ns.
+        from pygv.pipe.analysis import select_analysis_frames
+        timestep_ns = dataset._infer_timestep(timestep_override_ns=getattr(args, 'timestep', None)) / 1000
+        frame_ns = timestep_ns * args.stride
+        max_lag_ns = max(9 * args.lag_time, getattr(args, 'max_tau', None) or 250)
+        frames_dataset, segment_lengths = select_analysis_frames(
+            dataset, frames_dataset,
+            max_frames=getattr(args, 'analysis_max_frames', 50_000),
+            max_lag_frames=max(1, int(round(max_lag_ns / frame_ns))),
+        )
 
         train_loader = DataLoader(
             frames_dataset,
@@ -238,6 +241,7 @@ def create_dataset_and_loader(args,
             pin_memory=torch.cuda.is_available() and not args.cpu
         )
         test_loader = None  # Frame loader is typically used for inference only
+        train_loader.segment_lengths = segment_lengths  # contiguous runs, for CK/ITS
     else:
         # Create data loaders for training and testing
         # drop_last=True avoids single-sample batches that crash BatchNorm.
@@ -757,6 +761,7 @@ def run_training(args, pre_built_model=None):
     # Run Chapman Kolmogorow Test
     run_ck_analysis(
         probs=probs,
+        segment_lengths=getattr(train_loader, 'segment_lengths', None),
         save_dir=paths['plot_dir'],
         protein_name=args.protein_name,
         lag_times_ns=[args.lag_time],
@@ -769,6 +774,7 @@ def run_training(args, pre_built_model=None):
     # Calculate and plot implied timescales
     analyze_implied_timescales(
         probs=probs,
+        segment_lengths=getattr(train_loader, 'segment_lengths', None),
         save_dir=paths['plot_dir'],
         protein_name=args.protein_name,
         lag_times_ns=lag_times_ns,

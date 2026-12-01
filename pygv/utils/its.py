@@ -8,7 +8,8 @@ def get_its(
         probs: np.ndarray,
         lag_times_ns: list,
         stride: int = 1,
-        timestep: float = 0.001  # trajectory timestep in ns
+        timestep: float = 0.001,  # trajectory timestep in ns
+        segment_lengths=None,
 ):
     """
     Calculate implied timescales from state probability data at multiple lag times.
@@ -23,16 +24,23 @@ def get_its(
         Stride used when extracting frames from trajectory
     timestep : float, optional
         Trajectory timestep in nanoseconds
+    segment_lengths : sequence of int, optional
+        Lengths of the time-contiguous runs in ``probs``; pairs never cross a
+        run boundary. None treats ``probs`` as one contiguous trajectory.
 
     Returns
     -------
     tuple
         (its_array, lag_times_ns)
-        - its_array: Implied timescales array of shape (n_states-1, n_lags)
+        - its_array: Implied timescales array of shape (n_states-1, n_lags).
+          NaN at a lag no contiguous segment is long enough for.
         - lag_times_ns: The actual lag times used in nanoseconds
     """
+    from pygv.utils.segments import split_segments
+    segments = split_segments(probs, segment_lengths)
+
     # Get dimensions
-    n_states = probs.shape[1]
+    n_states = segments[0].shape[1]
 
     # Prepare arrays for storing results
     its_array = np.zeros((n_states - 1, len(lag_times_ns)))
@@ -49,8 +57,12 @@ def get_its(
         lag_frames = int(round(lag_ns / effective_timestep))
         print(f"Lag time {lag_ns} ns corresponds to {lag_frames} frames")
 
-        # Calculate Koopman operator
-        koopman_op = estimate_koopman_op(probs, lag_frames)
+        # Calculate Koopman operator (pairs only within contiguous segments)
+        koopman_op = estimate_koopman_op(segments, lag_frames)
+        if np.isnan(koopman_op).any():
+            print(f"Warning: no contiguous segment longer than {lag_frames} frames; ITS at {lag_ns} ns is NaN")
+            its_array[:, t] = np.nan
+            continue
 
         # Get eigenvalues and calculate implied timescales
         k_eigvals, _ = np.linalg.eig(np.real(koopman_op))
@@ -177,7 +189,8 @@ def analyze_implied_timescales(
         stride: int = 1,
         timestep: float = 0.001,  # trajectory timestep in ns
         ylog: bool = True,
-        n_states_to_plot: int = None
+        n_states_to_plot: int = None,
+        segment_lengths=None,
 ):
     """
     Analyze and plot implied timescales from VAMPNet probability data.
@@ -200,6 +213,9 @@ def analyze_implied_timescales(
         Whether to use logarithmic scale for y-axis, default=True
     n_states_to_plot : int, optional
         Number of slowest processes to plot, default=None (all)
+    segment_lengths : sequence of int, optional
+        Lengths of the time-contiguous runs in ``probs``; pairs never cross a
+        run boundary. None treats ``probs`` as one contiguous trajectory.
 
     Returns
     -------
@@ -218,7 +234,8 @@ def analyze_implied_timescales(
             probs=probs,
             lag_times_ns=lag_times_ns,
             stride=stride,
-            timestep=timestep
+            timestep=timestep,
+            segment_lengths=segment_lengths,
         )
 
         # Save raw ITS data

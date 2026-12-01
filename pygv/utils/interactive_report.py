@@ -209,6 +209,7 @@ def generate_interactive_report(
         stride: int = 1,
         timestep: float = 0.001,
         n_nodes: Optional[int] = None,
+        segment_lengths=None,
 ) -> Optional[str]:
     """
     Generate an interactive HTML report using pygviz.
@@ -279,6 +280,7 @@ def generate_interactive_report(
         lag_time=lag_time,
         stride=stride,
         timestep=timestep,
+        segment_lengths=segment_lengths,
     )
 
     # --- 5. Aggregate edge attention to residue-level ---
@@ -816,7 +818,19 @@ def generate_merged_interactive_report(
             print(f"    Skipping — missing artifacts.")
             continue
 
-        # Subsample frames
+        # Transition matrix on ALL saved frames, pairing only within contiguous
+        # segments. It must be computed before the stratified subsample below,
+        # which picks frames at random and destroys the time axis.
+        from pygv.utils.segments import load_segment_lengths
+        transition_matrix, _ = calculate_transition_matrices(
+            probs=probs,
+            lag_time=lag_time,
+            stride=stride,
+            timestep=timestep,
+            segment_lengths=load_segment_lengths(subdir, len(probs)),
+        )
+
+        # Subsample frames (for display only)
         probs, embeddings, edge_attentions, edge_indices, selected_indices = subsample_frames(
             probs, embeddings, edge_attentions, edge_indices,
             max_frames=max_frames,
@@ -839,13 +853,6 @@ def generate_merged_interactive_report(
         state_assignments = np.argmax(probs, axis=1).astype(np.int32)
         frame_indices = np.arange(len(probs), dtype=np.int32)
 
-        # Transition matrix
-        transition_matrix, _ = calculate_transition_matrices(
-            probs=probs,
-            lag_time=lag_time,
-            stride=stride,
-            timestep=timestep,
-        )
 
         # Aggregate edge attention to residue-level
         attention_values = aggregate_edge_attention_to_residue(

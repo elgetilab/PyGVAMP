@@ -37,6 +37,7 @@ def estimate_koopman_op(traj: Union[np.ndarray, List[np.ndarray]], lag: int) -> 
         C00 = np.zeros((n_states, n_states))
         C0t = np.zeros((n_states, n_states))
 
+        n_pairs = 0
         for t in traj:
             # Skip trajectories that are too short
             if len(t) <= lag:
@@ -48,6 +49,7 @@ def estimate_koopman_op(traj: Union[np.ndarray, List[np.ndarray]], lag: int) -> 
 
             C00 += x_0.T @ x_0
             C0t += x_0.T @ x_t
+            n_pairs += len(x_0)
     else:
         # Handle single trajectory
         n_states = traj.shape[1]
@@ -56,6 +58,13 @@ def estimate_koopman_op(traj: Union[np.ndarray, List[np.ndarray]], lag: int) -> 
 
         C00 = x_0.T @ x_0
         C0t = x_0.T @ x_t
+        n_pairs = len(x_0)
+
+    # No segment is longer than the lag: there is no data at this lag. Return
+    # NaN rather than the pinv of a zero matrix, which silently reads as "all
+    # processes infinitely fast".
+    if n_pairs == 0:
+        return np.full((n_states, n_states), np.nan)
 
     # Calculate Koopman operator
     # Use pseudoinverse for numerical stability
@@ -243,7 +252,8 @@ def run_ck_analysis(
         lag_times_ns: list = [1, 5, 10],  # lag times in nanoseconds
         steps: int = 5,
         stride: int = 1,
-        timestep: float = 0.001  # trajectory timestep in ns
+        timestep: float = 0.001,  # trajectory timestep in ns
+        segment_lengths=None,
 ):
     """
     Run Chapman-Kolmogorov test analysis with multiple lag times in nanoseconds.
@@ -264,6 +274,9 @@ def run_ck_analysis(
         Stride used when extracting frames from trajectory
     timestep : float, optional
         Trajectory timestep in nanoseconds
+    segment_lengths : sequence of int, optional
+        Lengths of the time-contiguous runs in ``probs``; pairs never cross a
+        run boundary. None treats ``probs`` as one contiguous trajectory.
 
     Returns
     -------
@@ -291,8 +304,10 @@ def run_ck_analysis(
         lag_frames = int(round(lag_time_ns / effective_timestep))
         print(f"Lag time {lag_time_ns} ns corresponds to {lag_frames} frames")
 
-        # Get test results using existing function
-        predicted, estimated = get_ck_test(probs, steps, lag_frames)
+        # Get test results using existing function. Pairs are only formed
+        # within a time-contiguous segment (see pygv.utils.segments).
+        from pygv.utils.segments import split_segments
+        predicted, estimated = get_ck_test(split_segments(probs, segment_lengths), steps, lag_frames)
 
         # Plot results with physical units
         fig, axes = plot_ck_test(

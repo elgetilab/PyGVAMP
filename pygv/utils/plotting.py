@@ -157,7 +157,8 @@ def plot_transition_probabilities(probs: np.ndarray,
                                   timestep: float,
                                   cmap_name: str = 'YlOrRd',
                                   fig_size: tuple[int, int] = (10, 8),
-                                  font_size: int = 10):
+                                  font_size: int = 10,
+                                  segment_lengths=None):
     """
     Plot both standard and non-self transition probability matrices.
 
@@ -181,6 +182,9 @@ def plot_transition_probabilities(probs: np.ndarray,
         Figure size in inches
     font_size : int, optional
         Font size for annotations
+    segment_lengths : sequence of int, optional
+        Lengths of the time-contiguous runs in ``probs``; transitions are only
+        counted within a run. None treats ``probs`` as one trajectory.
 
     Returns
     -------
@@ -195,7 +199,8 @@ def plot_transition_probabilities(probs: np.ndarray,
         probs,
         lag_time=lag_time,
         stride=stride,
-        timestep=timestep
+        timestep=timestep,
+        segment_lengths=segment_lengths,
     )
 
     # Get number of states
@@ -1751,7 +1756,8 @@ def plot_state_network(
         protein_name: str,
         lag_time: int = 1,
         stride: int = 1,
-        timestep: float = 0.001
+        timestep: float = 0.001,
+        segment_lengths=None,
 ):
     """
     Create a network plot showing transitions between non-empty states with representative structures.
@@ -1772,6 +1778,9 @@ def plot_state_network(
         Stride used when extracting frames from trajectory
     timestep : float, optional
         Trajectory timestep in ns
+    segment_lengths : sequence of int, optional
+        Lengths of the time-contiguous runs in ``probs``; transitions are only
+        counted within a run. None treats ``probs`` as one trajectory.
     """
     # Create save directory if it doesn't exist
     if not os.path.exists(save_dir):
@@ -1783,7 +1792,8 @@ def plot_state_network(
             probs=probs,
             lag_time=lag_time,
             stride=stride,
-            timestep=timestep
+            timestep=timestep,
+            segment_lengths=segment_lengths,
         )
 
         # Calculate state populations from probabilities

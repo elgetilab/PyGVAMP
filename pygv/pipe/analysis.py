@@ -129,15 +129,16 @@ def create_dataset_and_loader(args):
 
     # Get frames dataset instead of time-lagged pairs dataset
     frames_dataset = dataset.get_frames_dataset(return_pairs=False)
-    n_frames = len(frames_dataset)
 
-    # Subsample for analysis if dataset is very large
-    analysis_max = getattr(args, 'analysis_max_frames', 50_000)
-    if n_frames > analysis_max:
-        print(f"Subsampling {n_frames} → {analysis_max} frames for analysis")
-        rng = np.random.default_rng(42)
-        indices = np.sort(rng.choice(n_frames, analysis_max, replace=False))
-        frames_dataset = torch.utils.data.Subset(frames_dataset, indices)
+    # Longest lag the kinetic estimators below need: ITS goes to 5x lag, the
+    # CK test (lags 0.5/1/2 x lag, 5 steps) to 2 x lag x 4 = 8x lag.
+    timestep_ns = dataset._infer_timestep(timestep_override_ns=getattr(args, 'timestep', None)) / 1000
+    lag_frames = max(1, int(round(args.lag_time / (timestep_ns * args.stride))))
+    frames_dataset, segment_lengths = select_analysis_frames(
+        dataset, frames_dataset,
+        max_frames=getattr(args, 'analysis_max_frames', 50_000),
+        max_lag_frames=8 * lag_frames,
+    )
 
     print(f"Dataset created with {len(frames_dataset)} frames for analysis")
 
@@ -149,7 +150,44 @@ def create_dataset_and_loader(args):
         pin_memory=torch.cuda.is_available() and not args.cpu
     )
 
-    return dataset, loader
+    return dataset, loader, segment_lengths
+
+
+def select_analysis_frames(dataset, frames_dataset, max_frames, max_lag_frames, seed=42):
+    """Pick the frames to run analysis inference on, keeping them time-contiguous.
+
+    Returns the (possibly subsetted) frames dataset and the lengths of its
+    contiguous runs. Kinetic estimators (transition matrix, ITS, CK) must be
+    given these lengths so they never pair frames across a run boundary.
+    Shared by the analysis phase and the post-training analysis in
+    training.py, so both subsample the same frames.
+    """
+    from pygv.utils.segments import (trajectory_segments, block_frames_for_lag,
+                                     contiguous_block_subsample)
+
+    n_frames = len(frames_dataset)
+    segments = trajectory_segments(
+        n_frames,
+        getattr(dataset, 'trajectory_boundaries', None),
+        getattr(dataset, 'continuous', True),
+    )
+    block = block_frames_for_lag(max_lag_frames)
+    indices, segment_lengths = contiguous_block_subsample(segments, max_frames, block, seed=seed)
+
+    if len(indices) < n_frames:
+        print(f"Subsampling {n_frames} → {len(indices)} frames for analysis as "
+              f"{len(segment_lengths)} contiguous blocks (block length {block} frames, "
+              f"longest kinetic lag {max_lag_frames} frames)")
+        frames_dataset = torch.utils.data.Subset(frames_dataset, indices)
+    if len(segments) > 1:
+        print(f"Kinetics restricted to {len(segment_lengths)} contiguous segments "
+              f"(non-continuous mode: no transitions across trajectory boundaries)")
+    usable = sum(n for n in segment_lengths if n > max_lag_frames)
+    if usable == 0:
+        print(f"WARNING: no contiguous segment is longer than {max_lag_frames} frames; "
+              f"long-lag ITS/CK points will be NaN")
+    return frames_dataset, segment_lengths
+
 
 def analyze_trajectories(model, paths, args):
     """
@@ -242,7 +280,7 @@ def run_analysis(args=None):
         print(f"Classifier type: {type(classifier).__name__}")
 
     # ---- Step 1-2: Create dataset, run inference ----
-    dataset, loader = create_dataset_and_loader(args)
+    dataset, loader, segment_lengths = create_dataset_and_loader(args)
 
     probs, embeddings, attentions, edge_indices = analyze_vampnet_outputs(
         model=model,
@@ -252,6 +290,9 @@ def run_analysis(args=None):
         device=device,
         return_tensors=False
     )
+
+    from pygv.utils.segments import save_segment_lengths
+    save_segment_lengths(paths['analysis_dir'], segment_lengths)
 
     timestep_override = getattr(args, 'timestep', None)
     inferred_timestep = dataset._infer_timestep(timestep_override_ns=timestep_override) / 1000  # Timestep in nanoseconds
@@ -267,7 +308,8 @@ def run_analysis(args=None):
 
         # Also compute count-based estimate for comparison
         count_based_K, _ = calculate_transition_matrices(
-            probs=probs, lag_time=args.lag_time, stride=args.stride, timestep=inferred_timestep
+            probs=probs, lag_time=args.lag_time, stride=args.stride, timestep=inferred_timestep,
+            segment_lengths=segment_lengths,
         )
 
         # Save both matrices
@@ -283,6 +325,7 @@ def run_analysis(args=None):
             lag_time=args.lag_time,
             stride=args.stride,
             timestep=inferred_timestep,
+            segment_lengths=segment_lengths,
         )
 
     plot_transition_probabilities(
@@ -291,7 +334,8 @@ def run_analysis(args=None):
         protein_name=args.protein_name,
         lag_time=args.lag_time,
         stride=args.stride,
-        timestep=inferred_timestep
+        timestep=inferred_timestep,
+        segment_lengths=segment_lengths,
     )
 
     # ---- Step 4-6: State diagnostics ----
@@ -465,7 +509,8 @@ def run_analysis(args=None):
         protein_name=args.protein_name,
         lag_time=args.lag_time,
         stride=args.stride,
-        timestep=inferred_timestep
+        timestep=inferred_timestep,
+        segment_lengths=segment_lengths,
     )
     print("State network plotted")
 
@@ -474,7 +519,7 @@ def run_analysis(args=None):
         from pygv.utils.its import analyze_implied_timescales
         # Generate lag times: 10 points from timestep*stride to 5*lag_time
         effective_timestep = inferred_timestep * args.stride
-        max_lag = min(5 * args.lag_time, (len(final_probs) * effective_timestep) / 3)
+        max_lag = min(5 * args.lag_time, (max(segment_lengths) * effective_timestep) / 3)
         its_lag_times = np.linspace(effective_timestep, max_lag, 10).tolist()
 
         print("\nRunning implied timescales analysis...")
@@ -485,6 +530,7 @@ def run_analysis(args=None):
             lag_times_ns=its_lag_times,
             stride=args.stride,
             timestep=inferred_timestep,
+            segment_lengths=segment_lengths,
         )
     except Exception as e:
         print(f"Warning: ITS analysis failed: {e}")
@@ -502,6 +548,7 @@ def run_analysis(args=None):
             lag_times_ns=ck_lag_times,
             stride=args.stride,
             timestep=inferred_timestep,
+            segment_lengths=segment_lengths,
         )
     except Exception as e:
         print(f"Warning: CK test failed: {e}")

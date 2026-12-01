@@ -111,6 +111,8 @@ def load_run_data(analysis_dir, protein_name):
         # The key might be 'arr_0' or 'probs'
         key = list(npz.keys())[0]
         data['probs'] = npz[key]
+        from pygv.utils.segments import load_segment_lengths
+        data['segment_lengths'] = load_segment_lengths(analysis_dir, len(data['probs']))
     else:
         print(f"  Warning: {probs_path} not found")
         data['probs'] = None
@@ -620,13 +622,23 @@ def analyze_lag_group(lag_str, analysis_dirs, output_dir, protein_name,
     # ---- ITS ----
     # Recompute ITS from probs for consistency (all runs use same lag range)
     print("  Computing implied timescales...")
-    max_its_lag = min(5 * lag_ns, (len(reference_probs) * effective_timestep) / 3)
+    # Pairs are only formed inside contiguous segments (pygv.utils.segments);
+    # runs analysed before that fix have no segment file and fall back to one
+    # segment, which is only time-calibrated if they were not subsampled.
+    from pygv.utils.segments import split_segments
+    run_segments = [d.get('segment_lengths') for d in all_data]
+    if any(sl is None for sl in run_segments) and len(reference_probs) >= 50_000:
+        print("  WARNING: some runs lack segment_lengths.npy and were probably subsampled "
+              "at random (pre-fix analysis) - their ITS/CK are NOT time-calibrated. Re-run analysis.")
+    longest = max(max(sl) if sl else len(reference_probs) for sl in run_segments)
+    max_its_lag = min(5 * lag_ns, (longest * effective_timestep) / 3)
     its_lag_times = np.linspace(effective_timestep, max_its_lag, 15).tolist()
 
     all_its = []
     for i, probs in enumerate(aligned_probs):
         try:
-            its_arr, _ = get_its(probs, its_lag_times, stride=stride, timestep=timestep)
+            its_arr, _ = get_its(probs, its_lag_times, stride=stride, timestep=timestep,
+                                 segment_lengths=run_segments[i])
             # Sort by magnitude (slowest first) for consistent ordering
             its_arr = np.sort(its_arr, axis=0)[::-1]
             # Replace non-finite values with NaN
@@ -653,7 +665,8 @@ def analyze_lag_group(lag_str, analysis_dirs, output_dir, protein_name,
     all_ck_est = []
     for i, probs in enumerate(aligned_probs):
         try:
-            predicted, estimated = get_ck_test(probs, steps=ck_steps, tau=lag_frames)
+            predicted, estimated = get_ck_test(split_segments(probs, run_segments[i]),
+                                               steps=ck_steps, tau=lag_frames)
             # Apply state permutation to CK arrays
             perm = permutations[i]
             predicted = predicted[np.ix_(perm, perm, range(ck_steps))]

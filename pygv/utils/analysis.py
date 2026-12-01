@@ -288,7 +288,8 @@ def extract_learned_transition_matrix(model) -> tuple:
     return K, pi
 
 
-def calculate_transition_matrices(probs: np.ndarray, lag_time: float = 1, stride: int = 1, timestep: float = 0.001) -> \
+def calculate_transition_matrices(probs: np.ndarray, lag_time: float = 1, stride: int = 1, timestep: float = 0.001,
+                                  segment_lengths=None) -> \
 tuple[np.ndarray, np.ndarray]:
     """
     Calculate transition probability matrices from state probabilities.
@@ -303,15 +304,22 @@ tuple[np.ndarray, np.ndarray]:
         Stride used when extracting frames from trajectory
     timestep : float, optional
         Trajectory timestep in ns
+    segment_lengths : sequence of int, optional
+        Lengths of the time-contiguous runs in ``probs`` (see
+        ``pygv.utils.segments``). Transitions are only counted within a run.
+        None treats ``probs`` as one contiguous trajectory.
 
     Returns
     -------
     tuple[np.ndarray, np.ndarray]
         Tuple containing (transition_matrix, transition_matrix_without_self_transitions)
     """
+    from pygv.utils.segments import split_segments
+    segments = split_segments(probs, segment_lengths)
+
     # Extract dimensions
-    n_frames = probs.shape[0]
-    n_states = probs.shape[1]
+    n_frames = max((len(s) for s in segments), default=0)  # longest contiguous run
+    n_states = segments[0].shape[1]
 
     # Calculate lag in frames
     effective_timestep = timestep * stride  # Time between consecutive frames in the dataset
@@ -331,14 +339,13 @@ tuple[np.ndarray, np.ndarray]:
         # Return empty matrices
         return np.eye(n_states), np.zeros((n_states, n_states))
 
-    # Hard-assign states based on maximum probability
-    state_assignments = np.argmax(probs, axis=1)
-
-    # Count transitions with the specified lag time
-    for t in range(n_frames - lag_frames):
-        from_state = state_assignments[t]
-        to_state = state_assignments[t + lag_frames]
-        transition_counts[from_state, to_state] += 1
+    # Count transitions with the specified lag time, never across a segment seam
+    for seg in segments:
+        if len(seg) <= lag_frames:
+            continue
+        state_assignments = np.argmax(seg, axis=1)  # hard assignment
+        np.add.at(transition_counts,
+                  (state_assignments[:len(seg) - lag_frames], state_assignments[lag_frames:]), 1)
 
     # Calculate transition probabilities
     row_sums = transition_counts.sum(axis=1, keepdims=True)
