@@ -95,7 +95,7 @@ pygvamp --traj_dir data/alanine --top data/alanine/alanine-dipeptide-nowater.pdb
     --lr 5e-4 --weight_decay 1e-5 --epochs 10 --batch_size 1000
 ```
 
-This took **about 6.5 minutes** with 4 threads: preprocessing about 30 s,
+This took **under 6 minutes** with 4 threads: preprocessing about 30 s, (338 s in the tested run)
 training about 3 min, and two analysis passes. Analysis runs once after
 training and again in the analysis phase. The log prints one line per epoch:
 
@@ -154,13 +154,17 @@ All paths below are relative to `runs/ala_k4/analysis/lag0.1ns_4states/`:
 What our run gave:
 
 - **Populations:** 0.60 / 0.06 / 0.16 / 0.19.
-- **ITS:** the slowest implied timescale levels off around 0.9–1.2 ns, which is
-  the known φ-flip timescale. The other two are below 0.1 ns, at or under the
-  lag time, so they are not resolved.
-- **Diagnostic:** `"effective_n_states": 3, "recommendation": "retrain"`. Two
-  of the four states (populations 0.16 and 0.19) exchange within one lag time
-  and are kinetically one state. This is how the diagnostic flags that k is
-  too large. The next section lets the pipeline act on it.
+- **ITS** (`implied_timescales/alanine_its_summary.txt`): the slowest process
+  rises with the lag and levels off at about 1.0–1.16 ns from a lag of about
+  0.2 ns onwards. That is consistent with the known ~1 ns φ flip. The other
+  two processes stay below 0.1 ns, at or under the lag time, so they are not
+  resolved.
+- **Diagnostic** (`alanine_state_diagnostics.json`): `"effective_n_states": 3,
+  "recommendation": "retrain"`, with merge group `[0, 2, 3]`. States 1, 3 and 4
+  (populations 0.60, 0.16 and 0.19) are one kinetic basin at this lag: in the
+  transition matrix, states 3 and 4 jump to state 1 with probability about 0.5
+  within one lag. This is how the diagnostic flags that k is too large. The
+  next section lets the pipeline act on it.
 
 To work with the probabilities directly:
 
@@ -204,22 +208,35 @@ DISCOVERY_RESULT
 ## 9. Re-run only the analysis
 
 To regenerate plots after changing analysis code, or to redo the analysis of a
-finished model:
+finished model, repeat the **exact** command from step 5 with one change:
+replace `--exp_name ala_k4` with `--resume ala_k4 --only_analysis`.
 
 ```bash
 rm runs/ala_k4/analysis/lag0.1ns_4states/analysis_complete.json
 pygvamp --traj_dir data/alanine --top data/alanine/alanine-dipeptide-nowater.pdb \
     --file_pattern 'alanine-dipeptide-*-250ns-nowater.xtc' \
-    --protein_name alanine --output_dir runs --resume ala_k4 --only_analysis \
+    --protein_name alanine --output_dir runs --resume ala_k4 --only_analysis --seed 0 \
     --selection 'not element H' --timestep 0.001 --stride 20 --lag_times 0.1 \
     --n_states 4 --no_discover_states --max_retrains 0 --no_continuous --cpu \
-    --model schnet --epochs 10
+    --model schnet --encoder_variant v2 --hidden_dim 16 --output_dim 8 \
+    --n_interactions 4 --n_neighbors 5 --no_use_embedding \
+    --clf_num_layers 1 --clf_dropout 0 --clf_norm none \
+    --lr 5e-4 --weight_decay 1e-5 --epochs 10 --batch_size 1000
 ```
 
-`--resume` is resolved relative to `--output_dir`. Keep `--epochs` at the value
-used for training: a finished model only counts when its recorded epoch budget
-is at least the one requested. With a different value, the run prints
-`No trained models found` and still exits 0.
+Why the full command:
+
+- The analysis loads the trained network from `best_model.pt`, but it rebuilds
+  the graphs from the command-line flags. It does **not** read the
+  experiment's `config.yaml`. When we tried a shortened command without
+  `--n_neighbors 5`, the graphs were built with the default of 4 neighbours.
+  The model then produced nonsense: populations 0.24 / 0.72 / 0.00 / 0.04 and
+  all non-trivial eigenvalues below 0.01. The run still exited 0 and wrote
+  `analysis_complete.json`.
+- `--epochs` must match: a finished model only counts when its recorded epoch
+  budget is at least the requested one. With a mismatch the run prints
+  `No trained models found` and still exits 0.
+- `--resume` is resolved relative to `--output_dir`.
 
 ## 10. Going further
 

@@ -178,11 +178,18 @@ reproduction command.
   (the newest `exp_*`) continues an existing experiment. With `--save_every N`,
   adding `--resume_training` resumes an interrupted model from its optimizer
   and RNG state.
-- `--resume NAME --only_analysis` re-runs only the analysis. Delete the old
-  `analysis/<exp>/analysis_complete.json` first, otherwise the analysis is
-  skipped as already complete. Pass the **same `--epochs`** the model was
-  trained with: a finished model only counts if its recorded epoch budget is at
-  least the requested one, and the default request is the preset's epoch count.
+- `--resume NAME --only_analysis` re-runs only the analysis. **Repeat the full
+  original command** and replace `--exp_name NAME` with these two flags. Also
+  delete the old `analysis/<exp>/analysis_complete.json` first, otherwise the
+  analysis is skipped as already complete. The full command matters for two
+  reasons:
+  - The analysis rebuilds the graphs from the command-line flags, not from the
+    experiment's `config.yaml`. A different `--n_neighbors`, `--selection` or
+    `--stride` feeds the trained model graphs it was not trained on. The output
+    is then wrong but looks complete, and the run exits 0 (see the tutorial,
+    step 9).
+  - `--epochs` must match: a finished model only counts if its recorded epoch
+    budget is at least the requested one.
 
 ## Output layout
 

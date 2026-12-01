@@ -77,6 +77,14 @@ that integration head. Open items:
       `export SLURM_CPUS_PER_TASK=4` as a workaround. Fix: add a
       `--num_workers` flag (default `min(available_cpus(), 8)`) and include
       the failure in W1's must-fail set.
+- [ ] **`--only_analysis` rebuilds graphs from the CLI, not from the run's
+      `config.yaml`.** In the alanine tutorial, a re-analysis without the
+      training's `--n_neighbors 5` built graphs with 4 neighbours. The trained
+      model then gave populations 0.24/0.72/0.00/0.04 and eigenvalues below
+      0.01, instead of 0.60/0.06/0.16/0.19 with diagnostic λ₂ ≈ 0.48. It exited 0 and wrote
+      `analysis_complete.json`. Fix: on `--resume`, load the data, graph and
+      model settings from `config.yaml` and refuse conflicting CLI values. The
+      README and tutorial currently say to repeat the full command.
 - [ ] **`--only_analysis` on a resumed run silently finds no model** unless
       `--epochs` matches the trained budget. The completion marker requires
       `epochs_requested ≥` the current request, and the request defaults to
