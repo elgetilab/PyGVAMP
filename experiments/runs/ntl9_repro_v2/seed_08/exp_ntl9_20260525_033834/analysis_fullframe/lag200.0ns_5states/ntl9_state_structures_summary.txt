@@ -1,0 +1,83 @@
+State structure analysis for ntl9
+Total states: 5
+
+State 1:
+  - Frame count (max probability): 34002 (68.00%)
+State 2:
+  - Frame count (max probability): 0 (0.00%)
+State 3:
+  - Frame count (max probability): 10351 (20.70%)
+State 4:
+  - Frame count (max probability): 593 (1.19%)
+State 5:
+  - Frame count (max probability): 5054 (10.11%)
+  - High probability frames (>= 0.0): 10
+  - Average structure: ntl9_state_1_average.pdb
+  - Representative structures:
+    - ntl9_state_1_rank_1_frame_3498_rmsd_0.460_prob_0.999.pdb
+    - ntl9_state_1_rank_2_frame_2155_rmsd_0.525_prob_0.999.pdb
+    - ntl9_state_1_rank_3_frame_9391_rmsd_0.569_prob_0.999.pdb
+    - ntl9_state_1_rank_4_frame_31152_rmsd_0.647_prob_0.999.pdb
+    - ntl9_state_1_rank_5_frame_8185_rmsd_0.667_prob_0.999.pdb
+    - ntl9_state_1_rank_6_frame_31829_rmsd_0.669_prob_0.999.pdb
+    - ntl9_state_1_rank_7_frame_25390_rmsd_0.678_prob_0.999.pdb
+    - ntl9_state_1_rank_8_frame_33906_rmsd_0.823_prob_0.999.pdb
+    - ntl9_state_1_rank_9_frame_29892_rmsd_0.851_prob_0.999.pdb
+    - ntl9_state_1_rank_10_frame_31350_rmsd_1.116_prob_0.999.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: ntl9_state_2_average.pdb
+  - Representative structures:
+    - ntl9_state_2_rank_1_frame_41981_rmsd_0.278_prob_0.117.pdb
+    - ntl9_state_2_rank_2_frame_42068_rmsd_0.282_prob_0.075.pdb
+    - ntl9_state_2_rank_3_frame_42095_rmsd_0.292_prob_0.077.pdb
+    - ntl9_state_2_rank_4_frame_41982_rmsd_0.308_prob_0.095.pdb
+    - ntl9_state_2_rank_5_frame_41944_rmsd_0.335_prob_0.086.pdb
+    - ntl9_state_2_rank_6_frame_42155_rmsd_0.408_prob_0.157.pdb
+    - ntl9_state_2_rank_7_frame_34329_rmsd_0.485_prob_0.074.pdb
+    - ntl9_state_2_rank_8_frame_34328_rmsd_0.516_prob_0.104.pdb
+    - ntl9_state_2_rank_9_frame_42425_rmsd_0.535_prob_0.087.pdb
+    - ntl9_state_2_rank_10_frame_42791_rmsd_0.806_prob_0.072.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: ntl9_state_3_average.pdb
+  - Representative structures:
+    - ntl9_state_3_rank_1_frame_43798_rmsd_0.513_prob_0.991.pdb
+    - ntl9_state_3_rank_2_frame_43799_rmsd_0.541_prob_0.990.pdb
+    - ntl9_state_3_rank_3_frame_43260_rmsd_0.586_prob_0.990.pdb
+    - ntl9_state_3_rank_4_frame_49298_rmsd_0.606_prob_0.990.pdb
+    - ntl9_state_3_rank_5_frame_49524_rmsd_0.655_prob_0.990.pdb
+    - ntl9_state_3_rank_6_frame_46288_rmsd_0.657_prob_0.990.pdb
+    - ntl9_state_3_rank_7_frame_49522_rmsd_0.664_prob_0.990.pdb
+    - ntl9_state_3_rank_8_frame_46277_rmsd_0.697_prob_0.990.pdb
+    - ntl9_state_3_rank_9_frame_47146_rmsd_0.770_prob_0.990.pdb
+    - ntl9_state_3_rank_10_frame_46231_rmsd_0.976_prob_0.990.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: ntl9_state_4_average.pdb
+  - Representative structures:
+    - ntl9_state_4_rank_1_frame_38913_rmsd_0.317_prob_0.771.pdb
+    - ntl9_state_4_rank_2_frame_38910_rmsd_0.327_prob_0.765.pdb
+    - ntl9_state_4_rank_3_frame_38905_rmsd_0.338_prob_0.806.pdb
+    - ntl9_state_4_rank_4_frame_38943_rmsd_0.368_prob_0.771.pdb
+    - ntl9_state_4_rank_5_frame_38918_rmsd_0.424_prob_0.768.pdb
+    - ntl9_state_4_rank_6_frame_38979_rmsd_0.438_prob_0.814.pdb
+    - ntl9_state_4_rank_7_frame_38983_rmsd_0.441_prob_0.782.pdb
+    - ntl9_state_4_rank_8_frame_38963_rmsd_0.494_prob_0.782.pdb
+    - ntl9_state_4_rank_9_frame_38822_rmsd_0.542_prob_0.776.pdb
+    - ntl9_state_4_rank_10_frame_38929_rmsd_0.610_prob_0.766.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: ntl9_state_5_average.pdb
+  - Representative structures:
+    - ntl9_state_5_rank_1_frame_37285_rmsd_0.256_prob_0.992.pdb
+    - ntl9_state_5_rank_2_frame_37272_rmsd_0.280_prob_0.993.pdb
+    - ntl9_state_5_rank_3_frame_37297_rmsd_0.291_prob_0.994.pdb
+    - ntl9_state_5_rank_4_frame_37304_rmsd_0.305_prob_0.993.pdb
+    - ntl9_state_5_rank_5_frame_37306_rmsd_0.322_prob_0.992.pdb
+    - ntl9_state_5_rank_6_frame_37263_rmsd_0.334_prob_0.992.pdb
+    - ntl9_state_5_rank_7_frame_37122_rmsd_0.461_prob_0.992.pdb
+    - ntl9_state_5_rank_8_frame_37103_rmsd_0.570_prob_0.992.pdb
+    - ntl9_state_5_rank_9_frame_37095_rmsd_0.589_prob_0.993.pdb
+    - ntl9_state_5_rank_10_frame_36580_rmsd_0.680_prob_0.992.pdb
+

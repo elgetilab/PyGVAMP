@@ -1,0 +1,22 @@
+Implied Timescales Analysis for alanine
+==================================================
+
+Number of processes analyzed: 5
+Lag times analyzed: [0.001, 0.002, 0.003, 0.004, 0.005] ns
+
+Process Summary:
+Process 2: Mean ITS = 0.40 ns, Max ITS = 0.59 ns
+Process 3: Mean ITS = 0.06 ns, Max ITS = 0.06 ns
+Process 4: Mean ITS = 0.03 ns, Max ITS = 0.03 ns
+Process 5: Mean ITS = 0.00 ns, Max ITS = 0.00 ns
+Process 6: Mean ITS = 0.00 ns, Max ITS = 0.00 ns
+
+Detailed ITS for each lag time:
+
+Lag Time (ns) | Process 2 | Process 3 | Process 4 | Process 5 | Process 6
+------------------------------------------------------------------------
+       0.00 |      0.18 |      0.05 |      0.03 |      0.00 |      0.00
+       0.00 |      0.31 |      0.06 |      0.03 |      0.00 |      0.00
+       0.00 |      0.42 |      0.06 |      0.03 |      0.00 |      0.00
+       0.00 |      0.51 |      0.06 |      0.03 |      0.00 |      0.00
+       0.01 |      0.59 |      0.06 |      0.03 |      0.00 |      0.00

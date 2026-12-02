@@ -84,7 +84,8 @@ full-data 1.5%-ghost diagnostic.
 - **Model:** `…/training/lag20.0ns_4states/20260616_141027/models/best_model.pt`
 - **VAMP-2:** train ≈ 3.95–4.00 (max = 4 for 4 states); quick-val peaked ~3.38 → train/val gap (expected for a quick stride-5 `large_schnet` run).
 - **Implied timescales** (3 non-trivial processes, mean across lags): ~1.5 µs, ~0.84 µs, ~0.30 µs.
-- **Caveat:** absolute ITS/CK timescales are **not time-calibrated** — the post-training analysis loader subsamples non-contiguously. Treat µs values as relative; populations/qualitative separation are reliable.
+  They do not level off with lag (t₂ rises from 0.70 µs at τ=5 ns to 1.78 µs at τ=100 ns), so the mean across lags is a summary, not a converged timescale.
+- **Calibration (re-checked 2026-12-02):** the earlier caveat that these ITS were "not time-calibrated" does **not** apply to this system. The 50k-frame analysis cap is larger than AT1R's 20,042 frames, so the old analysis already used every frame in order. The full-frame re-analysis (`analysis_fullframe/`, unicluster job 2181689) gives the same 1.50 / 0.84 / 0.30 µs. Runs 0–3 at τ=100 ns: t₂ = 1.56–3.06 µs (median 2.0 µs); the 3-state retrained model of run 2: 4.6 µs.
 - Analysis artifacts: ITS plot, CK test, state network, `atr_d_interactive_report.html`.
 
 ## Notes

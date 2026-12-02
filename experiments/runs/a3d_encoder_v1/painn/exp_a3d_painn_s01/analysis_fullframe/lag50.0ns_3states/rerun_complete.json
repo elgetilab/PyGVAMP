@@ -1,0 +1,36 @@
+{
+  "exp_dir": "/work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/painn/exp_a3d_painn_s01",
+  "exp_name": "lag50.0ns_3states",
+  "model_path": "/work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/painn/exp_a3d_painn_s01/training/lag50.0ns_3states/20260824_141301/models/best_model.pt",
+  "lag_time_ns": 50.0,
+  "stride": 10,
+  "seconds": 163.3,
+  "n_kinetics_frames": 353545,
+  "warnings": [],
+  "its": {
+    "lag_times_ns": [
+      2.0,
+      30.0,
+      58.0,
+      84.0,
+      112.0,
+      140.0,
+      168.0,
+      194.0,
+      222.0,
+      250.0
+    ],
+    "slowest_its_ns": [
+      1166.0506419287753,
+      6371.564765545181,
+      8563.733095875928,
+      9642.909831783512,
+      10515.392516732294,
+      11220.134698579874,
+      11815.78399097382,
+      12301.729696085593,
+      12745.227026175595,
+      13089.462566906424
+    ]
+  }
+}

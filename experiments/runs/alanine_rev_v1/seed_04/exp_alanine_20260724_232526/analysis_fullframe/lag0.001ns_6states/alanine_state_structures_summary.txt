@@ -1,0 +1,99 @@
+State structure analysis for alanine
+Total states: 6
+
+State 1:
+  - Frame count (max probability): 1424 (2.85%)
+State 2:
+  - Frame count (max probability): 9969 (19.94%)
+State 3:
+  - Frame count (max probability): 120 (0.24%)
+State 4:
+  - Frame count (max probability): 4499 (9.00%)
+State 5:
+  - Frame count (max probability): 32098 (64.20%)
+State 6:
+  - Frame count (max probability): 1890 (3.78%)
+  - High probability frames (>= 0.0): 10
+  - Average structure: alanine_state_1_average.pdb
+  - Representative structures:
+    - alanine_state_1_rank_1_frame_39283_rmsd_0.064_prob_0.952.pdb
+    - alanine_state_1_rank_2_frame_46675_rmsd_0.070_prob_0.956.pdb
+    - alanine_state_1_rank_3_frame_22442_rmsd_0.076_prob_0.952.pdb
+    - alanine_state_1_rank_4_frame_42982_rmsd_0.080_prob_0.953.pdb
+    - alanine_state_1_rank_5_frame_28990_rmsd_0.081_prob_0.979.pdb
+    - alanine_state_1_rank_6_frame_45720_rmsd_0.081_prob_0.955.pdb
+    - alanine_state_1_rank_7_frame_10115_rmsd_0.090_prob_0.952.pdb
+    - alanine_state_1_rank_8_frame_46943_rmsd_0.096_prob_0.958.pdb
+    - alanine_state_1_rank_9_frame_22378_rmsd_0.100_prob_0.955.pdb
+    - alanine_state_1_rank_10_frame_5587_rmsd_0.109_prob_0.951.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: alanine_state_2_average.pdb
+  - Representative structures:
+    - alanine_state_2_rank_1_frame_39133_rmsd_0.067_prob_0.994.pdb
+    - alanine_state_2_rank_2_frame_20595_rmsd_0.069_prob_0.995.pdb
+    - alanine_state_2_rank_3_frame_22274_rmsd_0.070_prob_0.994.pdb
+    - alanine_state_2_rank_4_frame_46087_rmsd_0.073_prob_0.994.pdb
+    - alanine_state_2_rank_5_frame_31670_rmsd_0.079_prob_0.995.pdb
+    - alanine_state_2_rank_6_frame_31880_rmsd_0.088_prob_0.994.pdb
+    - alanine_state_2_rank_7_frame_43841_rmsd_0.095_prob_0.994.pdb
+    - alanine_state_2_rank_8_frame_27246_rmsd_0.096_prob_0.994.pdb
+    - alanine_state_2_rank_9_frame_20767_rmsd_0.107_prob_0.995.pdb
+    - alanine_state_2_rank_10_frame_35639_rmsd_0.126_prob_0.995.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: alanine_state_3_average.pdb
+  - Representative structures:
+    - alanine_state_3_rank_1_frame_38459_rmsd_0.056_prob_0.999.pdb
+    - alanine_state_3_rank_2_frame_38467_rmsd_0.059_prob_0.999.pdb
+    - alanine_state_3_rank_3_frame_38461_rmsd_0.066_prob_0.999.pdb
+    - alanine_state_3_rank_4_frame_38307_rmsd_0.071_prob_0.999.pdb
+    - alanine_state_3_rank_5_frame_38321_rmsd_0.071_prob_0.999.pdb
+    - alanine_state_3_rank_6_frame_38319_rmsd_0.072_prob_0.999.pdb
+    - alanine_state_3_rank_7_frame_38329_rmsd_0.072_prob_0.999.pdb
+    - alanine_state_3_rank_8_frame_38457_rmsd_0.077_prob_0.999.pdb
+    - alanine_state_3_rank_9_frame_38335_rmsd_0.079_prob_0.999.pdb
+    - alanine_state_3_rank_10_frame_38312_rmsd_0.086_prob_0.999.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: alanine_state_4_average.pdb
+  - Representative structures:
+    - alanine_state_4_rank_1_frame_25815_rmsd_0.065_prob_0.975.pdb
+    - alanine_state_4_rank_2_frame_10864_rmsd_0.066_prob_0.975.pdb
+    - alanine_state_4_rank_3_frame_34762_rmsd_0.067_prob_0.976.pdb
+    - alanine_state_4_rank_4_frame_29898_rmsd_0.068_prob_0.976.pdb
+    - alanine_state_4_rank_5_frame_33751_rmsd_0.068_prob_0.975.pdb
+    - alanine_state_4_rank_6_frame_25390_rmsd_0.072_prob_0.974.pdb
+    - alanine_state_4_rank_7_frame_30498_rmsd_0.073_prob_0.976.pdb
+    - alanine_state_4_rank_8_frame_39777_rmsd_0.075_prob_0.979.pdb
+    - alanine_state_4_rank_9_frame_36784_rmsd_0.076_prob_0.975.pdb
+    - alanine_state_4_rank_10_frame_33847_rmsd_0.078_prob_0.979.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: alanine_state_5_average.pdb
+  - Representative structures:
+    - alanine_state_5_rank_1_frame_2226_rmsd_0.058_prob_1.000.pdb
+    - alanine_state_5_rank_2_frame_24638_rmsd_0.066_prob_1.000.pdb
+    - alanine_state_5_rank_3_frame_48679_rmsd_0.074_prob_1.000.pdb
+    - alanine_state_5_rank_4_frame_14665_rmsd_0.075_prob_1.000.pdb
+    - alanine_state_5_rank_5_frame_30141_rmsd_0.076_prob_1.000.pdb
+    - alanine_state_5_rank_6_frame_21960_rmsd_0.080_prob_1.000.pdb
+    - alanine_state_5_rank_7_frame_11459_rmsd_0.090_prob_1.000.pdb
+    - alanine_state_5_rank_8_frame_43654_rmsd_0.094_prob_1.000.pdb
+    - alanine_state_5_rank_9_frame_4376_rmsd_0.103_prob_1.000.pdb
+    - alanine_state_5_rank_10_frame_21588_rmsd_0.115_prob_1.000.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: alanine_state_6_average.pdb
+  - Representative structures:
+    - alanine_state_6_rank_1_frame_6228_rmsd_0.072_prob_1.000.pdb
+    - alanine_state_6_rank_2_frame_6335_rmsd_0.072_prob_1.000.pdb
+    - alanine_state_6_rank_3_frame_6537_rmsd_0.073_prob_1.000.pdb
+    - alanine_state_6_rank_4_frame_6664_rmsd_0.083_prob_1.000.pdb
+    - alanine_state_6_rank_5_frame_38031_rmsd_0.084_prob_1.000.pdb
+    - alanine_state_6_rank_6_frame_38036_rmsd_0.087_prob_1.000.pdb
+    - alanine_state_6_rank_7_frame_6237_rmsd_0.089_prob_1.000.pdb
+    - alanine_state_6_rank_8_frame_6593_rmsd_0.092_prob_1.000.pdb
+    - alanine_state_6_rank_9_frame_6970_rmsd_0.094_prob_1.000.pdb
+    - alanine_state_6_rank_10_frame_6951_rmsd_0.095_prob_1.000.pdb
+

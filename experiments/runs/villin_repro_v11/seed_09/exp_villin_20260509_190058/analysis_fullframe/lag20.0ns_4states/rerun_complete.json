@@ -1,0 +1,36 @@
+{
+  "exp_dir": "/work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_09/exp_villin_20260509_190058",
+  "exp_name": "lag20.0ns_4states",
+  "model_path": "/work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_09/exp_villin_20260509_190058/training/lag20.0ns_4states/20260509_190115/models/best_model.pt",
+  "lag_time_ns": 20.0,
+  "stride": 1,
+  "seconds": 331.2,
+  "n_kinetics_frames": 627907,
+  "warnings": [],
+  "its": {
+    "lag_times_ns": [
+      0.2,
+      11.200000000000001,
+      22.400000000000002,
+      33.4,
+      44.6,
+      55.6,
+      66.8,
+      77.80000000000001,
+      89.0,
+      100.0
+    ],
+    "slowest_its_ns": [
+      115.63241834463372,
+      1188.2571038953836,
+      1375.6737146365874,
+      1373.3864502944014,
+      1363.0367425463935,
+      1352.1299731753275,
+      1328.425129422687,
+      1304.5732242070633,
+      1286.5177719737626,
+      1284.22216031028
+    ]
+  }
+}

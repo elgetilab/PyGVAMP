@@ -1,0 +1,25 @@
+Implied Timescales Analysis for villin
+==================================================
+
+Number of processes analyzed: 3
+Lag times analyzed: [0.2, 11.200000000000001, 22.400000000000002, 33.4, 44.6, 55.6, 66.8, 77.80000000000001, 89.0, 100.0] ns
+
+Process Summary:
+Process 2: Mean ITS = 28378.70 ns, Max ITS = 266269.47 ns
+Process 3: Mean ITS = 575.41 ns, Max ITS = 918.65 ns
+Process 4: Mean ITS = nan ns, Max ITS = nan ns
+
+Detailed ITS for each lag time:
+
+Lag Time (ns) | Process 2 | Process 3 | Process 4
+------------------------------------------------
+       0.20 |     55.54 |     34.98 |      9.35
+      11.20 |   4406.53 |    711.75 |    346.32
+      22.40 |    916.31 |    405.97 |       nan
+      33.40 |    949.83 |    426.22 |       nan
+      44.60 |    952.07 |    435.78 |       nan
+      55.60 |    942.04 |    440.42 |       nan
+      66.80 | 266269.47 |    918.65 |    442.12
+      77.80 |   5194.59 |    881.25 |    444.65
+      89.00 |   2563.96 |    822.72 |    445.39
+     100.00 |   1536.66 |    676.41 |    445.42

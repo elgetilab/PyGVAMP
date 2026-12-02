@@ -1,0 +1,431 @@
+============================================================
+Full-frame re-analysis, task 74
+Exp:      /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355
+Src:      /work/home/mfischer/PyGVAMP_fftest (5f04ca6 + full-frame rerun scripts (uncommitted))
+Code:     e9488a1 2026-12-01 fix analysis on matplotlib >= 3.9: plt.cm.get_cmap was remov
+GPU:      NVIDIA GeForce RTX 4090, 24564 MiB
+Node:     gpu004.service   Job: 2181784   Attempt: 0
+Start:    Mi 2. Dez 14:28:02 CET 2026
+============================================================
+
+### /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355: 1 analyses, 0 without a model
+  todo: lag20.0ns_5states <- /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/training/lag20.0ns_5states/20260512_233412/models/best_model.pt
+Found 11 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-008.dcd
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-000.dcd
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-001.dcd
+  ... and 8 more
+Linked cache vampnet_data_d41f7a00_lag20.0_nn7_str1_cont.pkl -> vampnet_data_4764a960_lag20.0_nn7_str1_cont.pkl (moved trajectory paths)
+Model loaded to cuda (type: VAMPNet)
+
+Loaded model: VAMPNet
+Total parameters: 7685
+
+Model component overview:
+Embedding type: NoneType
+Encoder type: SchNetEncoderNoEmbed
+Classifier type: SoftmaxMLP
+Found 11 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-008.dcd
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-000.dcd
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-001.dcd
+  ... and 8 more
+Creating dataset...
+Loading dataset from cache: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/cache/vampnet_data_4764a960_lag20.0_nn7_str1_cont.pkl
+Successfully loaded dataset from cache: 1044000 frames, 20 atoms
+WARNING: 11 trajectory files are concatenated as ONE continuous trajectory (continuous=True, the default): each of the 10 file seams is treated as a single time step and time-lagged training pairs cross it. That is only correct if the files are consecutive segments of one run (e.g. DESRES .dcd chunks). If they are independent simulations, pass --no_continuous (config.continuous = False) so pairs stay inside each file.
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 1: 200.000 ps
+Lag time: 20.000 ns (20000.0 ps, 100 frames)
+Subsampling 1044000 → 50000 frames for analysis as 32 contiguous blocks (block length 1600 frames, longest kinetic lag 800 frames)
+Dataset created with 50000 frames for analysis
+Analysis complete. Results saved to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states
+State probabilities shape: (50000, 5)
+Embeddings shape: (50000, 16)
+Number of edge attention arrays: 50000
+Number of edge index arrays: 50000
+Number of samples processed: 50000
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 1: 200.000 ps
+Lag time: 20.000 ns (20000.0 ps, 100 frames)
+
+Kinetics inference on 1044000 frames (1 contiguous segments)...
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 1: 200.000 ps
+Lag time: 20.000 ns (20000.0 ps, 100 frames)
+Calculating transition matrix with lag time 20.0 ns
+Effective timestep: 0.2 ns
+Lag frames: 100
+Transition counts:
+[[1.58580e+04 0.00000e+00 0.00000e+00 0.00000e+00 6.56000e+02]
+ [0.00000e+00 1.77652e+05 0.00000e+00 0.00000e+00 1.74900e+03]
+ [0.00000e+00 0.00000e+00 1.00540e+04 0.00000e+00 1.02600e+03]
+ [0.00000e+00 1.80000e+01 1.90000e+01 7.49490e+04 5.32800e+03]
+ [6.56000e+02 1.73100e+03 1.00700e+03 5.36500e+03 7.47832e+05]]
+Transition matrix shape: (5, 5)
+Calculating transition matrix with lag time 20.0 ns
+Effective timestep: 0.2 ns
+Lag frames: 100
+Transition counts:
+[[1.58580e+04 0.00000e+00 0.00000e+00 0.00000e+00 6.56000e+02]
+ [0.00000e+00 1.77652e+05 0.00000e+00 0.00000e+00 1.74900e+03]
+ [0.00000e+00 0.00000e+00 1.00540e+04 0.00000e+00 1.02600e+03]
+ [0.00000e+00 1.80000e+01 1.90000e+01 7.49490e+04 5.32800e+03]
+ [6.56000e+02 1.73100e+03 1.00700e+03 5.36500e+03 7.47832e+05]]
+Transition matrix shape: (5, 5)
+Saved all transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_transition_matrix_all_lag20.0ns.png
+Saved all transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_transition_matrix_all_lag20.0ns.csv
+Saved no_self transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_transition_matrix_no_self_lag20.0ns.png
+Saved no_self transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_transition_matrix_no_self_lag20.0ns.csv
+
+============================================================
+STATE QUALITY DIAGNOSTICS
+============================================================
+State Reduction Diagnostics (original: 5 states)
+============================================================
+
+Eigenvalue gap suggests: 3 states
+  Eigenvalues: [1.    , 0.9883, 0.9596, 0.9261, 0.9056]
+  Gap ratios:  [1.012, 1.03 , 1.036, 1.023]
+
+Underpopulated states: [0, 2]
+  Populations: [0.0158, 0.1719, 0.0106, 0.0769, 0.7247]
+  Entropy:     0.847 (max=1.609)
+
+Merge groups (JSD-based): none
+
+Effective n_states: 3
+Confidence: medium
+Recommendation: retrain
+
+Recommendation: RETRAIN with ~3 states (reduction from 5).
+Diagnostic report saved to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_diagnostics.json
+Saved eigenvalue spectrum to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_eigenvalue_spectrum.png
+Saved JSD heatmap to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_jsd_heatmap.png
+Saved diagnostic summary to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_diagnostic_summary.png
+Diagnostic plots saved.
+Calculating state attention maps for 5 states...
+
+State populations:
+State 1: 4.61%
+State 2: 10.28%
+State 3: 1.63%
+State 4: 13.03%
+State 5: 70.45%
+Saved state attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_attention_maps.npy
+Saved state populations to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_populations.npy
+Saved state counts to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_counts.txt
+Saved state 5 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_5_attention.png
+Saved state 4 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_4_attention.png
+Saved state 2 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_2_attention.png
+Saved state 1 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_1_attention.png
+Saved state 3 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_3_attention.png
+Saved combined attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_all_states_attention.png
+Processing attention maps: 5 states, 20 selected atoms
+Selected 20 atoms using selection: 'name CA'
+Using atom-level attention with residue labels for 20 atoms
+Saved residue attention plot to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_residue_attention_target.png
+Attention analysis complete
+Generating state structures
+Found 11 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-008.dcd
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-000.dcd
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-001.dcd
+  ... and 8 more
+Found 11 trajectory files matching '2JOF-0-c-alpha-*.dcd' under /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/ (recursive)
+Total trajectory files found: 11
+Applying selection 'protein': 20 atoms
+Found probabilities for 50000 frames with 5 states
+Processing trajectories with stride 1...
+Original frames: 50000, Strided frames: 50000
+Loading trajectories...
+Combining trajectories...
+Combined trajectory has 1044000 frames
+Warning: Fewer probability entries (50000) than trajectory frames (1044000)
+
+State assignment statistics (from most probable state):
+State 1: 2305 frames (4.61%)
+State 2: 5139 frames (10.28%)
+State 3: 816 frames (1.63%)
+State 4: 6514 frames (13.03%)
+State 5: 35226 frames (70.45%)
+
+Processing states...
+Found 50000 frames for state 1 with probability >= 0.0
+State 1: Saved average structure and 10 representative structures
+Found 50000 frames for state 2 with probability >= 0.0
+State 2: Saved average structure and 10 representative structures
+Found 50000 frames for state 3 with probability >= 0.0
+State 3: Saved average structure and 10 representative structures
+Found 50000 frames for state 4 with probability >= 0.0
+State 4: Saved average structure and 10 representative structures
+Found 50000 frames for state 5 with probability >= 0.0
+State 5: Saved average structure and 10 representative structures
+Summary saved to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_structures_summary.txt
+WARNING: Could not import PyMOL Python module.
+Will attempt to run PyMOL via command line instead.
+Using command-line approach for PyMOL visualization
+Created PyMOL script at /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_pymol_script.py
+PyMOL not found (no 'pymol' module, no executable on PATH, no --pymol); skipping ensemble images.
+To render them later, run: pymol -qc /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_pymol_script.py
+Visualization process completed
+Representative state structures generated
+Processing state 1 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_1_frame_30657_rmsd_0.318_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_1_frame_30657_rmsd_0.318_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_2_frame_31205_rmsd_0.341_prob_0.995_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_2_frame_31205_rmsd_0.341_prob_0.995_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_3_frame_31262_rmsd_0.377_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_3_frame_31262_rmsd_0.377_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_4_frame_30655_rmsd_0.397_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_4_frame_30655_rmsd_0.397_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_5_frame_30782_rmsd_0.410_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_5_frame_30782_rmsd_0.410_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_6_frame_31314_rmsd_0.424_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_6_frame_31314_rmsd_0.424_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_7_frame_30682_rmsd_0.435_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_7_frame_30682_rmsd_0.435_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_8_frame_31238_rmsd_0.436_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_8_frame_31238_rmsd_0.436_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_9_frame_30447_rmsd_0.458_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_9_frame_30447_rmsd_0.458_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_10_frame_30726_rmsd_0.603_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_rank_10_frame_30726_rmsd_0.603_prob_0.994_attention_view.pml
+Processing state 2 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_1_frame_5017_rmsd_0.256_prob_0.995_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_1_frame_5017_rmsd_0.256_prob_0.995_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_2_frame_5475_rmsd_0.319_prob_0.995_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_2_frame_5475_rmsd_0.319_prob_0.995_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_3_frame_42324_rmsd_0.342_prob_0.995_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_3_frame_42324_rmsd_0.342_prob_0.995_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_4_frame_5584_rmsd_0.351_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_4_frame_5584_rmsd_0.351_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_5_frame_41795_rmsd_0.378_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_5_frame_41795_rmsd_0.378_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_6_frame_4825_rmsd_0.403_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_6_frame_4825_rmsd_0.403_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_7_frame_42062_rmsd_0.409_prob_0.995_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_7_frame_42062_rmsd_0.409_prob_0.995_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_8_frame_29161_rmsd_0.427_prob_0.995_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_8_frame_29161_rmsd_0.427_prob_0.995_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_9_frame_42509_rmsd_0.435_prob_0.995_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_9_frame_42509_rmsd_0.435_prob_0.995_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_10_frame_29001_rmsd_0.438_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_rank_10_frame_29001_rmsd_0.438_prob_0.994_attention_view.pml
+Processing state 3 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_1_frame_34125_rmsd_0.064_prob_0.941_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_1_frame_34125_rmsd_0.064_prob_0.941_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_2_frame_34188_rmsd_0.065_prob_0.944_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_2_frame_34188_rmsd_0.065_prob_0.944_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_3_frame_34067_rmsd_0.079_prob_0.940_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_3_frame_34067_rmsd_0.079_prob_0.940_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_4_frame_34263_rmsd_0.080_prob_0.943_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_4_frame_34263_rmsd_0.080_prob_0.943_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_5_frame_34058_rmsd_0.080_prob_0.941_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_5_frame_34058_rmsd_0.080_prob_0.941_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_6_frame_33933_rmsd_0.089_prob_0.947_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_6_frame_33933_rmsd_0.089_prob_0.947_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_7_frame_33694_rmsd_0.101_prob_0.944_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_7_frame_33694_rmsd_0.101_prob_0.944_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_8_frame_34185_rmsd_0.104_prob_0.942_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_8_frame_34185_rmsd_0.104_prob_0.942_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_9_frame_33612_rmsd_0.114_prob_0.946_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_9_frame_33612_rmsd_0.114_prob_0.946_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_10_frame_34191_rmsd_0.160_prob_0.943_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_rank_10_frame_34191_rmsd_0.160_prob_0.943_attention_view.pml
+Processing state 4 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_1_frame_25242_rmsd_0.408_prob_0.987_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_1_frame_25242_rmsd_0.408_prob_0.987_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_2_frame_25593_rmsd_0.442_prob_0.983_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_2_frame_25593_rmsd_0.442_prob_0.983_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_3_frame_11243_rmsd_0.448_prob_0.982_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_3_frame_11243_rmsd_0.448_prob_0.982_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_4_frame_24572_rmsd_0.455_prob_0.982_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_4_frame_24572_rmsd_0.455_prob_0.982_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_5_frame_643_rmsd_0.508_prob_0.983_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_5_frame_643_rmsd_0.508_prob_0.983_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_6_frame_24819_rmsd_0.526_prob_0.983_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_6_frame_24819_rmsd_0.526_prob_0.983_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_7_frame_11392_rmsd_0.536_prob_0.982_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_7_frame_11392_rmsd_0.536_prob_0.982_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_8_frame_25322_rmsd_0.537_prob_0.982_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_8_frame_25322_rmsd_0.537_prob_0.982_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_9_frame_24861_rmsd_0.613_prob_0.983_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_9_frame_24861_rmsd_0.613_prob_0.983_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_10_frame_25308_rmsd_0.708_prob_0.983_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_rank_10_frame_25308_rmsd_0.708_prob_0.983_attention_view.pml
+Processing state 5 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_1_frame_4569_rmsd_0.198_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_1_frame_4569_rmsd_0.198_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_2_frame_4560_rmsd_0.206_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_2_frame_4560_rmsd_0.206_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_3_frame_4557_rmsd_0.220_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_3_frame_4557_rmsd_0.220_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_4_frame_8124_rmsd_0.221_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_4_frame_8124_rmsd_0.221_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_5_frame_4561_rmsd_0.224_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_5_frame_4561_rmsd_0.224_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_6_frame_2947_rmsd_0.362_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_6_frame_2947_rmsd_0.362_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_7_frame_46534_rmsd_0.394_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_7_frame_46534_rmsd_0.394_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_8_frame_46553_rmsd_0.445_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_8_frame_46553_rmsd_0.445_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_9_frame_18967_rmsd_0.605_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_9_frame_18967_rmsd_0.605_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_10_frame_20565_rmsd_0.705_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_rank_10_frame_20565_rmsd_0.705_prob_1.000_attention_view.pml
+WARNING: Could not import PyMOL Python API.
+Will create PyMOL script files instead that you can run manually.
+Processing state 1 with attention coloring...
+Generated PyMOL script for state 1: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1_attention/trpcage_state_1_attention_view.pml
+Processing state 2 with attention coloring...
+Generated PyMOL script for state 2: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2_attention/trpcage_state_2_attention_view.pml
+Processing state 3 with attention coloring...
+Generated PyMOL script for state 3: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3_attention/trpcage_state_3_attention_view.pml
+Processing state 4 with attention coloring...
+Generated PyMOL script for state 4: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4_attention/trpcage_state_4_attention_view.pml
+Processing state 5 with attention coloring...
+Generated PyMOL script for state 5: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5_attention/trpcage_state_5_attention_view.pml
+Created master PyMOL script: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_run_all_attention_visualizations.pml
+To visualize all states, run PyMOL and execute:
+    @/work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_run_all_attention_visualizations.pml
+Attention-colored visualizations generated
+Calculating transition matrix with lag time 20.0 ns
+Effective timestep: 0.2 ns
+Lag frames: 100
+Transition counts:
+[[1.58580e+04 0.00000e+00 0.00000e+00 0.00000e+00 6.56000e+02]
+ [0.00000e+00 1.77652e+05 0.00000e+00 0.00000e+00 1.74900e+03]
+ [0.00000e+00 0.00000e+00 1.00540e+04 0.00000e+00 1.02600e+03]
+ [0.00000e+00 1.80000e+01 1.90000e+01 7.49490e+04 5.32800e+03]
+ [6.56000e+02 1.73100e+03 1.00700e+03 5.36500e+03 7.47832e+05]]
+Transition matrix shape: (5, 5)
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_1/images/trpcage_state_1_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_2/images/trpcage_state_2_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_3/images/trpcage_state_3_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_4/images/trpcage_state_4_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/state_5/images/trpcage_state_5_iso.png
+Saved state network plot to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/trpcage_state_network_lag20.0.png with 5 non-empty states.
+Original states included: S1, S2, S3, S4, S5
+State network plotted
+
+Running implied timescales analysis...
+Analyzing implied timescales for trpcage with lag times: [0.2, 11.200000000000001, 22.400000000000002, 33.4, 44.6, 55.6, 66.8, 77.80000000000001, 89.0, 100.0] ns
+Calculating ITS for 5 states with 10 lag times
+Trajectory timestep: 0.2 ns, Stride: 1, Effective timestep: 0.2 ns
+Lag time 0.2 ns corresponds to 1 frames
+Lag time 11.200000000000001 ns corresponds to 56 frames
+Lag time 22.400000000000002 ns corresponds to 112 frames
+Lag time 33.4 ns corresponds to 167 frames
+Lag time 44.6 ns corresponds to 223 frames
+Lag time 55.6 ns corresponds to 278 frames
+Lag time 66.8 ns corresponds to 334 frames
+Lag time 77.80000000000001 ns corresponds to 389 frames
+Lag time 89.0 ns corresponds to 445 frames
+Lag time 100.0 ns corresponds to 500 frames
+Saved ITS data to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/implied_timescales/trpcage_its_data.npz
+Saved implied timescales plot to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/implied_timescales/trpcage_implied_timescales.png
+Saved ITS summary to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/implied_timescales/trpcage_its_summary.txt
+
+Running Chapman-Kolmogorov test...
+Trajectory timestep: 0.2 ns
+Stride: 1
+Effective timestep: 0.2 ns
+
+Running Chapman-Kolmogorov test with lag time 10.0 ns...
+Lag time 10.0 ns corresponds to 50 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/chapman_kolmogorov/trpcage_ck_test_lag10.0ns.png
+Lag time 10.0 ns: MSE = 0.0000, MAE = 0.0021
+
+Running Chapman-Kolmogorov test with lag time 20.0 ns...
+Lag time 20.0 ns corresponds to 100 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/chapman_kolmogorov/trpcage_ck_test_lag20.0ns.png
+Lag time 20.0 ns: MSE = 0.0001, MAE = 0.0033
+
+Running Chapman-Kolmogorov test with lag time 40.0 ns...
+Lag time 40.0 ns corresponds to 200 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/chapman_kolmogorov/trpcage_ck_test_lag40.0ns.png
+Lag time 40.0 ns: MSE = 0.0001, MAE = 0.0038
+
+Saved lag time comparison plot to /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states/chapman_kolmogorov/trpcage_ck_test_comparison.png
+
+Generating merged interactive report...
+  Residue mapping: 20 training residues → resSeq values
+Found 11 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-008.dcd
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-000.dcd
+  - /work/home/mfischer/pygv_data/trpcage/DESRES-Trajectory_2JOF-0-c-alpha/2JOF-0-c-alpha/2JOF-0-c-alpha-001.dcd
+  ... and 8 more
+  Large dataset (1100000 est. frames) — loading with stride=220 (target ≤5000)
+  Loaded trajectory: 4750 frames, 20 atoms for per-frame structures.
+  Loading artifacts from lag20.0ns_5states...
+    Skipping — missing artifacts.
+  No timescales could be added — skipping report generation.
+
+Results saved to: /work/home/mfischer/pygv_experiments/ff_rerun/trpcage_repro_v1/seed_03/exp_trpcage_20260512_233355/analysis_fullframe/lag20.0ns_5states
+  OK lag20.0ns_5states in 266.8 s; slowest ITS (ns): [122.93942200051706, 2158.798240570168, 2618.3606326502595, 2808.847930185946, 2943.0920388021937, 3025.787465074229, 3082.1832911742363, 3109.1899530702995, 3120.013002605328, 3136.817118163396]
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+Finished: Mi 2. Dez 14:32:38 CET 2026  exit 0

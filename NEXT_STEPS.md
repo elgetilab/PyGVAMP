@@ -4,7 +4,7 @@ Agreed order, 2026-12-01. Status of the campaign itself: [`RESULTS.md`](RESULTS.
 
 ---
 
-## 1. ITS/CK time calibration — FIXED and validated on Trp-cage
+## 1. ITS/CK time calibration — FIXED, validated, all reported runs re-analysed
 
 **The bug.** Analysis capped inference at `analysis_max_frames` (50k) by drawing
 frames uniformly at random, then treated neighbouring rows as one frame apart.
@@ -60,12 +60,39 @@ short.
 
 **Remaining:**
 - [x] Real-data check (above).
-- [ ] Re-run analysis only (`--only_analysis`, minutes per seed) for
-      any run whose ITS/CK/transition matrix will be reported: Trp-cage, Villin,
-      NTL9, α3D, Aβ42 red, alanine, AT1R.
-- [ ] Correct the docs that quote analysis timescales: `experiments/atr_d.md`
-      (~1.5 / 0.84 / 0.30 µs), NTL9 cross-seed ITS in
-      `claude/ANALYSIS_RECOVERY_AND_OPEN_ITEMS.md` (its open item #1 is this bug).
+- [x] Re-run the analysis of every reported run — **done 2026-12-02**: 100
+      analyses in 91 experiment dirs (all of Trp-cage v1, Villin v11, NTL9 v2,
+      α3D SchNet + PaiNN, Aβ42 red std/rev_v1/rev_v2, alanine rev_v1, AT1R std,
+      including retrained models), all exit 0. hugin's GPUs were busy, so it
+      ran on unicluster (job 2181689 + test 2181686) from copies made by
+      `cluster_scripts/unicluster/sync_rerun.sh`.
+      `cluster_scripts/rerun_analysis_fullframe.py` takes every setting from
+      each run's `config.yaml` (not `--only_analysis`, see section 2's open
+      items) and writes `<exp dir>/analysis_fullframe/<analysis>/`, copied back
+      to hugin beside the untouched `analysis/`; text outputs and log digests
+      are in `experiments/runs/`.
+- [x] Correct the docs that quote analysis timescales:
+      `claude/ANALYSIS_RECOVERY_AND_OPEN_ITEMS.md` (NTL9 t₂ 316 ns → 21.5 µs)
+      and `experiments/atr_d.md` (values unchanged, caveat withdrawn: AT1R's
+      20k frames were under the 50k cap, so the old analysis used every frame).
+
+**Full-frame results** (slowest ITS t₂ at the largest lag; median over seeds,
+range in brackets; "old" = median of the old analyses' max t₂):
+
+| campaign | analyses | frames | t₂ full frame | old t₂ |
+|---|---|---|---|---|
+| Trp-cage v1 | 10 | 1.04M | 3.17 µs (3.07–3.27) | 0.15 µs |
+| Villin v11 | 10 | 0.63M | 1.28 µs (1.20–1.54) | 0.10 µs |
+| NTL9 v2 | 10 | 14.76M | 21.5 µs (21.1–22.0) | 0.44 µs |
+| α3D SchNet / PaiNN | 10 / 10 | 0.35M | 13.2 / 13.4 µs | 2.2 / 2.3 µs |
+| Aβ42 red std (+ retrained) | 7 + 8 | 1.26M | 135 / 158 ns | 9 ns |
+| Aβ42 red rev_v1 / rev_v2 | 10 / 10 | 1.26M | 135 / 136 ns | 8 ns |
+| alanine rev_v1 | 10 | 0.75M | 0.60 ns | – |
+| AT1R std (+ retrained) | 4 + 1 | 0.02M | 2.0 / 4.6 µs | 2.1 / 6.3 µs |
+
+t₂ levels off with lag (last lag within ~5% of the mid-range lag) except
+α3D (+16%) and alanine (+38%; its grid stops at 5 ps, so 0.6 ns is a lower
+bound). The eigenvalue guard fired only for Villin seed 0 (4 lags).
 
 ## 2. Tool readiness — run as a workflow
 

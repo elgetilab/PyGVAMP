@@ -1,0 +1,6 @@
+/work/home/mfischer/PyGVAMP_fftest/pygv/pipe/analysis.py:133: UserWarning: 37 trajectory files are concatenated as ONE continuous trajectory (continuous=True, the default): each of the 36 file seams is treated as a single time step and time-lagged training pairs cross it. That is only correct if the files are consecutive segments of one run (e.g. DESRES .dcd chunks). If they are independent simulations, pass --no_continuous (config.continuous = False) so pairs stay inside each file.
+  dataset = VAMPNetDataset(
+  [repeated 3 times]
+/work/home/mfischer/PyGVAMP_fftest/pygv/utils/plotting.py:663: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  plt.tight_layout(rect=[0, 0, 0.9, 0.95])
+

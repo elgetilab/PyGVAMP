@@ -1,0 +1,36 @@
+{
+  "exp_dir": "/work/home/mfischer/pygv_experiments/ff_rerun/ab42_red_std/lag1/run_98/exp_ab42_red_20260420_163227",
+  "exp_name": "lag1.0ns_10states",
+  "model_path": "/work/home/mfischer/pygv_experiments/ff_rerun/ab42_red_std/lag1/run_98/exp_ab42_red_20260420_163227/training/lag1.0ns_10states/20260420_163429/models/best_model.pt",
+  "lag_time_ns": 1.0,
+  "stride": 1,
+  "seconds": 783.8,
+  "n_kinetics_frames": 1259172,
+  "warnings": [],
+  "its": {
+    "lag_times_ns": [
+      0.25,
+      0.75,
+      1.25,
+      1.75,
+      2.25,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0
+    ],
+    "slowest_its_ns": [
+      31.258884151414556,
+      64.05125825381441,
+      83.91204842375134,
+      95.4087125047078,
+      104.84692322383594,
+      116.11081729487216,
+      121.22857797709281,
+      125.9431356760555,
+      128.4477477533631,
+      130.2282833074774
+    ]
+  }
+}

@@ -1,0 +1,380 @@
+============================================================
+Full-frame re-analysis, task 84
+Exp:      /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926
+Src:      /work/home/mfischer/PyGVAMP_fftest (5f04ca6 + full-frame rerun scripts (uncommitted))
+Code:     e9488a1 2026-12-01 fix analysis on matplotlib >= 3.9: plt.cm.get_cmap was remov
+GPU:      NVIDIA GeForce RTX 3080 Ti, 12288 MiB
+Node:     gpu012.service   Job: 2181795   Attempt: 0
+Start:    Mi 2. Dez 14:49:35 CET 2026
+============================================================
+
+### /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926: 1 analyses, 0 without a model
+  todo: lag20.0ns_4states <- /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/training/lag20.0ns_4states/20260508_192943/models/best_model.pt
+Found 7 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-001.dcd
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-003.dcd
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-004.dcd
+  ... and 4 more
+Linked cache vampnet_data_cc3017ab_lag20.0_nn10_str1_cont.pkl -> vampnet_data_60ef1614_lag20.0_nn10_str1_cont.pkl (moved trajectory paths)
+Model loaded to cuda (type: VAMPNet)
+
+Loaded model: VAMPNet
+Total parameters: 14268
+
+Model component overview:
+Embedding type: NoneType
+Encoder type: SchNetEncoderNoEmbed
+Classifier type: SoftmaxMLP
+Found 7 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-001.dcd
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-003.dcd
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-004.dcd
+  ... and 4 more
+Creating dataset...
+Loading dataset from cache: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/cache/vampnet_data_60ef1614_lag20.0_nn10_str1_cont.pkl
+Successfully loaded dataset from cache: 627907 frames, 35 atoms
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 1: 200.000 ps
+Lag time: 20.000 ns (20000.0 ps, 100 frames)
+Subsampling 627907 → 50000 frames for analysis as 30 contiguous blocks (block length 1600 frames, longest kinetic lag 800 frames)
+Dataset created with 50000 frames for analysis
+Analysis complete. Results saved to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states
+State probabilities shape: (50000, 4)
+Embeddings shape: (50000, 16)
+Number of edge attention arrays: 50000
+Number of edge index arrays: 50000
+Number of samples processed: 50000
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 1: 200.000 ps
+Lag time: 20.000 ns (20000.0 ps, 100 frames)
+
+Kinetics inference on 627907 frames (1 contiguous segments)...
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 1: 200.000 ps
+Lag time: 20.000 ns (20000.0 ps, 100 frames)
+Calculating transition matrix with lag time 20.0 ns
+Effective timestep: 0.2 ns
+Lag frames: 100
+Transition counts:
+[[4.43049e+05 8.19600e+03 6.10000e+01 5.36000e+02]
+ [8.16100e+03 1.36564e+05 3.50000e+01 0.00000e+00]
+ [0.00000e+00 0.00000e+00 1.42900e+03 1.37000e+02]
+ [5.32000e+02 0.00000e+00 1.41000e+02 2.89660e+04]]
+Transition matrix shape: (4, 4)
+Calculating transition matrix with lag time 20.0 ns
+Effective timestep: 0.2 ns
+Lag frames: 100
+Transition counts:
+[[4.43049e+05 8.19600e+03 6.10000e+01 5.36000e+02]
+ [8.16100e+03 1.36564e+05 3.50000e+01 0.00000e+00]
+ [0.00000e+00 0.00000e+00 1.42900e+03 1.37000e+02]
+ [5.32000e+02 0.00000e+00 1.41000e+02 2.89660e+04]]
+Transition matrix shape: (4, 4)
+Saved all transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_transition_matrix_all_lag20.0ns.png
+Saved all transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_transition_matrix_all_lag20.0ns.csv
+Saved no_self transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_transition_matrix_no_self_lag20.0ns.png
+Saved no_self transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_transition_matrix_no_self_lag20.0ns.csv
+
+============================================================
+STATE QUALITY DIAGNOSTICS
+============================================================
+State Reduction Diagnostics (original: 4 states)
+============================================================
+
+Eigenvalue gap suggests: 2 states
+  Eigenvalues: [1.    , 0.9822, 0.925 , 0.9066]
+  Gap ratios:  [1.018, 1.062, 1.02 ]
+
+Underpopulated states: [2]
+  Populations: [0.7196, 0.2305, 0.0027, 0.0472]
+  Entropy:     0.735 (max=1.386)
+
+Merge groups (JSD-based): none
+
+Effective n_states: 3
+Confidence: medium
+Recommendation: retrain
+
+Recommendation: RETRAIN with ~3 states (reduction from 4).
+Diagnostic report saved to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_state_diagnostics.json
+Saved eigenvalue spectrum to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_eigenvalue_spectrum.png
+Saved JSD heatmap to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_jsd_heatmap.png
+Saved diagnostic summary to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_diagnostic_summary.png
+Diagnostic plots saved.
+Calculating state attention maps for 4 states...
+
+State populations:
+State 1: 70.50%
+State 2: 23.74%
+State 3: 1.03%
+State 4: 4.73%
+Saved state attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_state_attention_maps.npy
+Saved state populations to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_state_populations.npy
+Saved state counts to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_state_counts.txt
+Saved state 1 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_state_1_attention.png
+Saved state 2 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_state_2_attention.png
+Saved state 4 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_state_4_attention.png
+Saved state 3 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_state_3_attention.png
+Saved combined attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_all_states_attention.png
+Processing attention maps: 4 states, 35 selected atoms
+Selected 35 atoms using selection: 'name CA'
+Using atom-level attention with residue labels for 35 atoms
+Saved residue attention plot to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_residue_attention_target.png
+Attention analysis complete
+Generating state structures
+Found 7 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-001.dcd
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-003.dcd
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-004.dcd
+  ... and 4 more
+Found 7 trajectory files matching '2F4K-0-c-alpha-*.dcd' under /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/ (recursive)
+Total trajectory files found: 7
+Applying selection 'protein': 35 atoms
+Found probabilities for 50000 frames with 4 states
+Processing trajectories with stride 1...
+Original frames: 50000, Strided frames: 50000
+Loading trajectories...
+Combining trajectories...
+Combined trajectory has 627907 frames
+Warning: Fewer probability entries (50000) than trajectory frames (627907)
+
+State assignment statistics (from most probable state):
+State 1: 35248 frames (70.50%)
+State 2: 11872 frames (23.74%)
+State 3: 516 frames (1.03%)
+State 4: 2364 frames (4.73%)
+
+Processing states...
+Found 50000 frames for state 1 with probability >= 0.0
+State 1: Saved average structure and 10 representative structures
+Found 50000 frames for state 2 with probability >= 0.0
+State 2: Saved average structure and 10 representative structures
+Found 50000 frames for state 3 with probability >= 0.0
+State 3: Saved average structure and 10 representative structures
+Found 50000 frames for state 4 with probability >= 0.0
+State 4: Saved average structure and 10 representative structures
+Summary saved to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_state_structures_summary.txt
+WARNING: Could not import PyMOL Python module.
+Will attempt to run PyMOL via command line instead.
+Using command-line approach for PyMOL visualization
+Created PyMOL script at /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_pymol_script.py
+PyMOL not found (no 'pymol' module, no executable on PATH, no --pymol); skipping ensemble images.
+To render them later, run: pymol -qc /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_pymol_script.py
+Visualization process completed
+Representative state structures generated
+Processing state 1 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_1_frame_36915_rmsd_0.486_prob_0.998_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_1_frame_36915_rmsd_0.486_prob_0.998_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_2_frame_104_rmsd_0.590_prob_0.998_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_2_frame_104_rmsd_0.590_prob_0.998_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_3_frame_28113_rmsd_0.617_prob_0.998_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_3_frame_28113_rmsd_0.617_prob_0.998_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_4_frame_9300_rmsd_0.621_prob_0.998_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_4_frame_9300_rmsd_0.621_prob_0.998_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_5_frame_11617_rmsd_0.651_prob_0.998_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_5_frame_11617_rmsd_0.651_prob_0.998_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_6_frame_2290_rmsd_0.699_prob_0.998_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_6_frame_2290_rmsd_0.699_prob_0.998_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_7_frame_140_rmsd_0.737_prob_0.998_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_7_frame_140_rmsd_0.737_prob_0.998_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_8_frame_17078_rmsd_0.749_prob_0.998_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_8_frame_17078_rmsd_0.749_prob_0.998_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_9_frame_30340_rmsd_0.802_prob_0.998_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_9_frame_30340_rmsd_0.802_prob_0.998_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_10_frame_53_rmsd_0.951_prob_0.998_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_rank_10_frame_53_rmsd_0.951_prob_0.998_attention_view.pml
+Processing state 2 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_1_frame_12813_rmsd_0.300_prob_0.921_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_1_frame_12813_rmsd_0.300_prob_0.921_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_2_frame_13098_rmsd_0.314_prob_0.924_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_2_frame_13098_rmsd_0.314_prob_0.924_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_3_frame_39533_rmsd_0.423_prob_0.920_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_3_frame_39533_rmsd_0.423_prob_0.920_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_4_frame_44605_rmsd_0.431_prob_0.922_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_4_frame_44605_rmsd_0.431_prob_0.922_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_5_frame_19527_rmsd_0.479_prob_0.922_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_5_frame_19527_rmsd_0.479_prob_0.922_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_6_frame_44848_rmsd_0.526_prob_0.922_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_6_frame_44848_rmsd_0.526_prob_0.922_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_7_frame_6740_rmsd_0.593_prob_0.922_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_7_frame_6740_rmsd_0.593_prob_0.922_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_8_frame_27001_rmsd_0.602_prob_0.921_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_8_frame_27001_rmsd_0.602_prob_0.921_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_9_frame_5547_rmsd_0.708_prob_0.921_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_9_frame_5547_rmsd_0.708_prob_0.921_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_10_frame_5250_rmsd_0.801_prob_0.923_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_rank_10_frame_5250_rmsd_0.801_prob_0.923_attention_view.pml
+Processing state 3 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_1_frame_19904_rmsd_0.261_prob_0.928_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_1_frame_19904_rmsd_0.261_prob_0.928_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_2_frame_19910_rmsd_0.278_prob_0.935_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_2_frame_19910_rmsd_0.278_prob_0.935_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_3_frame_19794_rmsd_0.312_prob_0.944_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_3_frame_19794_rmsd_0.312_prob_0.944_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_4_frame_19901_rmsd_0.322_prob_0.937_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_4_frame_19901_rmsd_0.322_prob_0.937_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_5_frame_19712_rmsd_0.344_prob_0.949_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_5_frame_19712_rmsd_0.344_prob_0.949_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_6_frame_19715_rmsd_0.346_prob_0.944_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_6_frame_19715_rmsd_0.346_prob_0.944_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_7_frame_19722_rmsd_0.349_prob_0.927_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_7_frame_19722_rmsd_0.349_prob_0.927_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_8_frame_20073_rmsd_0.382_prob_0.947_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_8_frame_20073_rmsd_0.382_prob_0.947_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_9_frame_19801_rmsd_0.476_prob_0.943_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_9_frame_19801_rmsd_0.476_prob_0.943_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_10_frame_19914_rmsd_0.544_prob_0.931_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_rank_10_frame_19914_rmsd_0.544_prob_0.931_attention_view.pml
+Processing state 4 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_1_frame_21153_rmsd_0.320_prob_0.991_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_1_frame_21153_rmsd_0.320_prob_0.991_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_2_frame_21141_rmsd_0.320_prob_0.991_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_2_frame_21141_rmsd_0.320_prob_0.991_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_3_frame_21188_rmsd_0.340_prob_0.991_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_3_frame_21188_rmsd_0.340_prob_0.991_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_4_frame_21194_rmsd_0.363_prob_0.991_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_4_frame_21194_rmsd_0.363_prob_0.991_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_5_frame_21138_rmsd_0.366_prob_0.991_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_5_frame_21138_rmsd_0.366_prob_0.991_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_6_frame_21191_rmsd_0.371_prob_0.991_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_6_frame_21191_rmsd_0.371_prob_0.991_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_7_frame_21128_rmsd_0.374_prob_0.991_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_7_frame_21128_rmsd_0.374_prob_0.991_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_8_frame_23221_rmsd_0.632_prob_0.991_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_8_frame_23221_rmsd_0.632_prob_0.991_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_9_frame_23598_rmsd_0.686_prob_0.991_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_9_frame_23598_rmsd_0.686_prob_0.991_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_10_frame_20376_rmsd_0.707_prob_0.991_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_rank_10_frame_20376_rmsd_0.707_prob_0.991_attention_view.pml
+WARNING: Could not import PyMOL Python API.
+Will create PyMOL script files instead that you can run manually.
+Processing state 1 with attention coloring...
+Generated PyMOL script for state 1: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1_attention/villin_state_1_attention_view.pml
+Processing state 2 with attention coloring...
+Generated PyMOL script for state 2: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2_attention/villin_state_2_attention_view.pml
+Processing state 3 with attention coloring...
+Generated PyMOL script for state 3: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3_attention/villin_state_3_attention_view.pml
+Processing state 4 with attention coloring...
+Generated PyMOL script for state 4: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4_attention/villin_state_4_attention_view.pml
+Created master PyMOL script: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_run_all_attention_visualizations.pml
+To visualize all states, run PyMOL and execute:
+    @/work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_run_all_attention_visualizations.pml
+Attention-colored visualizations generated
+Calculating transition matrix with lag time 20.0 ns
+Effective timestep: 0.2 ns
+Lag frames: 100
+Transition counts:
+[[4.43049e+05 8.19600e+03 6.10000e+01 5.36000e+02]
+ [8.16100e+03 1.36564e+05 3.50000e+01 0.00000e+00]
+ [0.00000e+00 0.00000e+00 1.42900e+03 1.37000e+02]
+ [5.32000e+02 0.00000e+00 1.41000e+02 2.89660e+04]]
+Transition matrix shape: (4, 4)
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_1/images/villin_state_1_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_2/images/villin_state_2_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_3/images/villin_state_3_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/state_4/images/villin_state_4_iso.png
+Saved state network plot to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/villin_state_network_lag20.0.png with 4 non-empty states.
+Original states included: S1, S2, S3, S4
+State network plotted
+
+Running implied timescales analysis...
+Analyzing implied timescales for villin with lag times: [0.2, 11.200000000000001, 22.400000000000002, 33.4, 44.6, 55.6, 66.8, 77.80000000000001, 89.0, 100.0] ns
+Calculating ITS for 4 states with 10 lag times
+Trajectory timestep: 0.2 ns, Stride: 1, Effective timestep: 0.2 ns
+Lag time 0.2 ns corresponds to 1 frames
+Lag time 11.200000000000001 ns corresponds to 56 frames
+Lag time 22.400000000000002 ns corresponds to 112 frames
+Lag time 33.4 ns corresponds to 167 frames
+Lag time 44.6 ns corresponds to 223 frames
+Lag time 55.6 ns corresponds to 278 frames
+Lag time 66.8 ns corresponds to 334 frames
+Lag time 77.80000000000001 ns corresponds to 389 frames
+Lag time 89.0 ns corresponds to 445 frames
+Lag time 100.0 ns corresponds to 500 frames
+Saved ITS data to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/implied_timescales/villin_its_data.npz
+Saved implied timescales plot to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/implied_timescales/villin_implied_timescales.png
+Saved ITS summary to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/implied_timescales/villin_its_summary.txt
+
+Running Chapman-Kolmogorov test...
+Trajectory timestep: 0.2 ns
+Stride: 1
+Effective timestep: 0.2 ns
+
+Running Chapman-Kolmogorov test with lag time 10.0 ns...
+Lag time 10.0 ns corresponds to 50 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/chapman_kolmogorov/villin_ck_test_lag10.0ns.png
+Lag time 10.0 ns: MSE = 0.0001, MAE = 0.0045
+
+Running Chapman-Kolmogorov test with lag time 20.0 ns...
+Lag time 20.0 ns corresponds to 100 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/chapman_kolmogorov/villin_ck_test_lag20.0ns.png
+Lag time 20.0 ns: MSE = 0.0004, MAE = 0.0061
+
+Running Chapman-Kolmogorov test with lag time 40.0 ns...
+Lag time 40.0 ns corresponds to 200 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/chapman_kolmogorov/villin_ck_test_lag40.0ns.png
+Lag time 40.0 ns: MSE = 0.0086, MAE = 0.0236
+
+Saved lag time comparison plot to /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states/chapman_kolmogorov/villin_ck_test_comparison.png
+
+Generating merged interactive report...
+  Residue mapping: 35 training residues → resSeq values
+Found 7 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-001.dcd
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-003.dcd
+  - /work/home/mfischer/pygv_data/villin/DESRES-Trajectory_2F4K-0-c-alpha/2F4K-0-c-alpha/2F4K-0-c-alpha-004.dcd
+  ... and 4 more
+  Large dataset (700000 est. frames) — loading with stride=140 (target ≤5000)
+  Loaded trajectory: 4490 frames, 35 atoms for per-frame structures.
+  Loading artifacts from lag20.0ns_4states...
+    Skipping — missing artifacts.
+  No timescales could be added — skipping report generation.
+
+Results saved to: /work/home/mfischer/pygv_experiments/ff_rerun/villin_repro_v11/seed_03/exp_villin_20260508_192926/analysis_fullframe/lag20.0ns_4states
+  OK lag20.0ns_4states in 342.8 s; slowest ITS (ns): [93.46197612891172, 1394.8464994011708, 1966.708571938336, 1793.6366333609353, 1576.6049914867817, 1457.5713136944814, 1379.16150615336, 1328.1661465907985, 1299.6121466623301, 1288.2057840637885]
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+Finished: Mi 2. Dez 14:55:29 CET 2026  exit 0

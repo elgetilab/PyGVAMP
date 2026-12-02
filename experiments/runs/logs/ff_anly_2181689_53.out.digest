@@ -1,0 +1,404 @@
+============================================================
+Full-frame re-analysis, task 53
+Exp:      /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315
+Src:      /work/home/mfischer/PyGVAMP_fftest (5f04ca6 + full-frame rerun scripts (uncommitted))
+Code:     e9488a1 2026-12-01 fix analysis on matplotlib >= 3.9: plt.cm.get_cmap was remov
+GPU:      NVIDIA GeForce RTX 3080 Ti, 12288 MiB
+Node:     gpu012.service   Job: 2181756   Attempt: 0
+Start:    Mi 2. Dez 12:50:49 CET 2026
+============================================================
+
+### /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315: 1 analyses, 0 without a model
+  todo: lag0.001ns_6states <- /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/training/lag0.001ns_6states/20260724_233322/models/best_model.pt
+Found 3 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-2-250ns-nowater.xtc
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-0-250ns-nowater.xtc
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-1-250ns-nowater.xtc
+Linked cache vampnet_data_d448648c_lag0.001_nn5_str1_cont.pkl -> vampnet_data_5622025a_lag0.001_nn5_str1_cont.pkl (moved trajectory paths)
+Model loaded to cuda (type: RevVAMPNet)
+
+Loaded model: RevVAMPNet
+Total parameters: 4202
+
+Model component overview:
+Embedding type: NoneType
+Encoder type: SchNetEncoderNoEmbedV2
+Classifier type: SoftmaxMLP
+Found 3 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-2-250ns-nowater.xtc
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-0-250ns-nowater.xtc
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-1-250ns-nowater.xtc
+Creating dataset...
+Loading dataset from cache: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/cache/vampnet_data_5622025a_lag0.001_nn5_str1_cont.pkl
+Successfully loaded dataset from cache: 750000 frames, 10 atoms
+Using user-specified timestep: 0.001 ns (1.000 ps)
+Trajectory timestep: 1.000 ps
+Effective timestep with stride 1: 1.000 ps
+Lag time: 0.001 ns (1.0 ps, 1 frames)
+Subsampling 750000 → 50000 frames for analysis as 47 contiguous blocks (block length 1000 frames, longest kinetic lag 8 frames)
+Dataset created with 50000 frames for analysis
+Analysis complete. Results saved to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states
+State probabilities shape: (50000, 6)
+Embeddings shape: (50000, 8)
+Number of edge attention arrays: 50000
+Number of edge index arrays: 50000
+Number of samples processed: 50000
+Using user-specified timestep: 0.001 ns (1.000 ps)
+Trajectory timestep: 1.000 ps
+Effective timestep with stride 1: 1.000 ps
+Lag time: 0.001 ns (1.0 ps, 1 frames)
+
+Kinetics inference on 750000 frames (1 contiguous segments)...
+Using user-specified timestep: 0.001 ns (1.000 ps)
+Trajectory timestep: 1.000 ps
+Effective timestep with stride 1: 1.000 ps
+Lag time: 0.001 ns (1.0 ps, 1 frames)
+Calculating transition matrix with lag time 0.001 ns
+Effective timestep: 0.001 ns
+Lag frames: 1
+Transition counts:
+[[2.11370e+04 1.70000e+01 2.00000e+01 7.90000e+01 3.80000e+01 1.00000e+01]
+ [2.80000e+01 1.37245e+05 2.06100e+03 2.91370e+04 0.00000e+00 7.00000e+02]
+ [2.10000e+01 2.05300e+03 2.48318e+05 3.69000e+02 1.00000e+00 4.84480e+04]
+ [7.30000e+01 2.91860e+04 3.45000e+02 4.49190e+04 0.00000e+00 1.17300e+03]
+ [3.40000e+01 2.00000e+00 2.00000e+00 0.00000e+00 1.07800e+03 4.00000e+00]
+ [8.00000e+00 6.68000e+02 4.84650e+04 1.19100e+03 3.00000e+00 1.33166e+05]]
+Transition matrix shape: (6, 6)
+Learned stationary distribution: [0.16666667 0.16666667 0.16666667 0.16666667 0.16666667 0.16666667]
+Max |learned_K - count_K|: 0.569923
+Calculating transition matrix with lag time 0.001 ns
+Effective timestep: 0.001 ns
+Lag frames: 1
+Transition counts:
+[[2.11370e+04 1.70000e+01 2.00000e+01 7.90000e+01 3.80000e+01 1.00000e+01]
+ [2.80000e+01 1.37245e+05 2.06100e+03 2.91370e+04 0.00000e+00 7.00000e+02]
+ [2.10000e+01 2.05300e+03 2.48318e+05 3.69000e+02 1.00000e+00 4.84480e+04]
+ [7.30000e+01 2.91860e+04 3.45000e+02 4.49190e+04 0.00000e+00 1.17300e+03]
+ [3.40000e+01 2.00000e+00 2.00000e+00 0.00000e+00 1.07800e+03 4.00000e+00]
+ [8.00000e+00 6.68000e+02 4.84650e+04 1.19100e+03 3.00000e+00 1.33166e+05]]
+Transition matrix shape: (6, 6)
+Saved all transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_transition_matrix_all_lag0.001ns.png
+Saved all transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_transition_matrix_all_lag0.001ns.csv
+Saved no_self transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_transition_matrix_no_self_lag0.001ns.png
+Saved no_self transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_transition_matrix_no_self_lag0.001ns.csv
+
+============================================================
+STATE QUALITY DIAGNOSTICS
+============================================================
+State Reduction Diagnostics (original: 6 states)
+============================================================
+
+Eigenvalue gap suggests: 2 states
+  Eigenvalues: [1.    , 0.3069, 0.3069, 0.3069, 0.3069, 0.3069]
+  Gap ratios:  [3.259, 1.   , 1.   , 1.   , 1.   ]
+
+Underpopulated states: [4]
+  Populations: [0.0284, 0.2256, 0.3989, 0.1009, 0.0015, 0.2447]
+  Entropy:     1.389 (max=1.792)
+
+Merge groups (JSD-based): none
+
+Effective n_states: 5
+Confidence: low
+Recommendation: retrain
+
+Recommendation: RETRAIN with ~5 states (reduction from 6).
+Diagnostic report saved to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_diagnostics.json
+Saved eigenvalue spectrum to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_eigenvalue_spectrum.png
+Saved JSD heatmap to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_jsd_heatmap.png
+Saved diagnostic summary to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_diagnostic_summary.png
+Diagnostic plots saved.
+Calculating state attention maps for 6 states...
+
+State populations:
+State 1: 3.77%
+State 2: 21.87%
+State 3: 39.44%
+State 4: 9.71%
+State 5: 0.24%
+State 6: 24.96%
+Saved state attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_attention_maps.npy
+Saved state populations to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_populations.npy
+Saved state counts to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_counts.txt
+Saved state 3 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_3_attention.png
+Saved state 6 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_6_attention.png
+Saved state 2 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_2_attention.png
+Saved state 4 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_4_attention.png
+Saved state 1 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_1_attention.png
+Saved state 5 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_5_attention.png
+Saved combined attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_all_states_attention.png
+Processing attention maps: 6 states, 10 selected atoms
+Selected 10 atoms using selection: 'not element H'
+Aggregating 10 atoms to 3 residues
+Saved residue attention plot to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_residue_attention_target.png
+Attention analysis complete
+Generating state structures
+Found 3 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-2-250ns-nowater.xtc
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-0-250ns-nowater.xtc
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-1-250ns-nowater.xtc
+Found 3 trajectory files matching 'alanine-dipeptide-*-250ns-nowater.xtc' under /work/home/mfischer/pygv_data/alanine/ (recursive)
+Total trajectory files found: 3
+Applying selection 'protein': 22 atoms
+Found probabilities for 50000 frames with 6 states
+Processing trajectories with stride 1...
+Original frames: 50000, Strided frames: 50000
+Loading trajectories...
+Combining trajectories...
+Combined trajectory has 750000 frames
+Warning: Fewer probability entries (50000) than trajectory frames (750000)
+
+State assignment statistics (from most probable state):
+State 1: 1885 frames (3.77%)
+State 2: 10934 frames (21.87%)
+State 3: 19722 frames (39.44%)
+State 4: 4857 frames (9.71%)
+State 5: 120 frames (0.24%)
+State 6: 12482 frames (24.96%)
+
+Processing states...
+Found 50000 frames for state 1 with probability >= 0.0
+State 1: Saved average structure and 10 representative structures
+Found 50000 frames for state 2 with probability >= 0.0
+State 2: Saved average structure and 10 representative structures
+Found 50000 frames for state 3 with probability >= 0.0
+State 3: Saved average structure and 10 representative structures
+Found 50000 frames for state 4 with probability >= 0.0
+State 4: Saved average structure and 10 representative structures
+Found 50000 frames for state 5 with probability >= 0.0
+State 5: Saved average structure and 10 representative structures
+Found 50000 frames for state 6 with probability >= 0.0
+State 6: Saved average structure and 10 representative structures
+Summary saved to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_structures_summary.txt
+WARNING: Could not import PyMOL Python module.
+Will attempt to run PyMOL via command line instead.
+Using command-line approach for PyMOL visualization
+Created PyMOL script at /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_pymol_script.py
+PyMOL not found (no 'pymol' module, no executable on PATH, no --pymol); skipping ensemble images.
+To render them later, run: pymol -qc /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_pymol_script.py
+Visualization process completed
+Representative state structures generated
+Processing state 1 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_1_frame_6505_rmsd_0.066_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_1_frame_6505_rmsd_0.066_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_2_frame_6976_rmsd_0.066_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_2_frame_6976_rmsd_0.066_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_3_frame_6510_rmsd_0.071_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_3_frame_6510_rmsd_0.071_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_4_frame_38034_rmsd_0.075_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_4_frame_38034_rmsd_0.075_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_5_frame_41029_rmsd_0.077_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_5_frame_41029_rmsd_0.077_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_6_frame_41001_rmsd_0.086_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_6_frame_41001_rmsd_0.086_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_7_frame_6165_rmsd_0.093_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_7_frame_6165_rmsd_0.093_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_8_frame_6353_rmsd_0.094_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_8_frame_6353_rmsd_0.094_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_9_frame_6329_rmsd_0.102_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_9_frame_6329_rmsd_0.102_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_10_frame_38619_rmsd_0.107_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_rank_10_frame_38619_rmsd_0.107_prob_1.000_attention_view.pml
+Processing state 2 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_1_frame_48057_rmsd_0.064_prob_0.993_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_1_frame_48057_rmsd_0.064_prob_0.993_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_2_frame_40838_rmsd_0.070_prob_0.993_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_2_frame_40838_rmsd_0.070_prob_0.993_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_3_frame_31629_rmsd_0.071_prob_0.993_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_3_frame_31629_rmsd_0.071_prob_0.993_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_4_frame_36683_rmsd_0.075_prob_0.994_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_4_frame_36683_rmsd_0.075_prob_0.994_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_5_frame_48769_rmsd_0.085_prob_0.993_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_5_frame_48769_rmsd_0.085_prob_0.993_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_6_frame_12562_rmsd_0.089_prob_0.993_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_6_frame_12562_rmsd_0.089_prob_0.993_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_7_frame_10085_rmsd_0.090_prob_0.993_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_7_frame_10085_rmsd_0.090_prob_0.993_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_8_frame_39484_rmsd_0.093_prob_0.993_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_8_frame_39484_rmsd_0.093_prob_0.993_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_9_frame_45976_rmsd_0.094_prob_0.993_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_9_frame_45976_rmsd_0.094_prob_0.993_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_10_frame_11853_rmsd_0.105_prob_0.993_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_rank_10_frame_11853_rmsd_0.105_prob_0.993_attention_view.pml
+Processing state 3 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_1_frame_30307_rmsd_0.060_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_1_frame_30307_rmsd_0.060_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_2_frame_12223_rmsd_0.062_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_2_frame_12223_rmsd_0.062_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_3_frame_33193_rmsd_0.071_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_3_frame_33193_rmsd_0.071_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_4_frame_15472_rmsd_0.079_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_4_frame_15472_rmsd_0.079_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_5_frame_33968_rmsd_0.083_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_5_frame_33968_rmsd_0.083_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_6_frame_1519_rmsd_0.085_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_6_frame_1519_rmsd_0.085_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_7_frame_22559_rmsd_0.102_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_7_frame_22559_rmsd_0.102_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_8_frame_36255_rmsd_0.102_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_8_frame_36255_rmsd_0.102_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_9_frame_37539_rmsd_0.110_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_9_frame_37539_rmsd_0.110_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_10_frame_43065_rmsd_0.110_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_rank_10_frame_43065_rmsd_0.110_prob_0.999_attention_view.pml
+Processing state 4 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_1_frame_46533_rmsd_0.049_prob_0.996_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_1_frame_46533_rmsd_0.049_prob_0.996_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_2_frame_30498_rmsd_0.056_prob_0.997_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_2_frame_30498_rmsd_0.056_prob_0.997_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_3_frame_46472_rmsd_0.057_prob_0.997_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_3_frame_46472_rmsd_0.057_prob_0.997_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_4_frame_25381_rmsd_0.058_prob_0.996_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_4_frame_25381_rmsd_0.058_prob_0.996_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_5_frame_29898_rmsd_0.061_prob_0.996_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_5_frame_29898_rmsd_0.061_prob_0.996_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_6_frame_10864_rmsd_0.065_prob_0.997_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_6_frame_10864_rmsd_0.065_prob_0.997_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_7_frame_39088_rmsd_0.065_prob_0.996_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_7_frame_39088_rmsd_0.065_prob_0.996_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_8_frame_23005_rmsd_0.083_prob_0.996_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_8_frame_23005_rmsd_0.083_prob_0.996_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_9_frame_25390_rmsd_0.086_prob_0.996_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_9_frame_25390_rmsd_0.086_prob_0.996_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_10_frame_26734_rmsd_0.114_prob_0.996_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_rank_10_frame_26734_rmsd_0.114_prob_0.996_attention_view.pml
+Processing state 5 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_1_frame_38309_rmsd_0.059_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_1_frame_38309_rmsd_0.059_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_2_frame_38445_rmsd_0.062_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_2_frame_38445_rmsd_0.062_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_3_frame_38462_rmsd_0.070_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_3_frame_38462_rmsd_0.070_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_4_frame_38349_rmsd_0.074_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_4_frame_38349_rmsd_0.074_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_5_frame_38346_rmsd_0.075_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_5_frame_38346_rmsd_0.075_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_6_frame_38312_rmsd_0.076_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_6_frame_38312_rmsd_0.076_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_7_frame_38338_rmsd_0.077_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_7_frame_38338_rmsd_0.077_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_8_frame_38323_rmsd_0.084_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_8_frame_38323_rmsd_0.084_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_9_frame_38456_rmsd_0.089_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_9_frame_38456_rmsd_0.089_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_10_frame_41151_rmsd_0.126_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_rank_10_frame_41151_rmsd_0.126_prob_1.000_attention_view.pml
+Processing state 6 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_1_frame_2158_rmsd_0.069_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_1_frame_2158_rmsd_0.069_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_2_frame_42885_rmsd_0.070_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_2_frame_42885_rmsd_0.070_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_3_frame_42060_rmsd_0.072_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_3_frame_42060_rmsd_0.072_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_4_frame_28453_rmsd_0.075_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_4_frame_28453_rmsd_0.075_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_5_frame_17537_rmsd_0.079_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_5_frame_17537_rmsd_0.079_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_6_frame_5138_rmsd_0.082_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_6_frame_5138_rmsd_0.082_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_7_frame_45021_rmsd_0.090_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_7_frame_45021_rmsd_0.090_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_8_frame_23621_rmsd_0.102_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_8_frame_23621_rmsd_0.102_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_9_frame_4048_rmsd_0.106_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_9_frame_4048_rmsd_0.106_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_10_frame_45158_rmsd_0.106_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_rank_10_frame_45158_rmsd_0.106_prob_0.999_attention_view.pml
+WARNING: Could not import PyMOL Python API.
+Will create PyMOL script files instead that you can run manually.
+Processing state 1 with attention coloring...
+Generated PyMOL script for state 1: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1_attention/alanine_state_1_attention_view.pml
+Processing state 2 with attention coloring...
+Generated PyMOL script for state 2: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2_attention/alanine_state_2_attention_view.pml
+Processing state 3 with attention coloring...
+Generated PyMOL script for state 3: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3_attention/alanine_state_3_attention_view.pml
+Processing state 4 with attention coloring...
+Generated PyMOL script for state 4: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4_attention/alanine_state_4_attention_view.pml
+Processing state 5 with attention coloring...
+Generated PyMOL script for state 5: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5_attention/alanine_state_5_attention_view.pml
+Processing state 6 with attention coloring...
+Generated PyMOL script for state 6: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6_attention/alanine_state_6_attention_view.pml
+Created master PyMOL script: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_run_all_attention_visualizations.pml
+To visualize all states, run PyMOL and execute:
+    @/work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_run_all_attention_visualizations.pml
+Attention-colored visualizations generated
+Calculating transition matrix with lag time 0.001 ns
+Effective timestep: 0.001 ns
+Lag frames: 1
+Transition counts:
+[[2.11370e+04 1.70000e+01 2.00000e+01 7.90000e+01 3.80000e+01 1.00000e+01]
+ [2.80000e+01 1.37245e+05 2.06100e+03 2.91370e+04 0.00000e+00 7.00000e+02]
+ [2.10000e+01 2.05300e+03 2.48318e+05 3.69000e+02 1.00000e+00 4.84480e+04]
+ [7.30000e+01 2.91860e+04 3.45000e+02 4.49190e+04 0.00000e+00 1.17300e+03]
+ [3.40000e+01 2.00000e+00 2.00000e+00 0.00000e+00 1.07800e+03 4.00000e+00]
+ [8.00000e+00 6.68000e+02 4.84650e+04 1.19100e+03 3.00000e+00 1.33166e+05]]
+Transition matrix shape: (6, 6)
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_1/images/alanine_state_1_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_2/images/alanine_state_2_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_3/images/alanine_state_3_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_4/images/alanine_state_4_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_5/images/alanine_state_5_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/state_6/images/alanine_state_6_iso.png
+Saved state network plot to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/alanine_state_network_lag0.001.png with 6 non-empty states.
+Original states included: S1, S2, S3, S4, S5, S6
+State network plotted
+
+Running implied timescales analysis...
+Analyzing implied timescales for alanine with lag times: [0.001, 0.002, 0.003, 0.004, 0.005] ns
+Calculating ITS for 6 states with 5 lag times
+Trajectory timestep: 0.001 ns, Stride: 1, Effective timestep: 0.001 ns
+Lag time 0.001 ns corresponds to 1 frames
+Lag time 0.002 ns corresponds to 2 frames
+Lag time 0.003 ns corresponds to 3 frames
+Lag time 0.004 ns corresponds to 4 frames
+Lag time 0.005 ns corresponds to 5 frames
+Saved ITS data to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/implied_timescales/alanine_its_data.npz
+Saved implied timescales plot to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/implied_timescales/alanine_implied_timescales.png
+Saved ITS summary to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/implied_timescales/alanine_its_summary.txt
+
+Running Chapman-Kolmogorov test...
+Trajectory timestep: 0.001 ns
+Stride: 1
+Effective timestep: 0.001 ns
+
+Running Chapman-Kolmogorov test with lag time 0.001 ns...
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/chapman_kolmogorov/alanine_ck_test_lag0.001ns.png
+Lag time 0.001 ns: MSE = 0.0001, MAE = 0.0052
+
+Running Chapman-Kolmogorov test with lag time 0.002 ns...
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/chapman_kolmogorov/alanine_ck_test_lag0.002ns.png
+Lag time 0.002 ns: MSE = 0.0000, MAE = 0.0025
+
+Saved lag time comparison plot to /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states/chapman_kolmogorov/alanine_ck_test_comparison.png
+
+Generating merged interactive report...
+  Residue mapping: 3 training residues → resSeq values
+Found 3 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-2-250ns-nowater.xtc
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-0-250ns-nowater.xtc
+  - /work/home/mfischer/pygv_data/alanine/alanine-dipeptide-1-250ns-nowater.xtc
+  Large dataset (750000 est. frames) — loading with stride=150 (target ≤5000)
+  Loaded trajectory: 5001 frames, 10 atoms for per-frame structures.
+  Loading artifacts from lag0.001ns_6states...
+    Skipping — missing artifacts.
+  No timescales could be added — skipping report generation.
+
+Results saved to: /work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_06/exp_alanine_20260724_233315/analysis_fullframe/lag0.001ns_6states
+  OK lag0.001ns_6states in 223.7 s; slowest ITS (ns): [0.18214181848294236, 0.3215365501373808, 0.43559503996797755, 0.5263388087283799, 0.601555205970382]
+Finished: Mi 2. Dez 12:54:43 CET 2026  exit 0

@@ -1,0 +1,67 @@
+State structure analysis for villin
+Total states: 4
+
+State 1:
+  - Frame count (max probability): 2402 (4.80%)
+State 2:
+  - Frame count (max probability): 11878 (23.76%)
+State 3:
+  - Frame count (max probability): 479 (0.96%)
+State 4:
+  - Frame count (max probability): 35241 (70.48%)
+  - High probability frames (>= 0.0): 10
+  - Average structure: villin_state_1_average.pdb
+  - Representative structures:
+    - villin_state_1_rank_1_frame_20758_rmsd_0.233_prob_0.996.pdb
+    - villin_state_1_rank_2_frame_20757_rmsd_0.235_prob_0.997.pdb
+    - villin_state_1_rank_3_frame_20736_rmsd_0.272_prob_0.998.pdb
+    - villin_state_1_rank_4_frame_20763_rmsd_0.272_prob_0.996.pdb
+    - villin_state_1_rank_5_frame_20722_rmsd_0.347_prob_0.997.pdb
+    - villin_state_1_rank_6_frame_24065_rmsd_0.568_prob_0.997.pdb
+    - villin_state_1_rank_7_frame_23361_rmsd_0.575_prob_0.997.pdb
+    - villin_state_1_rank_8_frame_23110_rmsd_0.591_prob_0.996.pdb
+    - villin_state_1_rank_9_frame_23276_rmsd_0.684_prob_0.997.pdb
+    - villin_state_1_rank_10_frame_23401_rmsd_0.734_prob_0.996.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: villin_state_2_average.pdb
+  - Representative structures:
+    - villin_state_2_rank_1_frame_39422_rmsd_0.412_prob_0.901.pdb
+    - villin_state_2_rank_2_frame_38860_rmsd_0.426_prob_0.898.pdb
+    - villin_state_2_rank_3_frame_12826_rmsd_0.520_prob_0.899.pdb
+    - villin_state_2_rank_4_frame_18457_rmsd_0.524_prob_0.905.pdb
+    - villin_state_2_rank_5_frame_13184_rmsd_0.532_prob_0.903.pdb
+    - villin_state_2_rank_6_frame_18174_rmsd_0.568_prob_0.906.pdb
+    - villin_state_2_rank_7_frame_16191_rmsd_0.753_prob_0.899.pdb
+    - villin_state_2_rank_8_frame_6090_rmsd_0.783_prob_0.902.pdb
+    - villin_state_2_rank_9_frame_19185_rmsd_0.797_prob_0.898.pdb
+    - villin_state_2_rank_10_frame_5845_rmsd_1.099_prob_0.900.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: villin_state_3_average.pdb
+  - Representative structures:
+    - villin_state_3_rank_1_frame_19672_rmsd_0.262_prob_0.860.pdb
+    - villin_state_3_rank_2_frame_19903_rmsd_0.281_prob_0.861.pdb
+    - villin_state_3_rank_3_frame_19769_rmsd_0.286_prob_0.865.pdb
+    - villin_state_3_rank_4_frame_19809_rmsd_0.291_prob_0.861.pdb
+    - villin_state_3_rank_5_frame_19674_rmsd_0.292_prob_0.855.pdb
+    - villin_state_3_rank_6_frame_19705_rmsd_0.314_prob_0.857.pdb
+    - villin_state_3_rank_7_frame_19802_rmsd_0.320_prob_0.870.pdb
+    - villin_state_3_rank_8_frame_19904_rmsd_0.335_prob_0.886.pdb
+    - villin_state_3_rank_9_frame_19684_rmsd_0.401_prob_0.874.pdb
+    - villin_state_3_rank_10_frame_19717_rmsd_0.416_prob_0.879.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: villin_state_4_average.pdb
+  - Representative structures:
+    - villin_state_4_rank_1_frame_9703_rmsd_0.273_prob_0.998.pdb
+    - villin_state_4_rank_2_frame_12762_rmsd_0.301_prob_0.998.pdb
+    - villin_state_4_rank_3_frame_9704_rmsd_0.306_prob_0.998.pdb
+    - villin_state_4_rank_4_frame_47951_rmsd_0.357_prob_0.998.pdb
+    - villin_state_4_rank_5_frame_12764_rmsd_0.379_prob_0.998.pdb
+    - villin_state_4_rank_6_frame_45364_rmsd_0.596_prob_0.998.pdb
+    - villin_state_4_rank_7_frame_45365_rmsd_0.615_prob_0.998.pdb
+    - villin_state_4_rank_8_frame_4378_rmsd_0.643_prob_0.998.pdb
+    - villin_state_4_rank_9_frame_17282_rmsd_0.711_prob_0.998.pdb
+    - villin_state_4_rank_10_frame_28501_rmsd_0.790_prob_0.998.pdb
+

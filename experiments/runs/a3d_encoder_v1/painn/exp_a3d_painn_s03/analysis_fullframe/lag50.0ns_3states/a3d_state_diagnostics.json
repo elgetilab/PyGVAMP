@@ -1,0 +1,28 @@
+{
+  "diagnostics": {
+    "original_n_states": 3,
+    "effective_n_states": 2,
+    "eigenvalue_gap_suggestion": 2,
+    "eigenvalues": [
+      0.9999999999999999,
+      0.9885334990334543,
+      0.9876955529407841
+    ],
+    "gap_ratios": [
+      1.01159950672158,
+      1.0008483850010008
+    ],
+    "populations": [
+      0.5279469374478496,
+      0.46579643326874937,
+      0.006256629283400981
+    ],
+    "underpopulated_states": [
+      2
+    ],
+    "population_entropy": 0.7248495082162746,
+    "merge_groups": [],
+    "confidence": "high",
+    "recommendation": "retrain"
+  }
+}

@@ -1,0 +1,83 @@
+State structure analysis for trpcage
+Total states: 5
+
+State 1:
+  - Frame count (max probability): 5151 (10.30%)
+State 2:
+  - Frame count (max probability): 2305 (4.61%)
+State 3:
+  - Frame count (max probability): 867 (1.73%)
+State 4:
+  - Frame count (max probability): 35240 (70.48%)
+State 5:
+  - Frame count (max probability): 6437 (12.87%)
+  - High probability frames (>= 0.0): 10
+  - Average structure: trpcage_state_1_average.pdb
+  - Representative structures:
+    - trpcage_state_1_rank_1_frame_5472_rmsd_0.207_prob_0.999.pdb
+    - trpcage_state_1_rank_2_frame_5475_rmsd_0.218_prob_0.998.pdb
+    - trpcage_state_1_rank_3_frame_5017_rmsd_0.225_prob_0.998.pdb
+    - trpcage_state_1_rank_4_frame_5370_rmsd_0.268_prob_0.998.pdb
+    - trpcage_state_1_rank_5_frame_5368_rmsd_0.270_prob_0.998.pdb
+    - trpcage_state_1_rank_6_frame_39985_rmsd_0.403_prob_0.998.pdb
+    - trpcage_state_1_rank_7_frame_41643_rmsd_0.411_prob_0.998.pdb
+    - trpcage_state_1_rank_8_frame_28758_rmsd_0.478_prob_0.998.pdb
+    - trpcage_state_1_rank_9_frame_42477_rmsd_0.520_prob_0.998.pdb
+    - trpcage_state_1_rank_10_frame_41942_rmsd_0.602_prob_0.998.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: trpcage_state_2_average.pdb
+  - Representative structures:
+    - trpcage_state_2_rank_1_frame_31205_rmsd_0.349_prob_0.995.pdb
+    - trpcage_state_2_rank_2_frame_13069_rmsd_0.369_prob_0.995.pdb
+    - trpcage_state_2_rank_3_frame_31164_rmsd_0.380_prob_0.995.pdb
+    - trpcage_state_2_rank_4_frame_30936_rmsd_0.438_prob_0.995.pdb
+    - trpcage_state_2_rank_5_frame_30712_rmsd_0.450_prob_0.995.pdb
+    - trpcage_state_2_rank_6_frame_30941_rmsd_0.459_prob_0.995.pdb
+    - trpcage_state_2_rank_7_frame_30408_rmsd_0.497_prob_0.995.pdb
+    - trpcage_state_2_rank_8_frame_30686_rmsd_0.544_prob_0.995.pdb
+    - trpcage_state_2_rank_9_frame_30959_rmsd_0.544_prob_0.995.pdb
+    - trpcage_state_2_rank_10_frame_30811_rmsd_0.708_prob_0.995.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: trpcage_state_3_average.pdb
+  - Representative structures:
+    - trpcage_state_3_rank_1_frame_33860_rmsd_0.063_prob_0.959.pdb
+    - trpcage_state_3_rank_2_frame_33791_rmsd_0.076_prob_0.960.pdb
+    - trpcage_state_3_rank_3_frame_33802_rmsd_0.078_prob_0.959.pdb
+    - trpcage_state_3_rank_4_frame_33845_rmsd_0.080_prob_0.959.pdb
+    - trpcage_state_3_rank_5_frame_34335_rmsd_0.083_prob_0.958.pdb
+    - trpcage_state_3_rank_6_frame_33915_rmsd_0.083_prob_0.959.pdb
+    - trpcage_state_3_rank_7_frame_33929_rmsd_0.088_prob_0.960.pdb
+    - trpcage_state_3_rank_8_frame_33853_rmsd_0.098_prob_0.958.pdb
+    - trpcage_state_3_rank_9_frame_34153_rmsd_0.149_prob_0.961.pdb
+    - trpcage_state_3_rank_10_frame_33603_rmsd_0.157_prob_0.959.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: trpcage_state_4_average.pdb
+  - Representative structures:
+    - trpcage_state_4_rank_1_frame_2959_rmsd_0.247_prob_1.000.pdb
+    - trpcage_state_4_rank_2_frame_2896_rmsd_0.306_prob_1.000.pdb
+    - trpcage_state_4_rank_3_frame_41367_rmsd_0.326_prob_1.000.pdb
+    - trpcage_state_4_rank_4_frame_2890_rmsd_0.340_prob_1.000.pdb
+    - trpcage_state_4_rank_5_frame_40915_rmsd_0.356_prob_1.000.pdb
+    - trpcage_state_4_rank_6_frame_36404_rmsd_0.365_prob_1.000.pdb
+    - trpcage_state_4_rank_7_frame_45916_rmsd_0.391_prob_1.000.pdb
+    - trpcage_state_4_rank_8_frame_1071_rmsd_0.437_prob_1.000.pdb
+    - trpcage_state_4_rank_9_frame_33170_rmsd_0.458_prob_1.000.pdb
+    - trpcage_state_4_rank_10_frame_41479_rmsd_0.469_prob_1.000.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: trpcage_state_5_average.pdb
+  - Representative structures:
+    - trpcage_state_5_rank_1_frame_24806_rmsd_0.358_prob_0.944.pdb
+    - trpcage_state_5_rank_2_frame_15723_rmsd_0.368_prob_0.943.pdb
+    - trpcage_state_5_rank_3_frame_15609_rmsd_0.424_prob_0.943.pdb
+    - trpcage_state_5_rank_4_frame_25177_rmsd_0.456_prob_0.943.pdb
+    - trpcage_state_5_rank_5_frame_25307_rmsd_0.467_prob_0.944.pdb
+    - trpcage_state_5_rank_6_frame_8956_rmsd_0.476_prob_0.942.pdb
+    - trpcage_state_5_rank_7_frame_15646_rmsd_0.489_prob_0.942.pdb
+    - trpcage_state_5_rank_8_frame_15647_rmsd_0.490_prob_0.942.pdb
+    - trpcage_state_5_rank_9_frame_24760_rmsd_0.566_prob_0.944.pdb
+    - trpcage_state_5_rank_10_frame_25311_rmsd_0.578_prob_0.943.pdb
+

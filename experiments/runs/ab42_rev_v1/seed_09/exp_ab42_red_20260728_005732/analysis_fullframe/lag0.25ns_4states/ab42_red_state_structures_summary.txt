@@ -1,0 +1,67 @@
+State structure analysis for ab42_red
+Total states: 4
+
+State 1:
+  - Frame count (max probability): 25943 (51.89%)
+State 2:
+  - Frame count (max probability): 6539 (13.08%)
+State 3:
+  - Frame count (max probability): 7079 (14.16%)
+State 4:
+  - Frame count (max probability): 10439 (20.88%)
+  - High probability frames (>= 0.0): 10
+  - Average structure: ab42_red_state_1_average.pdb
+  - Representative structures:
+    - ab42_red_state_1_rank_1_frame_10304_rmsd_0.690_prob_1.000.pdb
+    - ab42_red_state_1_rank_2_frame_10312_rmsd_0.708_prob_1.000.pdb
+    - ab42_red_state_1_rank_3_frame_10306_rmsd_0.712_prob_1.000.pdb
+    - ab42_red_state_1_rank_4_frame_5970_rmsd_0.714_prob_1.000.pdb
+    - ab42_red_state_1_rank_5_frame_10314_rmsd_0.732_prob_1.000.pdb
+    - ab42_red_state_1_rank_6_frame_10300_rmsd_0.734_prob_1.000.pdb
+    - ab42_red_state_1_rank_7_frame_192_rmsd_0.746_prob_1.000.pdb
+    - ab42_red_state_1_rank_8_frame_10315_rmsd_0.750_prob_1.000.pdb
+    - ab42_red_state_1_rank_9_frame_10308_rmsd_0.756_prob_1.000.pdb
+    - ab42_red_state_1_rank_10_frame_5975_rmsd_0.758_prob_1.000.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: ab42_red_state_2_average.pdb
+  - Representative structures:
+    - ab42_red_state_2_rank_1_frame_5625_rmsd_0.229_prob_1.000.pdb
+    - ab42_red_state_2_rank_2_frame_5627_rmsd_0.231_prob_1.000.pdb
+    - ab42_red_state_2_rank_3_frame_5620_rmsd_0.232_prob_1.000.pdb
+    - ab42_red_state_2_rank_4_frame_5622_rmsd_0.243_prob_1.000.pdb
+    - ab42_red_state_2_rank_5_frame_5621_rmsd_0.269_prob_1.000.pdb
+    - ab42_red_state_2_rank_6_frame_5626_rmsd_0.286_prob_1.000.pdb
+    - ab42_red_state_2_rank_7_frame_5624_rmsd_0.310_prob_1.000.pdb
+    - ab42_red_state_2_rank_8_frame_5623_rmsd_0.315_prob_1.000.pdb
+    - ab42_red_state_2_rank_9_frame_5628_rmsd_0.422_prob_1.000.pdb
+    - ab42_red_state_2_rank_10_frame_5599_rmsd_0.478_prob_1.000.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: ab42_red_state_3_average.pdb
+  - Representative structures:
+    - ab42_red_state_3_rank_1_frame_618_rmsd_0.144_prob_1.000.pdb
+    - ab42_red_state_3_rank_2_frame_615_rmsd_0.150_prob_1.000.pdb
+    - ab42_red_state_3_rank_3_frame_612_rmsd_0.171_prob_1.000.pdb
+    - ab42_red_state_3_rank_4_frame_617_rmsd_0.193_prob_1.000.pdb
+    - ab42_red_state_3_rank_5_frame_611_rmsd_0.202_prob_1.000.pdb
+    - ab42_red_state_3_rank_6_frame_614_rmsd_0.209_prob_1.000.pdb
+    - ab42_red_state_3_rank_7_frame_619_rmsd_0.212_prob_1.000.pdb
+    - ab42_red_state_3_rank_8_frame_613_rmsd_0.225_prob_1.000.pdb
+    - ab42_red_state_3_rank_9_frame_616_rmsd_0.249_prob_1.000.pdb
+    - ab42_red_state_3_rank_10_frame_620_rmsd_0.315_prob_1.000.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: ab42_red_state_4_average.pdb
+  - Representative structures:
+    - ab42_red_state_4_rank_1_frame_401_rmsd_0.220_prob_1.000.pdb
+    - ab42_red_state_4_rank_2_frame_408_rmsd_0.299_prob_1.000.pdb
+    - ab42_red_state_4_rank_3_frame_410_rmsd_0.309_prob_1.000.pdb
+    - ab42_red_state_4_rank_4_frame_396_rmsd_0.310_prob_1.000.pdb
+    - ab42_red_state_4_rank_5_frame_397_rmsd_0.311_prob_1.000.pdb
+    - ab42_red_state_4_rank_6_frame_400_rmsd_0.316_prob_1.000.pdb
+    - ab42_red_state_4_rank_7_frame_407_rmsd_0.390_prob_1.000.pdb
+    - ab42_red_state_4_rank_8_frame_415_rmsd_0.400_prob_1.000.pdb
+    - ab42_red_state_4_rank_9_frame_405_rmsd_0.437_prob_1.000.pdb
+    - ab42_red_state_4_rank_10_frame_412_rmsd_0.439_prob_1.000.pdb
+

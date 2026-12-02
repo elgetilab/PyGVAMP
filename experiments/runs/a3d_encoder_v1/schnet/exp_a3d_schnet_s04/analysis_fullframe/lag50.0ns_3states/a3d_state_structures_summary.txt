@@ -1,0 +1,51 @@
+State structure analysis for a3d
+Total states: 3
+
+State 1:
+  - Frame count (max probability): 0 (0.00%)
+State 2:
+  - Frame count (max probability): 2302 (46.04%)
+State 3:
+  - Frame count (max probability): 2698 (53.96%)
+  - High probability frames (>= 0.0): 10
+  - Average structure: a3d_state_1_average.pdb
+  - Representative structures:
+    - a3d_state_1_rank_1_frame_38700_rmsd_0.153_prob_0.022.pdb
+    - a3d_state_1_rank_2_frame_37830_rmsd_0.165_prob_0.009.pdb
+    - a3d_state_1_rank_3_frame_37080_rmsd_0.167_prob_0.005.pdb
+    - a3d_state_1_rank_4_frame_1340_rmsd_0.178_prob_0.005.pdb
+    - a3d_state_1_rank_5_frame_7970_rmsd_0.208_prob_0.005.pdb
+    - a3d_state_1_rank_6_frame_34510_rmsd_0.208_prob_0.005.pdb
+    - a3d_state_1_rank_7_frame_7680_rmsd_0.211_prob_0.038.pdb
+    - a3d_state_1_rank_8_frame_8240_rmsd_0.214_prob_0.018.pdb
+    - a3d_state_1_rank_9_frame_34570_rmsd_0.217_prob_0.005.pdb
+    - a3d_state_1_rank_10_frame_47280_rmsd_0.258_prob_0.004.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: a3d_state_2_average.pdb
+  - Representative structures:
+    - a3d_state_2_rank_1_frame_30300_rmsd_0.121_prob_0.999.pdb
+    - a3d_state_2_rank_2_frame_6660_rmsd_0.173_prob_0.999.pdb
+    - a3d_state_2_rank_3_frame_5260_rmsd_0.173_prob_0.999.pdb
+    - a3d_state_2_rank_4_frame_18010_rmsd_0.202_prob_0.999.pdb
+    - a3d_state_2_rank_5_frame_12800_rmsd_0.214_prob_0.999.pdb
+    - a3d_state_2_rank_6_frame_12810_rmsd_0.214_prob_0.999.pdb
+    - a3d_state_2_rank_7_frame_29150_rmsd_0.229_prob_0.999.pdb
+    - a3d_state_2_rank_8_frame_7470_rmsd_0.232_prob_0.999.pdb
+    - a3d_state_2_rank_9_frame_8940_rmsd_0.278_prob_0.999.pdb
+    - a3d_state_2_rank_10_frame_9000_rmsd_0.286_prob_0.999.pdb
+
+  - High probability frames (>= 0.0): 10
+  - Average structure: a3d_state_3_average.pdb
+  - Representative structures:
+    - a3d_state_3_rank_1_frame_24350_rmsd_0.152_prob_0.984.pdb
+    - a3d_state_3_rank_2_frame_600_rmsd_0.163_prob_0.984.pdb
+    - a3d_state_3_rank_3_frame_960_rmsd_0.179_prob_0.984.pdb
+    - a3d_state_3_rank_4_frame_660_rmsd_0.182_prob_0.985.pdb
+    - a3d_state_3_rank_5_frame_850_rmsd_0.189_prob_0.984.pdb
+    - a3d_state_3_rank_6_frame_35840_rmsd_0.190_prob_0.985.pdb
+    - a3d_state_3_rank_7_frame_27070_rmsd_0.197_prob_0.984.pdb
+    - a3d_state_3_rank_8_frame_33850_rmsd_0.214_prob_0.984.pdb
+    - a3d_state_3_rank_9_frame_28510_rmsd_0.228_prob_0.984.pdb
+    - a3d_state_3_rank_10_frame_43920_rmsd_0.264_prob_0.984.pdb
+

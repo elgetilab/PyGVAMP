@@ -1,0 +1,467 @@
+============================================================
+Full-frame re-analysis, task 15
+Exp:      /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05
+Src:      /work/home/mfischer/PyGVAMP_fftest (5f04ca6 + full-frame rerun scripts (uncommitted))
+Code:     e9488a1 2026-12-01 fix analysis on matplotlib >= 3.9: plt.cm.get_cmap was remov
+GPU:      NVIDIA GeForce RTX 3080 Ti, 12288 MiB
+Node:     gpu012.service   Job: 2181708   Attempt: 0
+Start:    Mi 2. Dez 10:31:41 CET 2026
+============================================================
+
+### /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05: 1 analyses, 0 without a model
+  todo: lag50.0ns_3states <- /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/training/lag50.0ns_3states/20260825_000201/models/best_model.pt
+Found 37 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-000.dcd
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-017.dcd
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-002.dcd
+  ... and 34 more
+Linked cache vampnet_data_54be1a21_lag50.0_nn10_str10_cont.pkl -> vampnet_data_71dca620_lag50.0_nn10_str10_cont.pkl (moved trajectory paths)
+Model loaded to cuda (type: VAMPNet)
+
+Loaded model: VAMPNet
+Total parameters: 40259
+
+Model component overview:
+Embedding type: NoneType
+Encoder type: SchNetEncoderNoEmbed
+Classifier type: SoftmaxMLP
+Found 37 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-000.dcd
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-017.dcd
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-002.dcd
+  ... and 34 more
+Creating dataset...
+Loading dataset from cache: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/cache/vampnet_data_71dca620_lag50.0_nn10_str10_cont.pkl
+Successfully loaded dataset from cache: 353545 frames, 73 atoms
+WARNING: 37 trajectory files are concatenated as ONE continuous trajectory (continuous=True, the default): each of the 36 file seams is treated as a single time step and time-lagged training pairs cross it. That is only correct if the files are consecutive segments of one run (e.g. DESRES .dcd chunks). If they are independent simulations, pass --no_continuous (config.continuous = False) so pairs stay inside each file.
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 10: 2000.000 ps
+Lag time: 50.000 ns (50000.0 ps, 25 frames)
+Subsampling 353545 → 50000 frames for analysis as 42 contiguous blocks (block length 1000 frames, longest kinetic lag 200 frames)
+Dataset created with 50000 frames for analysis
+Analysis complete. Results saved to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states
+State probabilities shape: (50000, 3)
+Embeddings shape: (50000, 16)
+Number of edge attention arrays: 50000
+Number of edge index arrays: 50000
+Number of samples processed: 50000
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 10: 2000.000 ps
+Lag time: 50.000 ns (50000.0 ps, 25 frames)
+
+Kinetics inference on 353545 frames (1 contiguous segments)...
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 10: 2000.000 ps
+Lag time: 50.000 ns (50000.0 ps, 25 frames)
+Calculating transition matrix with lag time 50.0 ns
+Effective timestep: 2.0 ns
+Lag frames: 25
+Transition counts:
+[[1.64608e+05 1.04600e+03 7.00000e+00]
+ [1.02600e+03 1.84598e+05 2.00000e+01]
+ [2.70000e+01 0.00000e+00 2.18800e+03]]
+Transition matrix shape: (3, 3)
+Calculating transition matrix with lag time 50.0 ns
+Effective timestep: 2.0 ns
+Lag frames: 25
+Transition counts:
+[[1.64608e+05 1.04600e+03 7.00000e+00]
+ [1.02600e+03 1.84598e+05 2.00000e+01]
+ [2.70000e+01 0.00000e+00 2.18800e+03]]
+Transition matrix shape: (3, 3)
+Saved all transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_transition_matrix_all_lag50.0ns.png
+Saved all transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_transition_matrix_all_lag50.0ns.csv
+Saved no_self transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_transition_matrix_no_self_lag50.0ns.png
+Saved no_self transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_transition_matrix_no_self_lag50.0ns.csv
+
+============================================================
+STATE QUALITY DIAGNOSTICS
+============================================================
+State Reduction Diagnostics (original: 3 states)
+============================================================
+
+Eigenvalue gap suggests: 2 states
+  Eigenvalues: [1.    , 0.9879, 0.9879]
+  Gap ratios:  [1.012, 1.   ]
+
+Underpopulated states: [2]
+  Populations: [0.4686, 0.5252, 0.0063]
+  Entropy:     0.725 (max=1.099)
+
+Merge groups (JSD-based): none
+
+Effective n_states: 2
+Confidence: high
+Recommendation: retrain
+
+Recommendation: RETRAIN with ~2 states (reduction from 3).
+Diagnostic report saved to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_state_diagnostics.json
+Saved eigenvalue spectrum to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_eigenvalue_spectrum.png
+Saved JSD heatmap to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_jsd_heatmap.png
+Saved diagnostic summary to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_diagnostic_summary.png
+Diagnostic plots saved.
+Calculating state attention maps for 3 states...
+
+State populations:
+State 1: 45.78%
+State 2: 54.22%
+State 3: 0.00%
+Saved state attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_state_attention_maps.npy
+Saved state populations to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_state_populations.npy
+Saved state counts to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_state_counts.txt
+Saved state 2 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_state_2_attention.png
+Saved state 1 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_state_1_attention.png
+Saved state 3 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_state_3_attention.png
+Saved combined attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_all_states_attention.png
+Processing attention maps: 3 states, 73 selected atoms
+Selected 73 atoms using selection: 'name CA'
+Using atom-level attention with residue labels for 73 atoms
+Saved residue attention plot to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_residue_attention_target.png
+Attention analysis complete
+Generating state structures
+Found 37 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-000.dcd
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-017.dcd
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-002.dcd
+  ... and 34 more
+Found 37 trajectory files matching '*.dcd' under /work/home/mfischer/pygv_data/a3d/ (recursive)
+Total trajectory files found: 37
+Applying selection 'protein': 73 atoms
+Found probabilities for 50000 frames with 3 states
+Processing trajectories with stride 10...
+Original frames: 50000, Strided frames: 5000
+Loading trajectories...
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcCombining trajectories...
+Combined trajectory has 353545 frames
+Warning: Fewer probability entries (5000) than trajectory frames (353545)
+
+State assignment statistics (from most probable state):
+State 1: 2294 frames (45.88%)
+State 2: 2706 frames (54.12%)
+State 3: 0 frames (0.00%)
+
+Processing states...
+Found 5000 frames for state 1 with probability >= 0.0
+State 1: Saved average structure and 10 representative structures
+Found 5000 frames for state 2 with probability >= 0.0
+State 2: Saved average structure and 10 representative structures
+Found 5000 frames for state 3 with probability >= 0.0
+State 3: Saved average structure and 10 representative structures
+Summary saved to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_state_structures_summary.txt
+WARNING: Could not import PyMOL Python module.
+Will attempt to run PyMOL via command line instead.
+Using command-line approach for PyMOL visualization
+Created PyMOL script at /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_pymol_script.py
+PyMOL not found (no 'pymol' module, no executable on PATH, no --pymol); skipping ensemble images.
+To render them later, run: pymol -qc /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_pymol_script.py
+Visualization process completed
+Representative state structures generated
+Processing state 1 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_1_frame_30210_rmsd_0.156_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_1_frame_30210_rmsd_0.156_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_2_frame_38480_rmsd_0.157_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_2_frame_38480_rmsd_0.157_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_3_frame_13220_rmsd_0.158_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_3_frame_13220_rmsd_0.158_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_4_frame_41100_rmsd_0.171_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_4_frame_41100_rmsd_0.171_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_5_frame_42980_rmsd_0.184_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_5_frame_42980_rmsd_0.184_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_6_frame_39970_rmsd_0.185_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_6_frame_39970_rmsd_0.185_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_7_frame_42040_rmsd_0.191_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_7_frame_42040_rmsd_0.191_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_8_frame_8860_rmsd_0.222_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_8_frame_8860_rmsd_0.222_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_9_frame_29030_rmsd_0.266_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_9_frame_29030_rmsd_0.266_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_10_frame_40730_rmsd_0.267_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_rank_10_frame_40730_rmsd_0.267_prob_1.000_attention_view.pml
+Processing state 2 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_1_frame_640_rmsd_0.123_prob_0.992_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_1_frame_640_rmsd_0.123_prob_0.992_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_2_frame_24590_rmsd_0.160_prob_0.992_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_2_frame_24590_rmsd_0.160_prob_0.992_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_3_frame_15200_rmsd_0.167_prob_0.992_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_3_frame_15200_rmsd_0.167_prob_0.992_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_4_frame_25550_rmsd_0.184_prob_0.992_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_4_frame_25550_rmsd_0.184_prob_0.992_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_5_frame_44330_rmsd_0.186_prob_0.992_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_5_frame_44330_rmsd_0.186_prob_0.992_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_6_frame_45460_rmsd_0.199_prob_0.992_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_6_frame_45460_rmsd_0.199_prob_0.992_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_7_frame_100_rmsd_0.217_prob_0.992_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_7_frame_100_rmsd_0.217_prob_0.992_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_8_frame_15790_rmsd_0.226_prob_0.992_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_8_frame_15790_rmsd_0.226_prob_0.992_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_9_frame_24280_rmsd_0.272_prob_0.992_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_9_frame_24280_rmsd_0.272_prob_0.992_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_10_frame_23090_rmsd_0.293_prob_0.992_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_rank_10_frame_23090_rmsd_0.293_prob_0.992_attention_view.pml
+Processing state 3 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_1_frame_2030_rmsd_0.179_prob_0.006_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_1_frame_2030_rmsd_0.179_prob_0.006_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_2_frame_12180_rmsd_0.181_prob_0.008_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_2_frame_12180_rmsd_0.181_prob_0.008_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_3_frame_33800_rmsd_0.193_prob_0.004_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_3_frame_33800_rmsd_0.193_prob_0.004_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_4_frame_8240_rmsd_0.196_prob_0.004_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_4_frame_8240_rmsd_0.196_prob_0.004_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_5_frame_16480_rmsd_0.199_prob_0.005_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_5_frame_16480_rmsd_0.199_prob_0.005_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_6_frame_2520_rmsd_0.200_prob_0.003_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_6_frame_2520_rmsd_0.200_prob_0.003_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_7_frame_45040_rmsd_0.239_prob_0.003_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_7_frame_45040_rmsd_0.239_prob_0.003_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_8_frame_49340_rmsd_0.260_prob_0.004_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_8_frame_49340_rmsd_0.260_prob_0.004_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_9_frame_26410_rmsd_0.268_prob_0.004_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_9_frame_26410_rmsd_0.268_prob_0.004_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_10_frame_24040_rmsd_0.294_prob_0.003_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_rank_10_frame_24040_rmsd_0.294_prob_0.003_attention_view.pml
+WARNING: Could not import PyMOL Python API.
+Will create PyMOL script files instead that you can run manually.
+Processing state 1 with attention coloring...
+Generated PyMOL script for state 1: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1_attention/a3d_state_1_attention_view.pml
+Processing state 2 with attention coloring...
+Generated PyMOL script for state 2: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2_attention/a3d_state_2_attention_view.pml
+Processing state 3 with attention coloring...
+Generated PyMOL script for state 3: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3_attention/a3d_state_3_attention_view.pml
+Created master PyMOL script: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_run_all_attention_visualizations.pml
+To visualize all states, run PyMOL and execute:
+    @/work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_run_all_attention_visualizations.pml
+Attention-colored visualizations generated
+Calculating transition matrix with lag time 50.0 ns
+Effective timestep: 2.0 ns
+Lag frames: 25
+Transition counts:
+[[1.64608e+05 1.04600e+03 7.00000e+00]
+ [1.02600e+03 1.84598e+05 2.00000e+01]
+ [2.70000e+01 0.00000e+00 2.18800e+03]]
+Transition matrix shape: (3, 3)
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_1/images/a3d_state_1_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_2/images/a3d_state_2_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/state_3/images/a3d_state_3_iso.png
+Saved state network plot to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/a3d_state_network_lag50.0.png with 3 non-empty states.
+Original states included: S1, S2, S3
+State network plotted
+
+Running implied timescales analysis...
+Analyzing implied timescales for a3d with lag times: [2.0, 30.0, 58.0, 84.0, 112.0, 140.0, 168.0, 194.0, 222.0, 250.0] ns
+Calculating ITS for 3 states with 10 lag times
+Trajectory timestep: 0.2 ns, Stride: 10, Effective timestep: 2.0 ns
+Lag time 2.0 ns corresponds to 1 frames
+Lag time 30.0 ns corresponds to 15 frames
+Lag time 58.0 ns corresponds to 29 frames
+Lag time 84.0 ns corresponds to 42 frames
+Lag time 112.0 ns corresponds to 56 frames
+Lag time 140.0 ns corresponds to 70 frames
+Lag time 168.0 ns corresponds to 84 frames
+Lag time 194.0 ns corresponds to 97 frames
+Lag time 222.0 ns corresponds to 111 frames
+Lag time 250.0 ns corresponds to 125 frames
+Saved ITS data to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/implied_timescales/a3d_its_data.npz
+Saved implied timescales plot to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/implied_timescales/a3d_implied_timescales.png
+Saved ITS summary to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/implied_timescales/a3d_its_summary.txt
+
+Running Chapman-Kolmogorov test...
+Trajectory timestep: 0.2 ns
+Stride: 10
+Effective timestep: 2.0 ns
+
+Running Chapman-Kolmogorov test with lag time 25.0 ns...
+Lag time 25.0 ns corresponds to 12 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/chapman_kolmogorov/a3d_ck_test_lag25.0ns.png
+Lag time 25.0 ns: MSE = 0.0000, MAE = 0.0009
+
+Running Chapman-Kolmogorov test with lag time 50.0 ns...
+Lag time 50.0 ns corresponds to 25 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/chapman_kolmogorov/a3d_ck_test_lag50.0ns.png
+Lag time 50.0 ns: MSE = 0.0000, MAE = 0.0008
+
+Running Chapman-Kolmogorov test with lag time 100.0 ns...
+Lag time 100.0 ns corresponds to 50 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/chapman_kolmogorov/a3d_ck_test_lag100.0ns.png
+Lag time 100.0 ns: MSE = 0.0000, MAE = 0.0015
+
+Saved lag time comparison plot to /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states/chapman_kolmogorov/a3d_ck_test_comparison.png
+
+Generating merged interactive report...
+  Residue mapping: 73 training residues → resSeq values
+Found 37 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-000.dcd
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-017.dcd
+  - /work/home/mfischer/pygv_data/a3d/A3D-0/A3D-0-c-alpha-002.dcd
+  ... and 34 more
+  Large dataset (370000 est. frames) — loading with stride=740 (target ≤5000)
+  Loaded trajectory: 4809 frames, 73 atoms for per-frame structures.
+  Loading artifacts from lag50.0ns_3states...
+    Skipping — missing artifacts.
+  No timescales could be added — skipping report generation.
+
+Results saved to: /work/home/mfischer/pygv_experiments/ff_rerun/a3d_encoder_v1/schnet/exp_a3d_schnet_s05/analysis_fullframe/lag50.0ns_3states
+  OK lag50.0ns_3states in 708.2 s; slowest ITS (ns): [1013.5400926145342, 5818.943306935252, 8069.4350318483675, 9104.361832568653, 9909.887445910068, 10548.080350638593, 11107.928642370047, 11631.02380707642, 12090.154032992552, 12469.421894153209]
+dplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+Finished: Mi 2. Dez 10:43:39 CET 2026  exit 0

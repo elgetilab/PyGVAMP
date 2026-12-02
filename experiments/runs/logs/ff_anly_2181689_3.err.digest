@@ -1,0 +1,3 @@
+/work/home/mfischer/PyGVAMP_fftest/pygv/pipe/analysis.py:133: UserWarning: 37 trajectory files are concatenated as ONE continuous trajectory (continuous=True, the default): each of the 36 file seams is treated as a single time step and time-lagged training pairs cross it. That is only correct if the files are consecutive segments of one run (e.g. DESRES .dcd chunks). If they are independent simulations, pass --no_continuous (config.continuous = False) so pairs stay inside each file.
+  dataset = VAMPNetDataset(
+  [repeated 3 times]

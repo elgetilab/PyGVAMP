@@ -1,0 +1,26 @@
+{
+  "exp_dir": "/work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_04/exp_alanine_20260724_232526",
+  "exp_name": "lag0.001ns_6states",
+  "model_path": "/work/home/mfischer/pygv_experiments/ff_rerun/alanine_rev_v1/seed_04/exp_alanine_20260724_232526/training/lag0.001ns_6states/20260724_232534/models/best_model.pt",
+  "lag_time_ns": 0.001,
+  "stride": 1,
+  "seconds": 217.3,
+  "n_kinetics_frames": 750000,
+  "warnings": [],
+  "its": {
+    "lag_times_ns": [
+      0.001,
+      0.002,
+      0.003,
+      0.004,
+      0.005
+    ],
+    "slowest_its_ns": [
+      0.18443941837183261,
+      0.32352248831170227,
+      0.4357038984599997,
+      0.5279671865919585,
+      0.6017479857273373
+    ]
+  }
+}

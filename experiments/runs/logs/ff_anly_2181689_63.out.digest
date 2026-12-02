@@ -1,0 +1,983 @@
+============================================================
+Full-frame re-analysis, task 63
+Exp:      /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844
+Src:      /work/home/mfischer/PyGVAMP_fftest (5f04ca6 + full-frame rerun scripts (uncommitted))
+Code:     e9488a1 2026-12-01 fix analysis on matplotlib >= 3.9: plt.cm.get_cmap was remov
+GPU:      NVIDIA GeForce RTX 4090, 24564 MiB
+Node:     gpu004.service   Job: 2181768   Attempt: 0
+Start:    Mi 2. Dez 13:06:20 CET 2026
+============================================================
+
+### /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844: 1 analyses, 0 without a model
+  todo: lag200.0ns_5states <- /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/training/lag200.0ns_5states/20260518_082735/models/best_model.pt
+Found 149 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-013.dcd
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-018.dcd
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-016.dcd
+  ... and 146 more
+Linked cache vampnet_data_e36088ee_lag200.0_nn10_str1_cont.pkl -> vampnet_data_8de3cd2a_lag200.0_nn10_str1_cont.pkl (moved trajectory paths)
+Model loaded to cuda (type: VAMPNet)
+
+Loaded model: VAMPNet
+Total parameters: 16349
+
+Model component overview:
+Embedding type: NoneType
+Encoder type: SchNetEncoderNoEmbed
+Classifier type: SoftmaxMLP
+Found 149 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-013.dcd
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-018.dcd
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-016.dcd
+  ... and 146 more
+Creating dataset...
+Loading dataset from cache: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/cache/vampnet_data_8de3cd2a_lag200.0_nn10_str1_cont.pkl
+Successfully loaded dataset from cache: 14755430 frames, 39 atoms
+WARNING: 149 trajectory files are concatenated as ONE continuous trajectory (continuous=True, the default): each of the 148 file seams is treated as a single time step and time-lagged training pairs cross it. That is only correct if the files are consecutive segments of one run (e.g. DESRES .dcd chunks). If they are independent simulations, pass --no_continuous (config.continuous = False) so pairs stay inside each file.
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 1: 200.000 ps
+Lag time: 200.000 ns (200000.0 ps, 1000 frames)
+Subsampling 14755430 → 50000 frames for analysis as 4 contiguous blocks (block length 16000 frames, longest kinetic lag 8000 frames)
+Dataset created with 50000 frames for analysis
+Analysis complete. Results saved to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states
+State probabilities shape: (50000, 5)
+Embeddings shape: (50000, 16)
+Number of edge attention arrays: 50000
+Number of edge index arrays: 50000
+Number of samples processed: 50000
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 1: 200.000 ps
+Lag time: 200.000 ns (200000.0 ps, 1000 frames)
+
+Kinetics inference on 14755430 frames (1 contiguous segments)...
+Using user-specified timestep: 0.2 ns (200.000 ps)
+Trajectory timestep: 200.000 ps
+Effective timestep with stride 1: 200.000 ps
+Lag time: 200.000 ns (200000.0 ps, 1000 frames)
+Calculating transition matrix with lag time 200.0 ns
+Effective timestep: 0.2 ns
+Lag frames: 1000
+Transition counts:
+[[2.3443430e+06 2.1530000e+03 2.2960000e+03 3.1204000e+04 7.8670000e+03]
+ [3.8860000e+03 2.0009000e+04 0.0000000e+00 0.0000000e+00 3.6900000e+02]
+ [7.3000000e+02 0.0000000e+00 2.1308000e+04 2.3810000e+03 0.0000000e+00]
+ [3.1752000e+04 1.3000000e+01 8.0400000e+02 1.2214135e+07 2.2000000e+01]
+ [6.1520000e+03 2.0890000e+03 1.1000000e+01 6.0000000e+00 6.2900000e+04]]
+Transition matrix shape: (5, 5)
+Calculating transition matrix with lag time 200.0 ns
+Effective timestep: 0.2 ns
+Lag frames: 1000
+Transition counts:
+[[2.3443430e+06 2.1530000e+03 2.2960000e+03 3.1204000e+04 7.8670000e+03]
+ [3.8860000e+03 2.0009000e+04 0.0000000e+00 0.0000000e+00 3.6900000e+02]
+ [7.3000000e+02 0.0000000e+00 2.1308000e+04 2.3810000e+03 0.0000000e+00]
+ [3.1752000e+04 1.3000000e+01 8.0400000e+02 1.2214135e+07 2.2000000e+01]
+ [6.1520000e+03 2.0890000e+03 1.1000000e+01 6.0000000e+00 6.2900000e+04]]
+Transition matrix shape: (5, 5)
+Saved all transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_transition_matrix_all_lag200.0ns.png
+Saved all transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_transition_matrix_all_lag200.0ns.csv
+Saved no_self transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_transition_matrix_no_self_lag200.0ns.png
+Saved no_self transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_transition_matrix_no_self_lag200.0ns.csv
+
+============================================================
+STATE QUALITY DIAGNOSTICS
+============================================================
+State Reduction Diagnostics (original: 5 states)
+============================================================
+
+Eigenvalue gap suggests: 2 states
+  Eigenvalues: [1.    , 0.9842, 0.8855, 0.8722, 0.8183]
+  Gap ratios:  [1.016, 1.111, 1.015, 1.066]
+
+Underpopulated states: [1, 2, 4]
+  Populations: [0.1618, 0.0016, 0.0017, 0.83  , 0.0048]
+  Entropy:     0.496 (max=1.609)
+
+Merge groups (JSD-based): none
+
+Effective n_states: 2
+Confidence: low
+Recommendation: retrain
+
+Recommendation: RETRAIN with ~2 states (reduction from 5).
+Diagnostic report saved to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_diagnostics.json
+Saved eigenvalue spectrum to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_eigenvalue_spectrum.png
+Saved JSD heatmap to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_jsd_heatmap.png
+Saved diagnostic summary to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_diagnostic_summary.png
+Diagnostic plots saved.
+Calculating state attention maps for 5 states...
+
+State populations:
+State 1: 21.13%
+State 2: 1.11%
+State 3: 0.00%
+State 4: 68.00%
+State 5: 9.76%
+Saved state attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_attention_maps.npy
+Saved state populations to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_populations.npy
+Saved state counts to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_counts.txt
+Saved state 4 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_4_attention.png
+Saved state 1 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_1_attention.png
+Saved state 5 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_5_attention.png
+Saved state 2 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_2_attention.png
+Saved state 3 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_3_attention.png
+Saved combined attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_all_states_attention.png
+Processing attention maps: 5 states, 39 selected atoms
+Selected 39 atoms using selection: 'name CA'
+Using atom-level attention with residue labels for 39 atoms
+Saved residue attention plot to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_residue_attention_target.png
+Attention analysis complete
+Generating state structures
+Found 149 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-013.dcd
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-018.dcd
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-016.dcd
+  ... and 146 more
+Found 149 trajectory files matching 'NTL9-*-c-alpha-*.dcd' under /work/home/mfischer/pygv_data/ntl9/ (recursive)
+Total trajectory files found: 149
+Applying selection 'protein': 39 atoms
+Found probabilities for 50000 frames with 5 states
+Processing trajectories with stride 1...
+Original frames: 50000, Strided frames: 50000
+Loading trajectories...
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugiCombining trajectories...
+Combined trajectory has 14755430 frames
+Warning: Fewer probability entries (50000) than trajectory frames (14755430)
+
+State assignment statistics (from most probable state):
+State 1: 10566 frames (21.13%)
+State 2: 554 frames (1.11%)
+State 3: 0 frames (0.00%)
+State 4: 34000 frames (68.00%)
+State 5: 4880 frames (9.76%)
+
+Processing states...
+Found 50000 frames for state 1 with probability >= 0.0
+State 1: Saved average structure and 10 representative structures
+Found 50000 frames for state 2 with probability >= 0.0
+State 2: Saved average structure and 10 representative structures
+Found 50000 frames for state 3 with probability >= 0.0
+State 3: Saved average structure and 10 representative structures
+Found 50000 frames for state 4 with probability >= 0.0
+State 4: Saved average structure and 10 representative structures
+Found 50000 frames for state 5 with probability >= 0.0
+State 5: Saved average structure and 10 representative structures
+Summary saved to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_structures_summary.txt
+WARNING: Could not import PyMOL Python module.
+Will attempt to run PyMOL via command line instead.
+Using command-line approach for PyMOL visualization
+Created PyMOL script at /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_pymol_script.py
+PyMOL not found (no 'pymol' module, no executable on PATH, no --pymol); skipping ensemble images.
+To render them later, run: pymol -qc /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_pymol_script.py
+Visualization process completed
+Representative state structures generated
+Processing state 1 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_1_frame_49765_rmsd_0.265_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_1_frame_49765_rmsd_0.265_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_2_frame_49522_rmsd_0.312_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_2_frame_49522_rmsd_0.312_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_3_frame_49825_rmsd_0.349_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_3_frame_49825_rmsd_0.349_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_4_frame_49837_rmsd_0.361_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_4_frame_49837_rmsd_0.361_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_5_frame_49864_rmsd_0.383_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_5_frame_49864_rmsd_0.383_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_6_frame_49820_rmsd_0.399_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_6_frame_49820_rmsd_0.399_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_7_frame_48605_rmsd_0.412_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_7_frame_48605_rmsd_0.412_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_8_frame_48439_rmsd_0.429_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_8_frame_48439_rmsd_0.429_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_9_frame_49899_rmsd_0.630_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_9_frame_49899_rmsd_0.630_prob_0.999_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_10_frame_46292_rmsd_1.029_prob_0.999_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_rank_10_frame_46292_rmsd_1.029_prob_0.999_attention_view.pml
+Processing state 2 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_1_frame_38611_rmsd_0.426_prob_0.739_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_1_frame_38611_rmsd_0.426_prob_0.739_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_2_frame_38614_rmsd_0.457_prob_0.746_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_2_frame_38614_rmsd_0.457_prob_0.746_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_3_frame_38613_rmsd_0.474_prob_0.737_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_3_frame_38613_rmsd_0.474_prob_0.737_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_4_frame_38617_rmsd_0.479_prob_0.742_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_4_frame_38617_rmsd_0.479_prob_0.742_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_5_frame_38616_rmsd_0.510_prob_0.737_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_5_frame_38616_rmsd_0.510_prob_0.737_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_6_frame_38944_rmsd_0.609_prob_0.743_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_6_frame_38944_rmsd_0.609_prob_0.743_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_7_frame_38929_rmsd_0.704_prob_0.743_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_7_frame_38929_rmsd_0.704_prob_0.743_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_8_frame_38913_rmsd_0.718_prob_0.749_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_8_frame_38913_rmsd_0.718_prob_0.749_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_9_frame_41094_rmsd_0.751_prob_0.774_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_9_frame_41094_rmsd_0.751_prob_0.774_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_10_frame_38504_rmsd_0.803_prob_0.744_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_rank_10_frame_38504_rmsd_0.803_prob_0.744_attention_view.pml
+Processing state 3 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_1_frame_42883_rmsd_0.473_prob_0.263_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_1_frame_42883_rmsd_0.473_prob_0.263_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_2_frame_42885_rmsd_0.507_prob_0.199_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_2_frame_42885_rmsd_0.507_prob_0.199_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_3_frame_42884_rmsd_0.510_prob_0.118_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_3_frame_42884_rmsd_0.510_prob_0.118_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_4_frame_34131_rmsd_0.536_prob_0.122_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_4_frame_34131_rmsd_0.536_prob_0.122_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_5_frame_34099_rmsd_0.537_prob_0.114_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_5_frame_34099_rmsd_0.537_prob_0.114_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_6_frame_34326_rmsd_0.546_prob_0.157_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_6_frame_34326_rmsd_0.546_prob_0.157_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_7_frame_39557_rmsd_0.598_prob_0.144_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_7_frame_39557_rmsd_0.598_prob_0.144_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_8_frame_42886_rmsd_0.611_prob_0.144_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_8_frame_42886_rmsd_0.611_prob_0.144_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_9_frame_41110_rmsd_0.672_prob_0.116_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_9_frame_41110_rmsd_0.672_prob_0.116_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_10_frame_34175_rmsd_0.738_prob_0.116_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_rank_10_frame_34175_rmsd_0.738_prob_0.116_attention_view.pml
+Processing state 4 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_1_frame_16222_rmsd_0.426_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_1_frame_16222_rmsd_0.426_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_2_frame_20548_rmsd_0.440_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_2_frame_20548_rmsd_0.440_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_3_frame_1315_rmsd_0.466_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_3_frame_1315_rmsd_0.466_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_4_frame_29063_rmsd_0.603_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_4_frame_29063_rmsd_0.603_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_5_frame_17131_rmsd_0.687_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_5_frame_17131_rmsd_0.687_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_6_frame_21296_rmsd_0.722_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_6_frame_21296_rmsd_0.722_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_7_frame_4851_rmsd_0.739_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_7_frame_4851_rmsd_0.739_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_8_frame_24627_rmsd_0.780_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_8_frame_24627_rmsd_0.780_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_9_frame_32378_rmsd_0.803_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_9_frame_32378_rmsd_0.803_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_10_frame_7942_rmsd_0.806_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_rank_10_frame_7942_rmsd_0.806_prob_1.000_attention_view.pml
+Processing state 5 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_1_frame_34766_rmsd_0.163_prob_0.977_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_1_frame_34766_rmsd_0.163_prob_0.977_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_2_frame_34780_rmsd_0.171_prob_0.984_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_2_frame_34780_rmsd_0.171_prob_0.984_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_3_frame_34772_rmsd_0.180_prob_0.983_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_3_frame_34772_rmsd_0.180_prob_0.983_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_4_frame_34783_rmsd_0.193_prob_0.979_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_4_frame_34783_rmsd_0.193_prob_0.979_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_5_frame_34781_rmsd_0.201_prob_0.984_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_5_frame_34781_rmsd_0.201_prob_0.984_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_6_frame_34767_rmsd_0.208_prob_0.981_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_6_frame_34767_rmsd_0.208_prob_0.981_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_7_frame_34755_rmsd_0.209_prob_0.977_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_7_frame_34755_rmsd_0.209_prob_0.977_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_8_frame_34788_rmsd_0.227_prob_0.980_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_8_frame_34788_rmsd_0.227_prob_0.980_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_9_frame_34773_rmsd_0.262_prob_0.983_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_9_frame_34773_rmsd_0.262_prob_0.983_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_10_frame_36172_rmsd_0.445_prob_0.978_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_rank_10_frame_36172_rmsd_0.445_prob_0.978_attention_view.pml
+WARNING: Could not import PyMOL Python API.
+Will create PyMOL script files instead that you can run manually.
+Processing state 1 with attention coloring...
+Generated PyMOL script for state 1: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1_attention/ntl9_state_1_attention_view.pml
+Processing state 2 with attention coloring...
+Generated PyMOL script for state 2: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2_attention/ntl9_state_2_attention_view.pml
+Processing state 3 with attention coloring...
+Generated PyMOL script for state 3: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3_attention/ntl9_state_3_attention_view.pml
+Processing state 4 with attention coloring...
+Generated PyMOL script for state 4: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4_attention/ntl9_state_4_attention_view.pml
+Processing state 5 with attention coloring...
+Generated PyMOL script for state 5: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5_attention/ntl9_state_5_attention_view.pml
+Created master PyMOL script: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_run_all_attention_visualizations.pml
+To visualize all states, run PyMOL and execute:
+    @/work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_run_all_attention_visualizations.pml
+Attention-colored visualizations generated
+Calculating transition matrix with lag time 200.0 ns
+Effective timestep: 0.2 ns
+Lag frames: 1000
+Transition counts:
+[[2.3443430e+06 2.1530000e+03 2.2960000e+03 3.1204000e+04 7.8670000e+03]
+ [3.8860000e+03 2.0009000e+04 0.0000000e+00 0.0000000e+00 3.6900000e+02]
+ [7.3000000e+02 0.0000000e+00 2.1308000e+04 2.3810000e+03 0.0000000e+00]
+ [3.1752000e+04 1.3000000e+01 8.0400000e+02 1.2214135e+07 2.2000000e+01]
+ [6.1520000e+03 2.0890000e+03 1.1000000e+01 6.0000000e+00 6.2900000e+04]]
+Transition matrix shape: (5, 5)
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_1/images/ntl9_state_1_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_2/images/ntl9_state_2_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_3/images/ntl9_state_3_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_4/images/ntl9_state_4_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/state_5/images/ntl9_state_5_iso.png
+Saved state network plot to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/ntl9_state_network_lag200.0.png with 5 non-empty states.
+Original states included: S1, S2, S3, S4, S5
+State network plotted
+
+Running implied timescales analysis...
+Analyzing implied timescales for ntl9 with lag times: [0.2, 111.2, 222.4, 333.40000000000003, 444.6, 555.6, 666.8000000000001, 777.8000000000001, 889.0, 1000.0] ns
+Calculating ITS for 5 states with 10 lag times
+Trajectory timestep: 0.2 ns, Stride: 1, Effective timestep: 0.2 ns
+Lag time 0.2 ns corresponds to 1 frames
+Lag time 111.2 ns corresponds to 556 frames
+Lag time 222.4 ns corresponds to 1112 frames
+Lag time 333.40000000000003 ns corresponds to 1667 frames
+Lag time 444.6 ns corresponds to 2223 frames
+Lag time 555.6 ns corresponds to 2778 frames
+Lag time 666.8000000000001 ns corresponds to 3334 frames
+Lag time 777.8000000000001 ns corresponds to 3889 frames
+Lag time 889.0 ns corresponds to 4445 frames
+Lag time 1000.0 ns corresponds to 5000 frames
+Saved ITS data to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/implied_timescales/ntl9_its_data.npz
+Saved implied timescales plot to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/implied_timescales/ntl9_implied_timescales.png
+Saved ITS summary to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/implied_timescales/ntl9_its_summary.txt
+
+Running Chapman-Kolmogorov test...
+Trajectory timestep: 0.2 ns
+Stride: 1
+Effective timestep: 0.2 ns
+
+Running Chapman-Kolmogorov test with lag time 100.0 ns...
+Lag time 100.0 ns corresponds to 500 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/chapman_kolmogorov/ntl9_ck_test_lag100.0ns.png
+Lag time 100.0 ns: MSE = 0.0002, MAE = 0.0047
+
+Running Chapman-Kolmogorov test with lag time 200.0 ns...
+Lag time 200.0 ns corresponds to 1000 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/chapman_kolmogorov/ntl9_ck_test_lag200.0ns.png
+Lag time 200.0 ns: MSE = 0.0010, MAE = 0.0116
+
+Running Chapman-Kolmogorov test with lag time 400.0 ns...
+Lag time 400.0 ns corresponds to 2000 frames
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/chapman_kolmogorov/ntl9_ck_test_lag400.0ns.png
+Lag time 400.0 ns: MSE = 0.0029, MAE = 0.0215
+
+Saved lag time comparison plot to /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states/chapman_kolmogorov/ntl9_ck_test_comparison.png
+
+Generating merged interactive report...
+  Residue mapping: 39 training residues → resSeq values
+Found 149 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-013.dcd
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-018.dcd
+  - /work/home/mfischer/pygv_data/ntl9/DESRES-Trajectory_NTL9-3-c-alpha/NTL9-3-c-alpha/NTL9-3-c-alpha-016.dcd
+  ... and 146 more
+  Large dataset (14900000 est. frames) — loading with stride=2980 (target ≤5000)
+  Loaded trajectory: 5019 frames, 39 atoms for per-frame structures.
+  Loading artifacts from lag200.0ns_5states...
+    Skipping — missing artifacts.
+  No timescales could be added — skipping report generation.
+
+Results saved to: /work/home/mfischer/pygv_experiments/ff_rerun/ntl9_repro_v2/seed_02/exp_ntl9_20260518_081844/analysis_fullframe/lag200.0ns_5states
+  OK lag200.0ns_5states in 2158.5 s; slowest ITS (ns): [291.5890348513261, 17372.57485841007, 19761.08006618854, 20459.662881773664, 20621.313382440978, 20799.02158045323, 20974.36817590487, 21003.026081102933, 21032.686196098366, 21105.77192592875]
+n) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+dcdplugin) detected standard 32-bit DCD file of native endianness
+dcdplugin) CHARMM format DCD file (also NAMD 2.1 and later)
+Finished: Mi 2. Dez 13:42:30 CET 2026  exit 0

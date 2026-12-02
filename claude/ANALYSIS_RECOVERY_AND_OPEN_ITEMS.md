@@ -85,20 +85,34 @@ on every seed; states 1–3 hold <1% combined. Matches the per-seed diagnostic
 
 ### Implied timescales (mean ± SD, ns)
 
-| mode | ITS @ τ=1000 ns |
-|---|---|
-| t₂ | 315.9 ± 5.5 |
-| t₃ | 255.0 ± 8.8 |
-| t₄ | 178.0 ± 48.8 |
-| t₅ | 136.1 ± 26.0 |
+**Re-analysed 2026-12-02 with full-frame kinetics** (every one of the 14.76M
+frames; `cluster_scripts/rerun_analysis_fullframe.py`, unicluster job
+2181689). Results in `<seed exp dir>/analysis_fullframe/lag200.0ns_5states/`;
+the original `analysis/` is unchanged.
 
-⚠️ Absolute ITS values are **not reliable** — see open item #1.
+| mode | ITS @ τ=1000 ns (full-frame) | old, 50k random subsample |
+|---|---|---|
+| t₂ | 21,526 ± 305 | 315.9 ± 5.5 |
+| t₃ | 1,696 ± 147 | 255.0 ± 8.8 |
+| t₄ | 1,533 ± 96 | 178.0 ± 48.8 |
+| t₅ | 1,156 ± 300 | 136.1 ± 26.0 |
+
+t₂ levels off: at τ=1000 ns it is within ~1% of its value at mid-range lag on
+every seed. The old values were 70× too short for t₂ (open item #1, now fixed).
+The populations above came from the 50k subsample, which was uniform, so they
+stand.
 
 ---
 
 ## Open items — to address properly
 
-### 1. ITS/CK are computed on a non-contiguous subsample (MAIN issue)
+### 1. ~~ITS/CK are computed on a non-contiguous subsample (MAIN issue)~~ — FIXED
+
+**Fixed (2026-12-01) and re-run on all reported campaigns (2026-12-02).**
+Kinetics now come from a probabilities-only inference pass over every frame
+(`kinetics_probs.npz`), with a Koopman eigenvalue guard; see NEXT_STEPS.md
+item 1. The text below is the original description of the problem.
+
 
 Analysis runs on a 50k-frame *random* subsample of 14.7M frames (the
 `analysis_max_frames` cap that fixes the OOM). The subsample is time-ordered
@@ -130,7 +144,9 @@ Test-first.
 
 `base_config.py:98` defaults to 50k (comment says the paper "report uses 5K").
 Worth deciding the right cap for production analysis once #1 is resolved — the
-contiguity fix may change what's appropriate.
+contiguity fix may change what's appropriate. **Update 2026-12-02:** the cap now
+only bounds the attention/embedding/structure pass; kinetics ignore it
+(`--kinetics_max_frames` caps those separately, off by default).
 
 ### 4. Uncommitted / cleanup
 

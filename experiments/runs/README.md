@@ -22,6 +22,15 @@ warnings (including NaN warnings), errors and tracebacks are all kept. Older
 runs predate `training_complete.json`, and for those the best VAMP-2 score
 lives only in the training-log digest (`Loaded best model with score: ...`).
 
+**Full-frame re-analysis (2026-12-02):** `<exp dir>/analysis_fullframe/` holds
+the text outputs of `cluster_scripts/rerun_analysis_fullframe.py` (kinetics
+from every frame; see NEXT_STEPS.md item 1), including `rerun_complete.json`
+with the slowest ITS per lag. Paths inside it point at the unicluster copy
+(`/work/home/.../ff_rerun/`); the same directories are on hugin beside
+`analysis/`. Their SLURM logs are `logs/ff_anly_*.digest`. These were added
+from the cluster, not by `build_results_bundle.sh`; re-running the builder on
+hugin picks them up as well.
+
 **Not included:** model checkpoints (`*.pt`), caches (`*.pkl`), arrays (`*.npz`,
 `*.npy`), plots, HTML reports, PDB/PyMOL files, and the trajectories in
 `/mnt/hdd/data/`. Paths inside configs and logs still point at `/mnt/hdd`.

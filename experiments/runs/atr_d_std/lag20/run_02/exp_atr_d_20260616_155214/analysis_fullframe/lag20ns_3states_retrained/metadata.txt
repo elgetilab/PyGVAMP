@@ -1,0 +1,7 @@
+Number of frames: 20042
+Number of states: 3
+Embedding dimension: 64
+Number of attention arrays: 20042
+Number of edge index arrays: 20042
+Edge attentions: edge_attentions.npz (ragged: values/offsets/present)
+Edge indices: edge_indices.npz (ragged: values/offsets/present)

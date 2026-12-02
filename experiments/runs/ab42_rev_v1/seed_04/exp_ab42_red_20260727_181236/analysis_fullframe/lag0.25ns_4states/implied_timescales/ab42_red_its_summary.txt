@@ -1,0 +1,20 @@
+Implied Timescales Analysis for ab42_red
+==================================================
+
+Number of processes analyzed: 3
+Lag times analyzed: [0.25, 0.5, 0.75, 1.0, 1.25] ns
+
+Process Summary:
+Process 2: Mean ITS = 133.34 ns, Max ITS = 134.61 ns
+Process 3: Mean ITS = 106.95 ns, Max ITS = 108.19 ns
+Process 4: Mean ITS = 89.81 ns, Max ITS = 94.04 ns
+
+Detailed ITS for each lag time:
+
+Lag Time (ns) | Process 2 | Process 3 | Process 4
+------------------------------------------------
+       0.25 |    131.11 |    104.46 |     82.42
+       0.50 |    132.67 |    106.61 |     88.37
+       0.75 |    133.90 |    107.57 |     91.34
+       1.00 |    134.42 |    107.93 |     92.89
+       1.25 |    134.61 |    108.19 |     94.04

@@ -1,0 +1,341 @@
+============================================================
+Full-frame re-analysis, task 32
+Exp:      /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628
+Src:      /work/home/mfischer/PyGVAMP_fftest (5f04ca6 + full-frame rerun scripts (uncommitted))
+Code:     e9488a1 2026-12-01 fix analysis on matplotlib >= 3.9: plt.cm.get_cmap was remov
+GPU:      NVIDIA GeForce RTX 4090, 24564 MiB
+Node:     gpu004.service   Job: 2181732   Attempt: 0
+Start:    Mi 2. Dez 11:59:20 CET 2026
+============================================================
+
+### /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628: 1 analyses, 0 without a model
+  todo: lag0.25ns_4states <- /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/training/lag0.25ns_4states/20260727_185807/models/best_model.pt
+Found 5119 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0438.xtc
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0412.xtc
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0501.xtc
+  ... and 5116 more
+Linked cache vampnet_data_e76dfbb1_lag0.25_nn10_str1_cont.pkl -> vampnet_data_905e245a_lag0.25_nn10_str1_cont.pkl (moved trajectory paths)
+Model loaded to cuda (type: RevVAMPNet)
+
+Loaded model: RevVAMPNet
+Total parameters: 17836
+
+Model component overview:
+Embedding type: NoneType
+Encoder type: SchNetEncoderNoEmbedV2
+Classifier type: SoftmaxMLP
+Found 5119 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0438.xtc
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0412.xtc
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0501.xtc
+  ... and 5116 more
+Creating dataset...
+Loading dataset from cache: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/cache/vampnet_data_905e245a_lag0.25_nn10_str1_cont.pkl
+Successfully loaded dataset from cache: 1259172 frames, 42 atoms
+WARNING: 5119 trajectory files are concatenated as ONE continuous trajectory (continuous=True, the default): each of the 5118 file seams is treated as a single time step and time-lagged training pairs cross it. That is only correct if the files are consecutive segments of one run (e.g. DESRES .dcd chunks). If they are independent simulations, pass --no_continuous (config.continuous = False) so pairs stay inside each file.
+Using user-specified timestep: 0.25 ns (250.000 ps)
+Trajectory timestep: 250.000 ps
+Effective timestep with stride 1: 250.000 ps
+Lag time: 0.250 ns (250.0 ps, 1 frames)
+Subsampling 1259172 → 50000 frames for analysis as 49 contiguous blocks (block length 1000 frames, longest kinetic lag 8 frames)
+Dataset created with 50000 frames for analysis
+Analysis complete. Results saved to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states
+State probabilities shape: (50000, 4)
+Embeddings shape: (50000, 8)
+Number of edge attention arrays: 50000
+Number of edge index arrays: 50000
+Number of samples processed: 50000
+Using user-specified timestep: 0.25 ns (250.000 ps)
+Trajectory timestep: 250.000 ps
+Effective timestep with stride 1: 250.000 ps
+Lag time: 0.250 ns (250.0 ps, 1 frames)
+
+Kinetics inference on 1259172 frames (1 contiguous segments)...
+Using user-specified timestep: 0.25 ns (250.000 ps)
+Trajectory timestep: 250.000 ps
+Effective timestep with stride 1: 250.000 ps
+Lag time: 0.250 ns (250.0 ps, 1 frames)
+Calculating transition matrix with lag time 0.25 ns
+Effective timestep: 0.25 ns
+Lag frames: 1
+Transition counts:
+[[3.37306e+05 9.50000e+01 8.87000e+02 6.50000e+01]
+ [7.60000e+01 1.44982e+05 2.88000e+02 1.70000e+01]
+ [9.17000e+02 2.66000e+02 6.45660e+05 1.68000e+02]
+ [5.50000e+01 2.00000e+01 1.75000e+02 1.28194e+05]]
+Transition matrix shape: (4, 4)
+Learned stationary distribution: [0.25 0.25 0.25 0.25]
+Max |learned_K - count_K|: 0.517914
+Calculating transition matrix with lag time 0.25 ns
+Effective timestep: 0.25 ns
+Lag frames: 1
+Transition counts:
+[[3.37306e+05 9.50000e+01 8.87000e+02 6.50000e+01]
+ [7.60000e+01 1.44982e+05 2.88000e+02 1.70000e+01]
+ [9.17000e+02 2.66000e+02 6.45660e+05 1.68000e+02]
+ [5.50000e+01 2.00000e+01 1.75000e+02 1.28194e+05]]
+Transition matrix shape: (4, 4)
+Saved all transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_transition_matrix_all_lag0.25ns.png
+Saved all transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_transition_matrix_all_lag0.25ns.csv
+Saved no_self transition matrix plot to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_transition_matrix_no_self_lag0.25ns.png
+Saved no_self transition matrix to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_transition_matrix_no_self_lag0.25ns.csv
+
+============================================================
+STATE QUALITY DIAGNOSTICS
+============================================================
+State Reduction Diagnostics (original: 4 states)
+============================================================
+
+Eigenvalue gap suggests: 2 states
+  Eigenvalues: [1.    , 0.3069, 0.3069, 0.3069]
+  Gap ratios:  [3.259, 1.   , 1.   ]
+
+Underpopulated states: none
+  Populations: [0.2687, 0.1154, 0.5138, 0.102 ]
+  Entropy:     1.177 (max=1.386)
+
+Merge groups (JSD-based): none
+
+Effective n_states: 4
+Confidence: medium
+Recommendation: keep
+
+No state reduction needed.
+Diagnostic report saved to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_state_diagnostics.json
+Saved eigenvalue spectrum to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_eigenvalue_spectrum.png
+Saved JSD heatmap to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_jsd_heatmap.png
+Saved diagnostic summary to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_diagnostic_summary.png
+Diagnostic plots saved.
+Calculating state attention maps for 4 states...
+
+State populations:
+State 1: 21.01%
+State 2: 13.94%
+State 3: 52.50%
+State 4: 12.55%
+Saved state attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_state_attention_maps.npy
+Saved state populations to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_state_populations.npy
+Saved state counts to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_state_counts.txt
+Saved state 3 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_state_3_attention.png
+Saved state 1 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_state_1_attention.png
+Saved state 2 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_state_2_attention.png
+Saved state 4 attention map to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_state_4_attention.png
+Saved combined attention maps to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_all_states_attention.png
+Processing attention maps: 4 states, 42 selected atoms
+Selected 42 atoms using selection: 'name CA'
+Using atom-level attention with residue labels for 42 atoms
+Saved residue attention plot to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_residue_attention_target.png
+Attention analysis complete
+Generating state structures
+Found 5119 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0438.xtc
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0412.xtc
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0501.xtc
+  ... and 5116 more
+Found 5119 trajectory files matching '*.xtc' under /work/home/mfischer/pygv_data/ab42/trajectories/red/ (recursive)
+Total trajectory files found: 5119
+Applying selection 'protein': 627 atoms
+Found probabilities for 50000 frames with 4 states
+Processing trajectories with stride 1...
+Original frames: 50000, Strided frames: 50000
+Loading trajectories...
+Combining trajectories...
+Combined trajectory has 1259172 frames
+Warning: Fewer probability entries (50000) than trajectory frames (1259172)
+
+State assignment statistics (from most probable state):
+State 1: 10505 frames (21.01%)
+State 2: 6969 frames (13.94%)
+State 3: 26251 frames (52.50%)
+State 4: 6275 frames (12.55%)
+
+Processing states...
+Found 50000 frames for state 1 with probability >= 0.0
+State 1: Saved average structure and 10 representative structures
+Found 50000 frames for state 2 with probability >= 0.0
+State 2: Saved average structure and 10 representative structures
+Found 50000 frames for state 3 with probability >= 0.0
+State 3: Saved average structure and 10 representative structures
+Found 50000 frames for state 4 with probability >= 0.0
+State 4: Saved average structure and 10 representative structures
+Summary saved to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_state_structures_summary.txt
+WARNING: Could not import PyMOL Python module.
+Will attempt to run PyMOL via command line instead.
+Using command-line approach for PyMOL visualization
+Created PyMOL script at /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_pymol_script.py
+PyMOL not found (no 'pymol' module, no executable on PATH, no --pymol); skipping ensemble images.
+To render them later, run: pymol -qc /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_pymol_script.py
+Visualization process completed
+Representative state structures generated
+Processing state 1 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_1_frame_1350_rmsd_0.656_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_1_frame_1350_rmsd_0.656_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_2_frame_11323_rmsd_0.667_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_2_frame_11323_rmsd_0.667_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_3_frame_406_rmsd_0.712_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_3_frame_406_rmsd_0.712_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_4_frame_6284_rmsd_0.758_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_4_frame_6284_rmsd_0.758_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_5_frame_6287_rmsd_0.767_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_5_frame_6287_rmsd_0.767_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_6_frame_1360_rmsd_0.792_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_6_frame_1360_rmsd_0.792_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_7_frame_6305_rmsd_0.862_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_7_frame_6305_rmsd_0.862_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_8_frame_2525_rmsd_0.908_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_8_frame_2525_rmsd_0.908_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_9_frame_5036_rmsd_0.925_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_9_frame_5036_rmsd_0.925_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_10_frame_11207_rmsd_1.132_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_rank_10_frame_11207_rmsd_1.132_prob_1.000_attention_view.pml
+Processing state 2 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_1_frame_646_rmsd_0.156_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_1_frame_646_rmsd_0.156_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_2_frame_647_rmsd_0.168_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_2_frame_647_rmsd_0.168_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_3_frame_645_rmsd_0.179_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_3_frame_645_rmsd_0.179_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_4_frame_651_rmsd_0.195_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_4_frame_651_rmsd_0.195_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_5_frame_621_rmsd_0.207_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_5_frame_621_rmsd_0.207_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_6_frame_622_rmsd_0.226_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_6_frame_622_rmsd_0.226_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_7_frame_630_rmsd_0.234_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_7_frame_630_rmsd_0.234_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_8_frame_648_rmsd_0.239_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_8_frame_648_rmsd_0.239_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_9_frame_650_rmsd_0.268_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_9_frame_650_rmsd_0.268_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_10_frame_633_rmsd_0.324_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_rank_10_frame_633_rmsd_0.324_prob_1.000_attention_view.pml
+Processing state 3 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_1_frame_165_rmsd_0.289_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_1_frame_165_rmsd_0.289_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_2_frame_174_rmsd_0.298_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_2_frame_174_rmsd_0.298_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_3_frame_166_rmsd_0.302_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_3_frame_166_rmsd_0.302_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_4_frame_172_rmsd_0.312_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_4_frame_172_rmsd_0.312_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_5_frame_186_rmsd_0.349_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_5_frame_186_rmsd_0.349_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_6_frame_175_rmsd_0.357_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_6_frame_175_rmsd_0.357_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_7_frame_170_rmsd_0.363_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_7_frame_170_rmsd_0.363_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_8_frame_136_rmsd_0.516_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_8_frame_136_rmsd_0.516_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_9_frame_138_rmsd_0.565_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_9_frame_138_rmsd_0.565_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_10_frame_142_rmsd_0.570_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_rank_10_frame_142_rmsd_0.570_prob_1.000_attention_view.pml
+Processing state 4 structures...
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_average_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_average_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_1_frame_5625_rmsd_0.228_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_1_frame_5625_rmsd_0.228_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_2_frame_5627_rmsd_0.230_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_2_frame_5627_rmsd_0.230_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_3_frame_5620_rmsd_0.231_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_3_frame_5620_rmsd_0.231_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_4_frame_5622_rmsd_0.234_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_4_frame_5622_rmsd_0.234_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_5_frame_5621_rmsd_0.252_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_5_frame_5621_rmsd_0.252_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_6_frame_5626_rmsd_0.287_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_6_frame_5626_rmsd_0.287_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_7_frame_5624_rmsd_0.309_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_7_frame_5624_rmsd_0.309_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_8_frame_5623_rmsd_0.315_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_8_frame_5623_rmsd_0.315_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_9_frame_5628_rmsd_0.403_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_9_frame_5628_rmsd_0.403_prob_1.000_attention_view.pml
+Saved attention-colored structure to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_10_frame_5629_rmsd_0.475_prob_1.000_attention.pdb
+Saved PyMOL script to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_rank_10_frame_5629_rmsd_0.475_prob_1.000_attention_view.pml
+WARNING: Could not import PyMOL Python API.
+Will create PyMOL script files instead that you can run manually.
+Processing state 1 with attention coloring...
+Generated PyMOL script for state 1: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1_attention/ab42_red_state_1_attention_view.pml
+Processing state 2 with attention coloring...
+Generated PyMOL script for state 2: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2_attention/ab42_red_state_2_attention_view.pml
+Processing state 3 with attention coloring...
+Generated PyMOL script for state 3: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3_attention/ab42_red_state_3_attention_view.pml
+Processing state 4 with attention coloring...
+Generated PyMOL script for state 4: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4_attention/ab42_red_state_4_attention_view.pml
+Created master PyMOL script: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_run_all_attention_visualizations.pml
+To visualize all states, run PyMOL and execute:
+    @/work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_run_all_attention_visualizations.pml
+Attention-colored visualizations generated
+Calculating transition matrix with lag time 0.25 ns
+Effective timestep: 0.25 ns
+Lag frames: 1
+Transition counts:
+[[3.37306e+05 9.50000e+01 8.87000e+02 6.50000e+01]
+ [7.60000e+01 1.44982e+05 2.88000e+02 1.70000e+01]
+ [9.17000e+02 2.66000e+02 6.45660e+05 1.68000e+02]
+ [5.50000e+01 2.00000e+01 1.75000e+02 1.28194e+05]]
+Transition matrix shape: (4, 4)
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_1/images/ab42_red_state_1_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_2/images/ab42_red_state_2_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_3/images/ab42_red_state_3_iso.png
+Warning: Image file not found: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/state_4/images/ab42_red_state_4_iso.png
+Saved state network plot to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/ab42_red_state_network_lag0.25.png with 4 non-empty states.
+Original states included: S1, S2, S3, S4
+State network plotted
+
+Running implied timescales analysis...
+Analyzing implied timescales for ab42_red with lag times: [0.25, 0.5, 0.75, 1.0, 1.25] ns
+Calculating ITS for 4 states with 5 lag times
+Trajectory timestep: 0.25 ns, Stride: 1, Effective timestep: 0.25 ns
+Lag time 0.25 ns corresponds to 1 frames
+Lag time 0.5 ns corresponds to 2 frames
+Lag time 0.75 ns corresponds to 3 frames
+Lag time 1.0 ns corresponds to 4 frames
+Lag time 1.25 ns corresponds to 5 frames
+Saved ITS data to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/implied_timescales/ab42_red_its_data.npz
+Saved implied timescales plot to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/implied_timescales/ab42_red_implied_timescales.png
+Saved ITS summary to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/implied_timescales/ab42_red_its_summary.txt
+
+Running Chapman-Kolmogorov test...
+Trajectory timestep: 0.25 ns
+Stride: 1
+Effective timestep: 0.25 ns
+
+Running Chapman-Kolmogorov test with lag time 0.25 ns...
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/chapman_kolmogorov/ab42_red_ck_test_lag0.25ns.png
+Lag time 0.25 ns: MSE = 0.0000, MAE = 0.0001
+
+Running Chapman-Kolmogorov test with lag time 0.5 ns...
+Chapman-Kolmogorov test plot saved to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/chapman_kolmogorov/ab42_red_ck_test_lag0.5ns.png
+Lag time 0.5 ns: MSE = 0.0000, MAE = 0.0001
+
+Saved lag time comparison plot to /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states/chapman_kolmogorov/ab42_red_ck_test_comparison.png
+
+Generating merged interactive report...
+  Residue mapping: 42 training residues → resSeq values
+Found 5119 trajectory files
+Examples:
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0438.xtc
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0412.xtc
+  - /work/home/mfischer/pygv_data/ab42/trajectories/red/r1/traj0501.xtc
+  ... and 5116 more
+  Large dataset (1289988 est. frames) — loading with stride=257 (target ≤5000)
+  Loaded trajectory: 7725 frames, 42 atoms for per-frame structures.
+  Loading artifacts from lag0.25ns_4states...
+    Skipping — missing artifacts.
+  No timescales could be added — skipping report generation.
+
+Results saved to: /work/home/mfischer/pygv_experiments/ff_rerun/ab42_rev_v1/seed_05/exp_ab42_red_20260727_185628/analysis_fullframe/lag0.25ns_4states
+  OK lag0.25ns_4states in 629.3 s; slowest ITS (ns): [132.29908981499727, 134.56659668210264, 135.9078684417338, 136.57924963497237, 136.55690035752494]
+Finished: Mi 2. Dez 12:10:04 CET 2026  exit 0
