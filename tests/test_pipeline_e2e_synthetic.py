@@ -83,3 +83,69 @@ def test_post_training_its_lags_are_whole_frames(pipeline_run):
     )
     assert np.allclose(lag_frames, np.round(lag_frames)), "ITS lag not a whole frame count"
     assert not np.isinf(data["its"]).any(), "infinite ITS (a lag rounded to 0 frames)"
+
+
+def test_fullframe_rerun_driver_reanalyses_without_touching_analysis(pipeline_run):
+    """cluster_scripts/rerun_analysis_fullframe.py re-analyses a finished run
+    from its own config.yaml into analysis_fullframe/, leaving analysis/ alone."""
+    import importlib.util
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location(
+        "rerun_ff", root / "cluster_scripts" / "rerun_analysis_fullframe.py")
+    rerun = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rerun)
+
+    exp_dir = Path(pipeline_run["experiment_dir"])
+    before = {p: p.stat().st_mtime_ns for p in (exp_dir / "analysis").rglob("*") if p.is_file()}
+
+    assert rerun.main([str(exp_dir)]) == 0
+    markers = list((exp_dir / "analysis_fullframe").glob(f"*/{rerun.MARKER}"))
+    assert len(markers) == len(pipeline_run["trained_models"])
+    m = json.loads(markers[0].read_text())
+    assert m["n_kinetics_frames"] == 300  # every frame of both trajectories
+    assert m["lag_time_ns"] == LAG_NS
+    assert (markers[0].parent / "kinetics_probs.npz").exists()
+    assert m["its"] and len(m["its"]["lag_times_ns"]) > 0
+
+    after = {p: p.stat().st_mtime_ns for p in (exp_dir / "analysis").rglob("*") if p.is_file()}
+    assert after == before
+
+    # A finished analysis is skipped on the next call.
+    t = markers[0].stat().st_mtime_ns
+    assert rerun.main([str(exp_dir)]) == 0
+    assert markers[0].stat().st_mtime_ns == t
+
+
+def test_fullframe_rerun_driver_after_moving_the_data(pipeline_run):
+    """--path_map finds moved trajectories and reuses the run's dataset cache
+    (whose name hashes the old absolute paths) through a link."""
+    import importlib.util
+    import shutil
+    root = Path(__file__).resolve().parents[1]
+    spec = importlib.util.spec_from_file_location(
+        "rerun_ff2", root / "cluster_scripts" / "rerun_analysis_fullframe.py")
+    rerun = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(rerun)
+
+    exp_dir = Path(pipeline_run["experiment_dir"])
+    # The fixture runs without a cache; give the run one, built in place.
+    cache = exp_dir / "cache"
+    cache.mkdir(exist_ok=True)
+    assert rerun.main([str(exp_dir), "--out_subdir", "analysis_cached"]) == 0
+    built = [p for p in cache.glob("*.pkl") if not p.is_symlink()]
+    assert len(built) == 1
+
+    old = exp_dir.parents[1] / "md"
+    new = exp_dir.parents[1] / "md_moved"
+    shutil.copytree(old, new)
+    shutil.rmtree(old)
+    try:
+        assert rerun.main([str(exp_dir), "--out_subdir", "analysis_moved",
+                           "--path_map", f"{old}={new}"]) == 0
+    finally:
+        shutil.copytree(new, old)
+    markers = list((exp_dir / "analysis_moved").glob(f"*/{rerun.MARKER}"))
+    assert markers and json.loads(markers[0].read_text())["n_kinetics_frames"] == 300
+    links = [p for p in cache.glob("*.pkl") if p.is_symlink()]
+    assert len(links) == 1 and links[0].resolve() == built[0].resolve()
+    assert links[0].name != built[0].name

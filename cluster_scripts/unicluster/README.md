@@ -11,6 +11,8 @@ header of `env.sh`. General porting background: `claude/PORTING.md`.
 | `sync_data.sh` | workstation | streams a dataset hugin → cluster, verifies count/bytes |
 | `trpcage_gap_array.sh` | cluster (sbatch) | Trp-cage validation + gap-ablation arms |
 | `audit.sh` | cluster | per-seed completion/NaN/OOM check; run before aggregating |
+| `sync_rerun.sh` | workstation | copies the data, models and dataset caches the full-frame re-analysis needs from hugin |
+| `rerun_fullframe_array.sh` | cluster (sbatch) | full-frame re-analysis, one task per experiment dir in `cluster_scripts/rerun_fullframe_exp_dirs.txt` |
 
 ## Layout on the cluster
 
