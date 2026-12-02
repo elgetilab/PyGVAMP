@@ -1,0 +1,212 @@
+{
+"/mnt/hdd/experiments/trpcage_repro_v1/seed_00": {
+"epoch": 87,
+"concat": 4.6462,
+"perbatch": 4.6457,
+"pb_std": 0.133,
+"n": 200
+},
+"/mnt/hdd/experiments/trpcage_repro_v1/seed_01": {
+"epoch": 95,
+"concat": 4.6501,
+"perbatch": 4.645,
+"pb_std": 0.1303,
+"n": 100
+},
+"/mnt/hdd/experiments/trpcage_repro_v1/seed_02": {
+"epoch": 96,
+"concat": 4.6638,
+"perbatch": 4.6545,
+"pb_std": 0.1886,
+"n": 100
+},
+"/mnt/hdd/experiments/trpcage_repro_v1/seed_03": {
+"epoch": 75,
+"concat": 4.6366,
+"perbatch": 4.6317,
+"pb_std": 0.1326,
+"n": 100
+},
+"/mnt/hdd/experiments/trpcage_repro_v1/seed_04": {
+"epoch": 83,
+"concat": 4.652,
+"perbatch": 4.6509,
+"pb_std": 0.1247,
+"n": 100
+},
+"/mnt/hdd/experiments/trpcage_repro_v1/seed_05": {
+"epoch": 91,
+"concat": 4.6366,
+"perbatch": 4.6399,
+"pb_std": 0.1239,
+"n": 100
+},
+"/mnt/hdd/experiments/trpcage_repro_v1/seed_06": {
+"epoch": 98,
+"concat": 4.6467,
+"perbatch": 4.6481,
+"pb_std": 0.1316,
+"n": 100
+},
+"/mnt/hdd/experiments/trpcage_repro_v1/seed_07": {
+"epoch": 87,
+"concat": 4.7175,
+"perbatch": 4.692,
+"pb_std": 0.1921,
+"n": 100
+},
+"/mnt/hdd/experiments/trpcage_repro_v1/seed_08": {
+"epoch": 91,
+"concat": 4.6466,
+"perbatch": 4.6444,
+"pb_std": 0.1291,
+"n": 100
+},
+"/mnt/hdd/experiments/trpcage_repro_v1/seed_09": {
+"epoch": 95,
+"concat": 4.6692,
+"perbatch": 4.6699,
+"pb_std": 0.1626,
+"n": 100
+},
+"/mnt/hdd/experiments/villin_repro_v11/seed_00": {
+"epoch": 68,
+"concat": 3.7293,
+"perbatch": 3.671,
+"pb_std": 0.2151,
+"n": 100
+},
+"/mnt/hdd/experiments/villin_repro_v11/seed_01": {
+"epoch": 55,
+"concat": 3.7575,
+"perbatch": 3.7441,
+"pb_std": 0.1709,
+"n": 100
+},
+"/mnt/hdd/experiments/villin_repro_v11/seed_02": {
+"epoch": 100,
+"concat": 3.6958,
+"perbatch": 3.6574,
+"pb_std": 0.2475,
+"n": 100
+},
+"/mnt/hdd/experiments/villin_repro_v11/seed_03": {
+"epoch": 72,
+"concat": 3.6837,
+"perbatch": 3.6512,
+"pb_std": 0.2419,
+"n": 100
+},
+"/mnt/hdd/experiments/villin_repro_v11/seed_04": {
+"epoch": 100,
+"concat": 3.6675,
+"perbatch": 3.6277,
+"pb_std": 0.2452,
+"n": 100
+},
+"/mnt/hdd/experiments/villin_repro_v11/seed_05": {
+"epoch": 38,
+"concat": 3.7577,
+"perbatch": 3.7482,
+"pb_std": 0.1513,
+"n": 100
+},
+"/mnt/hdd/experiments/villin_repro_v11/seed_06": {
+"epoch": 86,
+"concat": 3.6887,
+"perbatch": 3.6547,
+"pb_std": 0.2363,
+"n": 100
+},
+"/mnt/hdd/experiments/villin_repro_v11/seed_07": {
+"epoch": 49,
+"concat": 3.7702,
+"perbatch": 3.7466,
+"pb_std": 0.1832,
+"n": 100
+},
+"/mnt/hdd/experiments/villin_repro_v11/seed_08": {
+"epoch": 87,
+"concat": 3.7221,
+"perbatch": 3.6952,
+"pb_std": 0.2016,
+"n": 100
+},
+"/mnt/hdd/experiments/villin_repro_v11/seed_09": {
+"epoch": 46,
+"concat": 3.7403,
+"perbatch": 3.7269,
+"pb_std": 0.1791,
+"n": 100
+},
+"/mnt/hdd/experiments/ntl9_repro_v2/seed_00": {
+"epoch": 78,
+"concat": 4.4594,
+"perbatch": 4.3574,
+"pb_std": 0.3722,
+"n": 100
+},
+"/mnt/hdd/experiments/ntl9_repro_v2/seed_01": {
+"epoch": 99,
+"concat": 4.5121,
+"perbatch": 4.3673,
+"pb_std": 0.4266,
+"n": 100
+},
+"/mnt/hdd/experiments/ntl9_repro_v2/seed_02": {
+"epoch": 98,
+"concat": 4.5098,
+"perbatch": 4.3797,
+"pb_std": 0.414,
+"n": 100
+},
+"/mnt/hdd/experiments/ntl9_repro_v2/seed_03": {
+"epoch": 94,
+"concat": 4.5147,
+"perbatch": 4.381,
+"pb_std": 0.4116,
+"n": 100
+},
+"/mnt/hdd/experiments/ntl9_repro_v2/seed_04": {
+"epoch": 84,
+"concat": 4.5056,
+"perbatch": 4.3727,
+"pb_std": 0.4074,
+"n": 100
+},
+"/mnt/hdd/experiments/ntl9_repro_v2/seed_05": {
+"epoch": 59,
+"concat": 4.3263,
+"perbatch": 4.2727,
+"pb_std": 0.3133,
+"n": 100
+},
+"/mnt/hdd/experiments/ntl9_repro_v2/seed_06": {
+"epoch": 92,
+"concat": 4.4846,
+"perbatch": 4.3249,
+"pb_std": 0.4511,
+"n": 100
+},
+"/mnt/hdd/experiments/ntl9_repro_v2/seed_07": {
+"epoch": 82,
+"concat": 4.4944,
+"perbatch": 4.3611,
+"pb_std": 0.4179,
+"n": 100
+},
+"/mnt/hdd/experiments/ntl9_repro_v2/seed_08": {
+"epoch": 86,
+"concat": 4.5139,
+"perbatch": 4.3762,
+"pb_std": 0.401,
+"n": 100
+},
+"/mnt/hdd/experiments/ntl9_repro_v2/seed_09": {
+"epoch": 96,
+"concat": 4.3229,
+"perbatch": 4.266,
+"pb_std": 0.3178,
+"n": 100
+}
+}

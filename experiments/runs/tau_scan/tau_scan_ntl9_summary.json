@@ -1,0 +1,206 @@
+{
+ "system": "ntl9",
+ "paper": 4.59,
+ "seeds": [
+  {
+   "seed_dir": "ff_rerun/ntl9_repro_v2/seed_00",
+   "seed": 0,
+   "stated_tau_ns": 200.0,
+   "n_frames": 14755430,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 78,
+    "concat": 4.4594,
+    "perbatch": 4.3574,
+    "pb_std": 0.3722,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 4.4547319412231445,
+    "perbatch": 4.361961231369591
+   },
+   "tau_star_val_perbatch": 92.15827924506914,
+   "tau_star_all_concat": 141.4081094516611
+  },
+  {
+   "seed_dir": "ff_rerun/ntl9_repro_v2/seed_01",
+   "seed": 1,
+   "stated_tau_ns": 200.0,
+   "n_frames": 14755430,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 99,
+    "concat": 4.5121,
+    "perbatch": 4.3673,
+    "pb_std": 0.4266,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 4.511821746826172,
+    "perbatch": 4.37489717075634
+   },
+   "tau_star_val_perbatch": 86.05765688685929,
+   "tau_star_all_concat": 164.1471508211542
+  },
+  {
+   "seed_dir": "ff_rerun/ntl9_repro_v2/seed_02",
+   "seed": 2,
+   "stated_tau_ns": 200.0,
+   "n_frames": 14755430,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 98,
+    "concat": 4.5098,
+    "perbatch": 4.3797,
+    "pb_std": 0.414,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 4.509242057800293,
+    "perbatch": 4.371865727812039
+   },
+   "tau_star_val_perbatch": 88.59662925578934,
+   "tau_star_all_concat": 164.81384518565145
+  },
+  {
+   "seed_dir": "ff_rerun/ntl9_repro_v2/seed_03",
+   "seed": 3,
+   "stated_tau_ns": 200.0,
+   "n_frames": 14755430,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 94,
+    "concat": 4.5147,
+    "perbatch": 4.381,
+    "pb_std": 0.4116,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 4.51442813873291,
+    "perbatch": 4.376263494465721
+   },
+   "tau_star_val_perbatch": 85.05023174152987,
+   "tau_star_all_concat": 165.9519277397041
+  },
+  {
+   "seed_dir": "ff_rerun/ntl9_repro_v2/seed_04",
+   "seed": 4,
+   "stated_tau_ns": 200.0,
+   "n_frames": 14755430,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 84,
+    "concat": 4.5056,
+    "perbatch": 4.3727,
+    "pb_std": 0.4074,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 4.499266624450684,
+    "perbatch": 4.368032322821981
+   },
+   "tau_star_val_perbatch": 88.19710396656288,
+   "tau_star_all_concat": 159.99313308842957
+  },
+  {
+   "seed_dir": "ff_rerun/ntl9_repro_v2/seed_05",
+   "seed": 5,
+   "stated_tau_ns": 200.0,
+   "n_frames": 14755430,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 59,
+    "concat": 4.3263,
+    "perbatch": 4.2727,
+    "pb_std": 0.3133,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 4.326149940490723,
+    "perbatch": 4.27179055352907
+   },
+   "tau_star_val_perbatch": 75.02226136434878,
+   "tau_star_all_concat": 95.53220100225879
+  },
+  {
+   "seed_dir": "ff_rerun/ntl9_repro_v2/seed_06",
+   "seed": 6,
+   "stated_tau_ns": 200.0,
+   "n_frames": 14755430,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 92,
+    "concat": 4.4846,
+    "perbatch": 4.3249,
+    "pb_std": 0.4511,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 4.482887268066406,
+    "perbatch": 4.326004454252464
+   },
+   "tau_star_val_perbatch": 44.61964145884551,
+   "tau_star_all_concat": 144.9994732881867
+  },
+  {
+   "seed_dir": "ff_rerun/ntl9_repro_v2/seed_07",
+   "seed": 7,
+   "stated_tau_ns": 200.0,
+   "n_frames": 14755430,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 82,
+    "concat": 4.4944,
+    "perbatch": 4.3611,
+    "pb_std": 0.4179,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 4.492515563964844,
+    "perbatch": 4.359977547367181
+   },
+   "tau_star_val_perbatch": 82.47526336820374,
+   "tau_star_all_concat": 151.47640611751416
+  },
+  {
+   "seed_dir": "ff_rerun/ntl9_repro_v2/seed_08",
+   "seed": 8,
+   "stated_tau_ns": 200.0,
+   "n_frames": 14755430,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 86,
+    "concat": 4.5139,
+    "perbatch": 4.3762,
+    "pb_std": 0.401,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 4.510478973388672,
+    "perbatch": 4.375133103662845
+   },
+   "tau_star_val_perbatch": 86.50584908312344,
+   "tau_star_all_concat": 159.2045320921118
+  },
+  {
+   "seed_dir": "ff_rerun/ntl9_repro_v2/seed_09",
+   "seed": 9,
+   "stated_tau_ns": 200.0,
+   "n_frames": 14755430,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 96,
+    "concat": 4.3229,
+    "perbatch": 4.266,
+    "pb_std": 0.3178,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 4.31800651550293,
+    "perbatch": 4.262309377569448
+   },
+   "tau_star_val_perbatch": 77.13916448951251,
+   "tau_star_all_concat": 96.98952941490606
+  }
+ ]
+}

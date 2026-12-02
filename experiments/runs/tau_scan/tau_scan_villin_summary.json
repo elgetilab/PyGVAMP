@@ -1,0 +1,206 @@
+{
+ "system": "villin",
+ "paper": 3.78,
+ "seeds": [
+  {
+   "seed_dir": "ff_rerun/villin_repro_v11/seed_00",
+   "seed": 0,
+   "stated_tau_ns": 20.0,
+   "n_frames": 627907,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 68,
+    "concat": 3.7293,
+    "perbatch": 3.671,
+    "pb_std": 0.2151,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 3.729212522506714,
+    "perbatch": 3.669984811163963
+   },
+   "tau_star_val_perbatch": 12.522205057637692,
+   "tau_star_all_concat": 17.124869582727683
+  },
+  {
+   "seed_dir": "ff_rerun/villin_repro_v11/seed_01",
+   "seed": 1,
+   "stated_tau_ns": 20.0,
+   "n_frames": 627907,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 55,
+    "concat": 3.7575,
+    "perbatch": 3.7441,
+    "pb_std": 0.1709,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 3.7575137615203857,
+    "perbatch": 3.7353866734403245
+   },
+   "tau_star_val_perbatch": 17.39370745000946,
+   "tau_star_all_concat": 21.022774311254757
+  },
+  {
+   "seed_dir": "ff_rerun/villin_repro_v11/seed_02",
+   "seed": 2,
+   "stated_tau_ns": 20.0,
+   "n_frames": 627907,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 100,
+    "concat": 3.6958,
+    "perbatch": 3.6574,
+    "pb_std": 0.2475,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 3.695810317993164,
+    "perbatch": 3.6664639216788273
+   },
+   "tau_star_val_perbatch": 15.37906056647072,
+   "tau_star_all_concat": 18.29642789499605
+  },
+  {
+   "seed_dir": "ff_rerun/villin_repro_v11/seed_03",
+   "seed": 3,
+   "stated_tau_ns": 20.0,
+   "n_frames": 627907,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 72,
+    "concat": 3.6837,
+    "perbatch": 3.6512,
+    "pb_std": 0.2419,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 3.683742046356201,
+    "perbatch": 3.643666976309837
+   },
+   "tau_star_val_perbatch": 11.419541507918922,
+   "tau_star_all_concat": 16.48714233827034
+  },
+  {
+   "seed_dir": "ff_rerun/villin_repro_v11/seed_04",
+   "seed": 4,
+   "stated_tau_ns": 20.0,
+   "n_frames": 627907,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 100,
+    "concat": 3.6675,
+    "perbatch": 3.6277,
+    "pb_std": 0.2452,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 3.6675682067871094,
+    "perbatch": 3.6356966216513453
+   },
+   "tau_star_val_perbatch": 14.052092958425828,
+   "tau_star_all_concat": 15.820210133333354
+  },
+  {
+   "seed_dir": "ff_rerun/villin_repro_v11/seed_05",
+   "seed": 5,
+   "stated_tau_ns": 20.0,
+   "n_frames": 627907,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 38,
+    "concat": 3.7577,
+    "perbatch": 3.7482,
+    "pb_std": 0.1513,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 3.75624418258667,
+    "perbatch": 3.754754321372255
+   },
+   "tau_star_val_perbatch": 17.834460218015664,
+   "tau_star_all_concat": 19.741268664990073
+  },
+  {
+   "seed_dir": "ff_rerun/villin_repro_v11/seed_06",
+   "seed": 6,
+   "stated_tau_ns": 20.0,
+   "n_frames": 627907,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 86,
+    "concat": 3.6887,
+    "perbatch": 3.6547,
+    "pb_std": 0.2363,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 3.687915802001953,
+    "perbatch": 3.6515815435571874
+   },
+   "tau_star_val_perbatch": 10.777348760943013,
+   "tau_star_all_concat": 17.11292426137539
+  },
+  {
+   "seed_dir": "ff_rerun/villin_repro_v11/seed_07",
+   "seed": 7,
+   "stated_tau_ns": 20.0,
+   "n_frames": 627907,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 49,
+    "concat": 3.7702,
+    "perbatch": 3.7466,
+    "pb_std": 0.1832,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 3.7702653408050537,
+    "perbatch": 3.7650695950426956
+   },
+   "tau_star_val_perbatch": 18.559794213457874,
+   "tau_star_all_concat": 20.858264870193903
+  },
+  {
+   "seed_dir": "ff_rerun/villin_repro_v11/seed_08",
+   "seed": 8,
+   "stated_tau_ns": 20.0,
+   "n_frames": 627907,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 87,
+    "concat": 3.7221,
+    "perbatch": 3.6952,
+    "pb_std": 0.2016,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 3.7223074436187744,
+    "perbatch": 3.6690729032171534
+   },
+   "tau_star_val_perbatch": 14.16261202380554,
+   "tau_star_all_concat": 18.7536888157649
+  },
+  {
+   "seed_dir": "ff_rerun/villin_repro_v11/seed_09",
+   "seed": 9,
+   "stated_tau_ns": 20.0,
+   "n_frames": 627907,
+   "n_segments": 1,
+   "reported": {
+    "epoch": 46,
+    "concat": 3.7403,
+    "perbatch": 3.7269,
+    "pb_std": 0.1791,
+    "n": 100
+   },
+   "recomputed_val_at_stated": {
+    "concat": 3.740631580352783,
+    "perbatch": 3.7280197929828724
+   },
+   "tau_star_val_perbatch": 16.27109496991352,
+   "tau_star_all_concat": 20.40587036856648
+  }
+ ]
+}
