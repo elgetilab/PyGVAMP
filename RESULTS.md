@@ -35,11 +35,18 @@ Last updated 2026-08-25.
 | Alanine dipeptide (Rev) | 4.41 ± 0.01 | **4.402 ± 0.244** | −0.008 | concat | **REPRODUCED** (seed variance ~24× theirs) |
 | Aβ42 red (Rev) | 3.99 ± 0.002 | **3.9830 ± 0.0005** | −0.0070 | concat | **REPRODUCED** (job 849, post-ceiling-fix) |
 
-**Open blocker:** the three GraphVAMPNet systems undershoot systematically, scaling
-with system size (Villin −0.088 < Trp-cage −0.138 < NTL9 −0.244). Ruled out:
-encoder choice, train/val split leakage, per-batch estimator bias, and VAMP-2
-ceiling breaches. Remaining candidates: τ-normalisation, LR schedule / epoch budget,
-edge-feature normalisation. See `claude/EXPERIMENT_CHECKLIST.md`.
+**GraphVAMPNet gap: characterised (2026-12-04), see `experiments/graphvampnet_gap.md`.**
+The three GraphVAMPNet systems undershoot the paper (Villin −0.088, Trp-cage −0.138,
+NTL9 −0.244). Ruled out earlier: encoder choice, train/val split leakage, per-batch
+estimator bias, VAMP-2 ceiling breaches. Now also ruled out on Trp-cage (3-seed
+screens, threshold +0.05): epoch budget (`ep300`, +0.009) and the paper's RBF
+distance basis (`rbf`, +0.001). The remaining explanation is the lag. Scored at
+shorter τ, our own 10-seed models reach the paper's values at τ\*/τ_stated = 0.55
+(Trp-cage), 0.74 (Villin) and 0.43 (NTL9): modest shifts, but not one consistent
+factor. This is a transfer evaluation, so it bounds the paper's effective τ rather
+than proving it. **Status: reproduced within a lag-convention ambiguity; no
+unexplained model deficit remains.** Side finding: the held-out score sits
+0.02–0.05 below the all-pairs score only at the trained τ (mild overfitting).
 
 Detail: `experiments/revgraphvamp_repro.md`, `experiments/ab42_red.md`,
 `claude/{TRPCAGE_REPRO_V1_LOG,NTL9_REPRO_V2_LOG}.md`.
@@ -167,3 +174,4 @@ python cluster_scripts/aggregate_trpcage_v1_array.py --root /mnt/hdd/experiments
 | PaiNN design + truncation measurements | `claude/PAINN_SCOPE.md` |
 | Requeue/resume design | `claude/RESUME_PLAN_2026-08-03.md` |
 | Per-system detail | `experiments/*.md` |
+| GraphVAMPNet gap (τ test, ep300/rbf arms) | `experiments/graphvampnet_gap.md` |

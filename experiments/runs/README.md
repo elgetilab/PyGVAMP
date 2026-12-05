@@ -34,3 +34,9 @@ hugin picks them up as well.
 **Not included:** model checkpoints (`*.pt`), caches (`*.pkl`), arrays (`*.npz`,
 `*.npy`), plots, HTML reports, PDB/PyMOL files, and the trajectories in
 `/mnt/hdd/data/`. Paths inside configs and logs still point at `/mnt/hdd`.
+
+**GraphVAMPNet gap (2026-12-04):** `tau_scan/` holds the τ-test outputs
+(`experiments/scripts/tau_scan.py`, per-seed CSV and summary per system, plus
+the training-log scores it was checked against). `trpcage_gap_v1/val_scores_per_epoch.json`
+holds the per-epoch validation scores of the unicluster `ep300` and `rbf` arms.
+The write-up is `experiments/graphvampnet_gap.md`.

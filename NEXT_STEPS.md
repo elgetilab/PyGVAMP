@@ -160,7 +160,23 @@ Open items:
       attention to residues there, as `plot_state_attention_weights` already
       does.
 
-## 3. τ test — is the GraphVAMPNet gap a lag convention?
+## 3. τ test — is the GraphVAMPNet gap a lag convention? — DONE (2026-12-04)
+
+**Outcome** (full write-up: `experiments/graphvampnet_gap.md`; summary in
+`RESULTS.md`):
+- [x] τ scan, 10 seeds × 3 systems from the saved full-frame χ (job 2181806,
+      `experiments/scripts/tau_scan.py`, outputs `experiments/runs/tau_scan/`).
+      It reproduces the logged val scores at the stated τ. τ\*/τ_stated = 0.55 /
+      0.74 / 0.43 (Trp-cage / Villin / NTL9): not implausible, but not one
+      consistent factor, so the rule below comes out borderline.
+- [x] Retraining arms run anyway (decision 2026-12-02), Trp-cage seeds 0–2:
+      `rbf` +0.001 (job 2181826), `ep300` +0.009 (job 2181825), both far below
+      the +0.05 promotion threshold. Not promoted.
+- Verdict: the gap is not epochs or the edge basis. It is consistent with a
+  shorter effective τ, bounded rather than proven. Blocker closed as "reproduced
+  within a lag-convention ambiguity".
+
+The original plan follows, kept for the record.
 
 **Question.** Our Trp-cage / Villin / NTL9 VAMP-2 undershoot the paper by
 0.14 / 0.09 / 0.24. VAMP-2 rises mechanically as τ shrinks (Villin v9: 3.71 →
@@ -214,4 +230,6 @@ not prove what they trained at.
 ## Parked
 
 - Baseline seeds 1–9 on the cluster: not needed (seed 0 reproduced hugin).
+- `ep300` / `rbf` at 10 seeds: not promoted (3-seed screens moved +0.009 / +0.001,
+  threshold +0.05). See `experiments/graphvampnet_gap.md`.
 - The `tau10/tau5/tau2` retraining arms: superseded by the τ test above.
