@@ -60,22 +60,58 @@ The ratio errors are the literature errors only; our seed spread is much smaller
 
 **Reading.**
 - **Four of five are consistent with 1** within the literature error: Trp-cage
-  0.8σ, WW 1.3σ, NTL9 0.8σ, α3D 0.5σ (and still rising). The slowest learned
-  process recovers the folding relaxation time, without having been given any
-  folding coordinate.
+  0.8σ, WW 1.3σ, NTL9 0.8σ, α3D 0.5σ (and still rising). That the slowest process
+  *is* folding in these four is assumed from the agreement, not yet checked; see
+  the lesson in §2a.
 - **Below 1 is expected:** a variational (VAMP) estimate of the slowest timescale
   is a lower bound for an imperfect basis, up to statistical error. WW, NTL9 and
   α3D sit below as expected.
-- **Villin is the outlier:** 1.88 ± 0.33, ~2.7σ above 1. Two candidate
-  explanations, unchecked:
-  - (a) the 4-state model's slowest process is not folding/unfolding. Seed 0's
-    state populations are 0.2% / 22% / 5% / 73%, so a rare or misfolded state may
-    carry t₂;
-  - (b) dynamics slower than the RMSD-defined fold/unfold switch, which the
-    dual-cutoff waiting times do not see.
+- **Villin is the outlier:** 1.88 ± 0.33, ~2.7σ above 1. **Explained (§2a):** its
+  slowest process is not folding.
 
-  To check: project t₂'s eigenvector (or the state assignments) onto native-state
-  RMSD frame by frame, and test whether t₂ separates folded from unfolded.
+### 2a. Villin: which learned process is folding? (2026-12-05)
+
+`experiments/scripts/villin_t2_check.py`, results in
+`experiments/runs/villin_t2_check/villin_t2_check.json`. It computes the Cα RMSD of
+all 627,907 frames to the native structure (PDB 2F4K; the two norleucines are
+HETATM records there, matched by residue number). The distribution is clearly
+two-state: a native peak at ~0.13 nm, a broad unfolded peak at ~0.73 nm, and a
+minimum near 0.38 nm. With folded core ≤ 0.3 nm and unfolded core ≥ 0.5 nm,
+22.5% of frames are folded, against the literature's 1 − P_u ≈ 0.24. For each
+seed, it computes the eigenfunctions ψ_i = χ·v_i of the same Koopman estimate as
+the reported ITS, and correlates each with RMSD and with the folded indicator.
+
+**Result: identical in all 10 seeds.**
+
+| Process (lag 100 ns) | ITS, median (range) | corr. with folded indicator |
+|---|---|---|
+| Slowest (t₂, the reported value) | 1.28 µs (1.20–1.54) | 0.15–0.21 (absolute r) |
+| **Folding** | **0.448 µs (0.444–0.454)** | **0.91–0.92** |
+| Next | 0.20–0.34 µs | ≤ 0.06 |
+
+- **The slowest process is not folding.** It is an exchange inside the unfolded
+  ensemble. Every seed learns the same four states: folded (pop. ~21%, mean RMSD
+  0.24 nm, 86% in the folded core), two unfolded states (~73% and ~5%, both
+  ~0.71 nm), and a rare one (~0.3%). The ~5% unfolded state exchanges with the main
+  unfolded state on ~1.3 µs. The RMSD-defined fold/unfold waiting times, and so the
+  literature τ, cannot see this. It is unexplained which unfolded substructure this
+  is (a trap or misregistered helices?); the state structures in each seed's
+  `analysis_fullframe/` can show it.
+- **The folding process gives 0.448 µs against τ_relax 0.68 ± 0.12, a ratio of
+  0.66 ± 0.12.** That is below 1, as the variational bound expects, but by more
+  than for the other systems (~2.9σ). It is still rising with lag (0.40 µs at
+  20 ns, 0.45 µs at 100 ns), and a 4-state model gives a coarse folding
+  coordinate.
+- **Lesson for the table: compare the folding process, not blindly t₂.** For the
+  other systems the slowest process was assumed to be folding because the numbers
+  matched. That has to be checked the same way (Trp-cage, NTL9, α3D, WW; cheap,
+  no training), and is part of the protocol for the remaining seven.
+- **Caveat on my RMSD-only kinetics.** A plain dual-cutoff assignment at 0.3 / 0.5 nm
+  counts 548 folding events and gives τ_relax = 0.04 µs, far faster than the
+  literature (34 events, 0.68 µs). The literature evidently used a stricter
+  transition definition, so the folded fraction is the only quantity checked
+  against it here. The folding *process* identification does not depend on the
+  cutoffs.
 
 ## 3. Data for the remaining 7 (hugin, 2026-12-05)
 
